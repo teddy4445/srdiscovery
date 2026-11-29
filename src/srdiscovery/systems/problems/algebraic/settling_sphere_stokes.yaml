@@ -1,0 +1,15 @@
+schema_version: 1
+problem_id: algebraic/settling_sphere_stokes
+title: Settling sphere, Stokes terminal velocity with equivalent-feature groups
+kind: tabular
+model_form: explicit_map
+generator: settling_sphere
+parameters: {n_samples: 104, regime: stokes}
+target: v
+reference:
+  expression: "((rho_p - rho_f) * g * square(d)) / (18 * mu)"
+  source: analytic Stokes law
+feature_groups: [[d, r], [rho_p], [rho_f], [mu, nu, temperature], [g]]
+split: {policy: random_rows, fractions: {train: 0.6, validation: 0.2, test: 0.2}}
+grammar: {operators: {add: 1.0, sub: 1.0, mul: 1.0, pdiv: 1.0, square: 0.5}, max_depth: 5, max_size: 17}
+structure_rtol: 0.05

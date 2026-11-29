@@ -1,0 +1,11 @@
+schema_version: 1
+problem_id: algebraic/stefan_boltzmann
+title: Stefan-Boltzmann radiated power P = sigma eps A T^4
+kind: tabular
+generator: stefan_boltzmann
+parameters: {n_samples: 200}
+target: P
+reference: {expression: "5.670374e-08 * eps * A * T**4", source: CODATA sigma}
+split: {policy: random_rows, fractions: {train: 0.6, validation: 0.2, test: 0.2}}
+grammar: {operators: {add: 1.0, mul: 1.0, square: 1.0}, max_depth: 5, max_size: 11}
+structure_rtol: 0.02

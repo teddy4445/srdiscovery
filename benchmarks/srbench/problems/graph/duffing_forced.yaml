@@ -1,0 +1,37 @@
+schema_version: 1
+problem_id: graph/duffing_forced
+title: Forced Duffing oscillator (drive as measured input F) with distractors
+kind: trajectory
+model_form: ode_rhs
+generator: graph_benchmark
+parameters:
+  system: duffing_forced
+  distractors: true
+states:
+- v
+time: t
+target: v
+reference:
+  expression: -(0.2 * v) - x - 0.5 * x**3 + F
+  source: generator ground truth; evaluation only
+distractors:
+- f1 = a sin(b t + c)
+- f2 = a cos(b t + c)
+- f3 = a t^2 + b t + c
+- eta ~ N(0, 1)
+symmetries: []
+split:
+  policy: grouped
+  fractions:
+    train: 0.6
+    validation: 0.2
+    test: 0.2
+grammar:
+  operators:
+    add: 1
+    sub: 1
+    mul: 1
+    cube: 0.5
+  max_depth: 5
+  max_size: 15
+structure_rtol: 0.05

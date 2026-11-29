@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>srdiscovery board</title>
+  <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/app.css">
+  <script>
+    try { if (localStorage.getItem("srd-theme") === "dark" ||
+      (!localStorage.getItem("srd-theme") && matchMedia("(prefers-color-scheme: dark)").matches))
+      document.documentElement.classList.add("dark"); } catch (e) {}
+  </script>
+</head>
+<body class="h-full bg-page text-ink antialiased">
+<div class="flex h-screen flex-col">
+  <!-- header -->
+  <header class="flex h-12 shrink-0 items-center gap-3 border-b border-line bg-surface px-4">
+    <a href="#/" class="text-ink" title="srdiscovery"><svg viewBox="175 176 900 900" class="h-7 w-7" aria-hidden="true"><path d="M247 930H320C470 930 540 800 624 626C708 452 778 322 928 322H1003" fill="none" stroke="#257DE0" stroke-width="56" stroke-linecap="round"/><circle cx="334" cy="822" r="46" fill="currentColor"/><circle cx="915" cy="430" r="46" fill="currentColor"/><circle cx="624" cy="626" r="54" fill="#F47230"/></svg></a>
+    <span class="font-semibold tracking-tight">srdiscovery <span class="font-normal text-ink-2">board</span></span>
+    <nav class="ml-3 flex rounded-md bg-page p-0.5 text-sm" aria-label="Sections">
+      <a id="nav-runs" href="#/" class="seg-btn">Runs</a>
+      <a id="nav-docs" href="#/docs/index.md" class="seg-btn">Docs</a>
+    </nav>
+    <span id="logdir" class="hidden truncate rounded bg-page px-2 py-0.5 font-mono text-xs text-ink-2 lg:inline"></span>
+    <div class="ml-auto flex items-center gap-3">
+      <span id="live" class="flex items-center gap-1.5 text-xs text-ink-2" title="Live updates">
+        <span id="live-dot" class="h-2 w-2 rounded-full bg-muted"></span><span id="live-text">connecting</span>
+      </span>
+      <button id="theme" class="rounded p-1.5 text-ink-2 hover:bg-page" title="Toggle dark mode" aria-label="Toggle dark mode">
+        <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      </button>
+      <a href="/api/docs" class="text-xs text-ink-2 hover:text-ink" target="_blank" rel="noopener">API</a>
+    </div>
+  </header>
+
+  <div class="flex min-h-0 flex-1">
+    <!-- run list -->
+    <aside id="runs-aside" class="flex w-72 shrink-0 flex-col border-r border-line bg-surface">
+      <div class="p-3">
+        <input id="run-filter" type="search" placeholder="Filter runs" class="w-full rounded-md border border-line bg-page px-2.5 py-1.5 text-sm outline-none focus:border-accent">
+      </div>
+      <div class="px-3 pb-1 text-[11px] font-medium uppercase tracking-wide text-ink-2">Runs <span id="run-count"></span></div>
+      <nav id="runs" class="min-h-0 flex-1 overflow-y-auto px-2 pb-3"></nav>
+      <a href="https://acml.teddylazebnik.com/" target="_blank" rel="noopener" class="acml-credit" title="Applied Computational Mathematics Lab">
+        <span>Developed by</span>
+        <img src="/static/acml-logo.svg" alt="Applied Computational Mathematics Lab" class="h-10 dark:hidden">
+        <img src="/static/acml-logo-white.svg" alt="Applied Computational Mathematics Lab" class="hidden h-10 dark:block">
+      </a>
+    </aside>
+
+    <!-- documentation navigation -->
+    <aside id="docs-aside" class="hidden w-72 shrink-0 flex-col border-r border-line bg-surface">
+      <div class="p-3">
+        <input id="docs-search" type="search" placeholder="Search the docs" class="w-full rounded-md border border-line bg-page px-2.5 py-1.5 text-sm outline-none focus:border-accent">
+      </div>
+      <nav id="docs-nav" class="min-h-0 flex-1 overflow-y-auto px-2 pb-4 text-sm"></nav>
+      <a href="https://acml.teddylazebnik.com/" target="_blank" rel="noopener" class="acml-credit" title="Applied Computational Mathematics Lab">
+        <span>Developed by</span>
+        <img src="/static/acml-logo.svg" alt="Applied Computational Mathematics Lab" class="h-10 dark:hidden">
+        <img src="/static/acml-logo-white.svg" alt="Applied Computational Mathematics Lab" class="hidden h-10 dark:block">
+      </a>
+    </aside>
+
+    <!-- documentation page -->
+    <main id="docs-main" class="hidden min-w-0 flex-1 overflow-y-auto">
+      <div class="mx-auto flex max-w-6xl gap-10 px-8 py-8">
+        <article class="min-w-0 flex-1">
+          <p id="doc-section" class="mb-1 text-xs font-medium uppercase tracking-wide text-ink-2"></p>
+          <div id="doc-body" class="doc"></div>
+          <div id="doc-pager" class="mt-12 grid grid-cols-2 gap-4 border-t border-line pt-5 text-sm"></div>
+        </article>
+        <aside class="hidden w-52 shrink-0 xl:block">
+          <div class="sticky top-0">
+            <p class="mb-2 text-xs font-medium uppercase tracking-wide text-ink-2">On this page</p>
+            <nav id="doc-toc" class="space-y-1 text-sm"></nav>
+          </div>
+        </aside>
+      </div>
+    </main>
+
+    <!-- main -->
+    <main id="main" class="min-w-0 flex-1 overflow-y-auto">
+      <div id="empty" class="flex h-full items-center justify-center p-8 text-center text-ink-2">
+        <div>
+          <div class="mx-auto mb-4 w-20 text-ink"><svg viewBox="175 176 900 900" class="h-20 w-20" aria-hidden="true"><path d="M247 930H320C470 930 540 800 624 626C708 452 778 322 928 322H1003" fill="none" stroke="#257DE0" stroke-width="56" stroke-linecap="round"/><circle cx="334" cy="822" r="46" fill="currentColor"/><circle cx="915" cy="430" r="46" fill="currentColor"/><circle cx="624" cy="626" r="54" fill="#F47230"/></svg></div>
+          <p class="text-base font-medium text-ink">No run selected</p>
+          <p class="mt-1 text-sm">Runs appear here as soon as a study or fit writes to the log directory.</p>
+          <pre class="mt-4 rounded-md bg-surface p-3 text-left font-mono text-xs">srdiscovery study run study.yaml --output runs/my-study
+srdiscovery fit data.csv --target y --output runs/my-fit</pre>
+          <p class="mt-4 text-sm"><a href="#/docs/tutorials/board.md" class="text-accent hover:underline">Read the dashboard guide</a> · <a href="#/docs/tutorials/quickstart.md" class="text-accent hover:underline">Getting started</a></p>
+        </div>
+      </div>
+      <section id="run" class="hidden">
+        <div class="border-b border-line bg-surface px-6 pt-4">
+          <div class="flex flex-wrap items-center gap-3">
+            <h1 id="run-name" class="text-lg font-semibold tracking-tight"></h1>
+            <span id="run-status"></span>
+            <span id="run-kind" class="rounded bg-page px-1.5 py-0.5 text-xs text-ink-2"></span>
+            <a id="run-report" class="ml-auto hidden text-sm text-accent hover:underline" target="_blank" rel="noopener">Open report ↗</a>
+          </div>
+          <p id="run-meta" class="mt-1 text-xs text-ink-2"></p>
+          <div class="mt-3 flex gap-5 text-sm" role="tablist">
+            <button data-tab="overview" class="tab">Overview</button>
+            <button data-tab="trials" class="tab">Trials</button>
+          </div>
+        </div>
+        <div id="tab-overview" class="space-y-5 p-6"></div>
+        <div id="tab-trials" class="hidden p-6"></div>
+      </section>
+    </main>
+  </div>
+</div>
+
+<!-- trial drawer -->
+<div id="drawer-backdrop" class="fixed inset-0 z-20 hidden bg-black/20"></div>
+<aside id="drawer" class="fixed inset-y-0 right-0 z-30 flex w-full max-w-3xl translate-x-full flex-col border-l border-line bg-surface shadow-xl transition-transform duration-200" aria-hidden="true">
+  <div class="flex items-center gap-3 border-b border-line px-5 py-3">
+    <h2 id="drawer-title" class="font-mono text-sm font-semibold"></h2>
+    <span id="drawer-status"></span>
+    <button id="drawer-close" class="ml-auto rounded p-1 text-ink-2 hover:bg-page" aria-label="Close">✕</button>
+  </div>
+  <div id="drawer-body" class="min-h-0 flex-1 space-y-5 overflow-y-auto p-5"></div>
+</aside>
+
+<script type="module" src="/static/app.js"></script>
+</body>
+</html>

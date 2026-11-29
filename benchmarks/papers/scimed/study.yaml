@@ -1,0 +1,130 @@
+schema_version: 1
+recipe_id: scimed
+profile: paper
+status: specified
+paper:
+  title: A computational framework for physics-informed symbolic regression with straightforward integration
+    of domain knowledge (SciMED)
+  identifier: 10.1038/s41598-023-28328-2
+  pdf: liron_simon.pdf
+note: >
+  Three studies. table3: experiments A-E, SciMED vs direct SR with every comparison
+  engine (unavailable engines are recorded, not dropped), 20 seeds, 12 h per trial,
+  most-repeated outcome per condition in the report. exp_f: the 32 knowledge
+  combinations on experiment E, 20 seeds (success rate and runtime ratio vs 00000 in
+  the paired table). exp_g: experiments A and C with noise on target / inputs / both,
+  100 seeds. Settings from Table 4 and the original repository (utills/consts.py).
+  Use `--profile reference` for a 5-seed, k-NN-AutoML version that runs on a laptop.
+requires: [workflow.feature_group_search, search.grouped_feature_selection, search.las_vegas,
+           search.las_vegas_exhaustive, search.consensus_gate, scimed.reference_code_gates,
+           scimed.parsimony_grid, generator.scimed_original, data.input_noise,
+           report.modal_outcomes, automl.tpot_fitness, engine.native_gp]
+external_blockers:
+  - AI-Feynman and GP-GOMEA must be installed separately (adapters exist; listed under optional.engine)
+  - PySR needs Julia
+  - "experiment G noise levels are not stated in the text; [1, 2, 5, 10, 20]% is an assumption"
+  - experiment E generator reconstructed from Table 3 (not in the original repository)
+_scimed_options: &scimed
+  gate_rule: t_test_or_consensus
+  p_value_threshold: 0.8
+  consensus_fraction: 0.6
+  ga_runs: 20
+  loss: mse_mae_max
+  lv: {mode: fallback, enumeration: exhaustive, size_range: [5, 7, 9, 11, 13, 15, 17],
+       n_samples: 2000000}
+_reference_scimed: &refscimed
+  gate_rule: t_test_or_consensus
+  ga_runs: 5
+  loss: mse_mae_max
+  lv: {mode: fallback, enumeration: exhaustive, size_range: [5, 7, 11], n_samples: 200000}
+studies:
+  table3:
+    schema_version: 1
+    study_id: scimed-table3
+    seeds: [11, 23, 37, 41, 53, 61, 67, 71, 73, 79, 83, 89, 97, 101, 103, 107, 109, 113, 127, 131]
+    matrix:
+      problem: [scimed/exp_a, scimed/exp_b, scimed/exp_c, scimed/exp_d, scimed/exp_e]
+      workflow: [feature_group_search, direct]
+      engine: [native_gp, gplearn, pysr, gpgomea, aifeynman]
+      noise: [0.02]
+    exclude:
+      - {workflow: feature_group_search, engine: gplearn}
+      - {workflow: feature_group_search, engine: pysr}
+      - {workflow: feature_group_search, engine: gpgomea}
+      - {workflow: feature_group_search, engine: aifeynman}
+    optional: {engine: [gplearn, pysr, gpgomea, aifeynman]}
+    budget: {max_generations: 10, population_size: 2000}
+    engine_options:
+      native_gp: {parsimony: 0.02}
+      gplearn: {parsimony_coefficient: 0.02}
+    max_trial_seconds: 43200
+    workflow_options:
+      feature_group_search: *scimed
+    profiles:
+      paper:
+        workflow_options: {feature_group_search: {automl: {model: tpot, options: {max_time_mins: 15}}}}
+      reference:
+        seeds: [11, 23, 37, 41, 53]
+        budget: {max_generations: 10, population_size: 300}
+        max_trial_seconds: 1800
+        workflow_options: {feature_group_search: *refscimed}
+  exp_f:
+    schema_version: 1
+    study_id: scimed-exp-f
+    seeds: [11, 23, 37, 41, 53, 61, 67, 71, 73, 79, 83, 89, 97, 101, 103, 107, 109, 113, 127, 131]
+    workflow: feature_group_search
+    matrix:
+      problem: [scimed/exp_e]
+      noise: [0.02]
+      knowledge: all
+    budget: {max_generations: 10, population_size: 2000}
+    engine_options:
+      native_gp: {parsimony: 0.02}
+    workflow_options:
+      feature_group_search:
+        <<: *scimed
+        feature_groups: from_generator
+        loss: mixed_norm
+        feature_weights: {h3: 2.0, h4: 2.0, h7: 2.0, h8: 2.0}
+        sampling_policy: {feature: h3, fraction: 0.8}
+        structural_constraints: {must_include: [h1]}
+        lv: {mode: fallback, enumeration: random, max_leaves: 9, n_samples: 200000}
+    profiles:
+      paper:
+        workflow_options: {feature_group_search: {automl: {model: tpot, options: {max_time_mins: 15}}}}
+      reference:
+        seeds: [11, 23, 37, 41, 53]
+        budget: {max_generations: 10, population_size: 300}
+        workflow_options:
+          feature_group_search:
+            <<: *refscimed
+            feature_groups: from_generator
+            loss: mixed_norm
+            feature_weights: {h3: 2.0, h4: 2.0, h7: 2.0, h8: 2.0}
+            sampling_policy: {feature: h3, fraction: 0.8}
+            structural_constraints: {must_include: [h1]}
+            lv: {mode: fallback, enumeration: random, max_leaves: 6, n_samples: 20000}
+  exp_g:
+    schema_version: 1
+    study_id: scimed-exp-g
+    seeds: 100
+    workflow: feature_group_search
+    matrix:
+      problem: [scimed/exp_a, scimed/exp_c]
+      noise_type: [target, inputs, both]
+      noise: [0.01, 0.02, 0.05, 0.1, 0.2]
+    budget: {max_generations: 10, population_size: 2000}
+    engine_options:
+      native_gp: {parsimony: 0.02}
+    workflow_options:
+      feature_group_search: {<<: *scimed, ga_runs: 1, lv: {mode: always, enumeration: exhaustive,
+                                            size_range: [5, 11], n_samples: 200000}}
+    profiles:
+      paper:
+        workflow_options: {feature_group_search: {automl: {model: tpot, options: {max_time_mins: 15}}}}
+      reference:
+        seeds: 5
+        budget: {max_generations: 10, population_size: 300}
+        workflow_options:
+          feature_group_search: {<<: *refscimed, ga_runs: 1, lv: {mode: always, enumeration: exhaustive,
+                                                   size_range: [5, 11], n_samples: 50000}}

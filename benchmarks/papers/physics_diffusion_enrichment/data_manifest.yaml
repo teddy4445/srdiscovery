@@ -1,0 +1,9 @@
+schema_version: 1
+recipe_id: physics_diffusion_enrichment
+sources:
+- description: simulated heat conduction, Navier-Stokes and moving-mass gravitational potential fields
+  retrieval: not yet defined
+  version: null
+  sha256: null
+  license: arXiv preprint; code license not yet checked
+  redistributable: null

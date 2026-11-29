@@ -1,0 +1,12 @@
+schema_version: 1
+problem_id: scimed/exp_b
+title: SciMED exp. B - 33 dimensionless features in 9 groups, Cd = 1.33 y30 y31 (original generator)
+kind: tabular
+generator: scimed_settling
+parameters: {case: B, n_samples: 10000}
+target: Cd
+reference: {expression: "1.3333333333333333 * drho_rhoa * gd_V2", source: "SciMED Table 3 f2; original case 3 expected_eq"}
+split: {policy: random_rows, fractions: {train: 0.7, validation: 0.1, test: 0.2}}
+grammar: {operators: {add: 1.0, sub: 1.0, mul: 1.0, pdiv: 1.0}, max_depth: 4, max_size: 9}
+structure_rtol: 0.05
+notes: Noiseless (Table 4 - target noise in all experiments but B). Feature groups are in the generator metadata.

@@ -1,0 +1,11 @@
+schema_version: 1
+recipe_id: particle_interface_closure
+sources:
+- id: measured_trajectories
+  restricted: true
+  description: measured trajectories are commercially sensitive; available on reasonable request only
+  retrieval: not yet defined
+  version: null
+  sha256: null
+  license: article open access (check exact licence); data restricted
+  redistributable: null

@@ -1,0 +1,11 @@
+schema_version: 1
+problem_id: scimed/exp_d
+title: SciMED exp. D - exp. C data with V removed (no true equation exists)
+kind: tabular
+generator: scimed_settling
+parameters: {case: D, n_samples: 10000}
+target: Cd
+split: {policy: random_rows, fractions: {train: 0.7, validation: 0.1, test: 0.2}}
+grammar: {operators: {add: 1.0, sub: 1.0, mul: 1.0, pdiv: 1.0}, max_depth: 6, max_size: 15}
+structure_rtol: 0.05
+notes: No reference law; the AutoML-SR performance gap is the expected signal.

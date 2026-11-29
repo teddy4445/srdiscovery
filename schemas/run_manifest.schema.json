@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://srdiscovery.invalid/schemas/run_manifest/v1",
+  "title": "study run manifest (schema_version 1)",
+  "type": "object",
+  "required": ["schema_version", "kind", "study_id", "profile", "created", "environment", "fingerprints", "status"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "kind": {"const": "study"},
+    "study_id": {"type": "string"},
+    "profile": {"enum": ["smoke", "reference", "paper"]},
+    "created": {"type": "string"},
+    "status": {"enum": ["running", "partial", "completed", "completed_with_failures"]},
+    "environment": {"type": "object", "required": ["package_version", "code_fingerprint", "dependencies", "hardware"]},
+    "fingerprints": {"type": "object", "required": ["code", "dependencies", "sources"]},
+    "trial_counts": {"type": "object", "additionalProperties": {"type": "integer"}},
+    "history": {"type": "array"}
+  }
+}

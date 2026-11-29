@@ -1,0 +1,13 @@
+schema_version: 1
+problem_id: delay/delayed_logistic
+title: Hutchinson delayed logistic x' = r x (1 - x(t - tau)), constant history
+kind: trajectory
+model_form: delay
+generator: delayed_logistic
+parameters: {n_trajectories: 10, n_points: 201, t_max: 20.0, r: 1.0, tau: 1.0}
+states: [x]
+time: t
+reference: {equations: {x: "x * (1 - x_lag)"}, source: analytic DDE; evaluation only}
+split: {policy: grouped, fractions: {train: 0.6, validation: 0.2, test: 0.2}}
+grammar: {operators: {add: 1.0, sub: 1.0, mul: 1.0}, max_depth: 4, max_size: 9}
+structure_rtol: 0.05

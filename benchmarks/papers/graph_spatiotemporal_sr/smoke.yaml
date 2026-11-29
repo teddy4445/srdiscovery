@@ -1,0 +1,47 @@
+schema_version: 1
+recipe_id: graph_spatiotemporal_sr
+profile: smoke
+status: smoke-tested
+paper:
+  title: Moving from table to graph in physics-informed spatio-temporal symbolic regression
+  identifier: 10.1038/s41598-026-53882-w
+  pdf: table_to_graph.pdf
+note: >
+  CPU mechanism smoke test of the three graph modes on reduced Table-2 systems with the
+  paper's distractors: graph/hooke (tabular, kNN graph), graph/capacitance (trajectory,
+  temporal-chain graph, batched RK4 rollouts) and graph/heat (PDE, spatio-temporal graph,
+  method-of-lines rollouts with distractor fields). Paired tabular vs dual arms under
+  Student-t noise (two levels) at two training fractions; the dual arm adds latent
+  node/MMD terms from the frozen paper-architecture GCN plus symmetry, BC/IC and
+  constant-count regularisers. The report includes the (noise x train fraction)
+  landscape grid and the physical-consistency / latent-geometry table.
+  Not a reproduction of published numbers.
+requires: [generator.graph_ten_systems, graphs.gcn_paper_architecture,
+           graphs.dual_representation_objective, graphs.general_dual_objective,
+           graphs.physics_regularizers, graphs.latent_geometry, data.noise_families,
+           experiments.train_fraction_axis, dynamics.pde_stencils, workflow.graph,
+           engine.native_gp]
+external_blockers:
+  - original code/data on request only (co-author request drafted in benchmarks/docs/pending_inputs.md)
+  - exact implementations of EQL, DSR, GP-SR, Symbolic PINN and FLEXPDE-SR unidentified
+study:
+  schema_version: 1
+  study_id: graph-smoke
+  seeds: [5]
+  workflow: graph
+  matrix:
+    problem: [graph/hooke, graph/capacitance, graph/heat]
+    representation: [tabular, dual]
+    noise_type: [all_student_t]
+    noise: [0.0, 0.01]
+    train_fraction: [0.5, 1.0]
+  problem_overrides:
+    graph/hooke: {base_parameters: {n_samples: 200}}
+    graph/capacitance: {base_parameters: {n_trajectories: 8, n_points: 51}}
+    graph/heat: {base_parameters: {n_runs: 4, nx: 16, nt: 21}}
+  budget: {max_generations: 6, population_size: 40}
+  workflow_options:
+    graph:
+      encoder_options: {steps: 40}
+      weights_by_representation:
+        dual: {raw: 1.0, derivative: 1.0, node: 0.5, mmd: 0.5, symm: 0.1, bc: 0.1, constants: 0.001}

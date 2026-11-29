@@ -1,0 +1,13 @@
+schema_version: 1
+problem_id: ode/particle_interface_family
+title: Particle crossing a stratified interface, four density contrasts, one closure law
+kind: trajectory
+model_form: ode_rhs
+generator: particle_interface_family
+parameters: {per_level: 3, n_points: 801, t_max: 8.0}
+states: [y]
+time: t
+reference: {equations: {closure: "-(24 * drho) * pexp(-(tau / 0.4)) * cos(2 * tau)"}, source: synthetic fixture closure law (CLOSURE_LAW)}
+split: {policy: grouped, fractions: {train: 0.5, validation: 0.25, test: 0.25}}
+grammar: {operators: {add: 1.0, sub: 1.0, mul: 1.0, pexp: 1.0, cos: 1.0, neg: 0.5}, max_depth: 6, max_size: 17}
+structure_rtol: 0.1

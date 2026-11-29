@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it, and cite the papers behind the capabilities you use (listed in benchmarks/papers/*/README.md)."
+title: "srdiscovery: a library for scientific symbolic regression and equation discovery"
+version: 0.1.0.dev0
+type: software
+license: MIT
+keywords:
+  - symbolic regression
+  - equation discovery
+  - scientific machine learning
+authors:
+  - family-names: Lazebnik
+    given-names: Teddy
+  - name: "srdiscovery contributors"

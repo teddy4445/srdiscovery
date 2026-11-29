@@ -1,0 +1,14 @@
+schema_version: 1
+problem_id: algebraic/settling_sphere_drag
+title: Settling sphere with quadratic drag with equivalent-feature groups
+kind: tabular
+model_form: explicit_map
+generator: settling_sphere
+parameters: {n_samples: 104, regime: drag}
+target: v
+reference:
+  expression: "sqrt((4 * g * d * (rho_p - rho_f)) / (1.41 * rho_f))"
+  source: analytic quadratic-drag law (Cd = 0.47)
+split: {policy: random_rows, fractions: {train: 0.6, validation: 0.2, test: 0.2}}
+grammar: {operators: {add: 1.0, sub: 1.0, mul: 1.0, pdiv: 1.0, psqrt: 0.5}, max_depth: 5, max_size: 17}
+structure_rtol: 0.05

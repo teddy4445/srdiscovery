@@ -1,0 +1,14 @@
+schema_version: 1
+problem_id: pde/burgers_1d
+title: Viscous Burgers equation, periodic (graph-SR toy)
+kind: trajectory
+model_form: pde_rhs
+generator: burgers_1d
+parameters: {n_runs: 4, nx: 64, nt: 41, t_max: 0.5, nu: 0.05}
+states: [u]
+time: t
+target: u
+reference: {expression: "-(u * u_x) + 0.05 * u_xx", source: method-of-lines reference numerics}
+split: {policy: grouped, fractions: {train: 0.5, validation: 0.25, test: 0.25}}
+grammar: {operators: {add: 1.0, sub: 1.0, mul: 1.0}, max_depth: 4, max_size: 11}
+structure_rtol: 0.05

@@ -1,0 +1,23 @@
+[build-system]
+requires = ["hatchling>=1.24"]
+build-backend = "hatchling.build"
+
+[project]
+name = "srbench"
+version = "0.1.0.dev0"
+description = "Paper benchmark suites for srdiscovery (generators, recipes, reproduction runner)"
+license = "MIT"
+requires-python = ">=3.11"
+dependencies = ["sr-ecosystem"]
+
+[project.scripts]
+srbench = "srbench.cli:main"
+
+[project.entry-points."srdiscovery.extensions"]
+srbench = "srbench.extension"
+
+[tool.hatch.build.targets.wheel]
+packages = ["srbench"]
+
+[tool.uv.sources]
+sr-ecosystem = { workspace = true }

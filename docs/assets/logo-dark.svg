@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="175 176 900 900" width="512" height="512">
+  <title>srdiscovery</title>
+  <path d="M247 930H320C470 930 540 800 624 626C708 452 778 322 928 322H1003" fill="none" stroke="#257DE0" stroke-width="46" stroke-linecap="round"/>
+  <circle cx="334" cy="822" r="40" fill="#F2F2F2"/>
+  <circle cx="915" cy="430" r="40" fill="#F2F2F2"/>
+  <circle cx="624" cy="626" r="48" fill="#F47230"/>
+</svg>

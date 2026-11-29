@@ -1,0 +1,31 @@
+schema_version: 1
+problem_id: ried/logistic_periodic
+title: 'RIED appendix: logistic map, periodic regime'
+kind: trajectory
+model_form: explicit_map
+generator: ried_logistic_map
+parameters:
+  regime: periodic
+  protocol: support_query
+target: x_next
+states:
+- x
+time: t
+reference:
+  expression: r * x * (1 - x)
+  source: RIED manuscript; evaluation only
+split:
+  policy: grouped
+  fractions:
+    train: 0.6
+    validation: 0.2
+    test: 0.2
+grammar:
+  operators:
+    add: 1.0
+    sub: 1.0
+    mul: 1.0
+  max_size: 13
+structure_rtol: 0.05
+notes: 'support/query protocol (RIED appendix): static latents from support rows, search and evaluation
+  on query rows; recursive forecasts (abs error 0.1, cap 40)'

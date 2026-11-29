@@ -1,0 +1,38 @@
+schema_version: 1
+problem_id: graph/mackey_glass
+title: Mackey-Glass with teacher-forced lag
+kind: trajectory
+model_form: ode_rhs
+generator: graph_benchmark
+parameters:
+  system: mackey_glass
+  distractors: true
+states:
+- x
+time: t
+target: x
+reference:
+  expression: 0.2 * x_lag / (1 + x_lag**10) - 0.1 * x
+  source: generator ground truth; evaluation only
+distractors:
+- f1 = a sin(b t + c)
+- f2 = a cos(b t + c)
+- f3 = a t^2 + b t + c
+- eta ~ N(0, 1)
+symmetries: []
+split:
+  policy: grouped
+  fractions:
+    train: 0.6
+    validation: 0.2
+    test: 0.2
+grammar:
+  operators:
+    add: 1
+    sub: 1
+    mul: 1
+    pdiv: 1
+    square: 0.5
+  max_depth: 6
+  max_size: 21
+structure_rtol: 0.05

@@ -1,0 +1,320 @@
+schema_version: 1
+recipe_id: graph_spatiotemporal_sr
+profile: paper
+status: specified
+paper:
+  title: Moving from table to graph in physics-informed spatio-temporal symbolic regression
+  identifier: 10.1038/s41598-026-53882-w
+  pdf: table_to_graph.pdf
+note: "Five studies on the ten Table-2 systems (benchmarks/problems/graph/*, each with the paper's distractors f1,\
+  \ f2, f3, eta): table3 (tabular vs dual representation for each available engine), noise (Gaussian on inputs,\
+  \ target and states, six levels in [0, 0.05], Fig. 4), noise_types (Student-t, impulsive mixture, drift; appendix),\
+  \ data_efficiency (10% to 100% of the training runs in ten steps, Fig. 5) and landscape (noise x train fraction\
+  \ grid, Fig. 6). Every study reports physical-consistency checks (symmetry violation, BC/IC residual; Table 7)\
+  \ and latent geometry (compactness, silhouette, raw vs latent; Table 4). Paper scale is K = 1000 runs with Nt\
+  \ = Nx = 100; `--profile reference` uses the generator defaults (6-20 runs) and 3 seeds. Deviations: integral\
+  \ laws in derivative form, forced-Duffing drive as a measured input, teacher-forced delay lag (see papers/graph_spatiotemporal_sr/README.md).\n\
+  \ Session 8: EQL (native, Sahoo et al. 2018) and Symbolic PINN (PINN-SR after Chen et al. 2021, our interpretation;\
+  \ PDE and trajectory systems only) join table3; GP-SR maps to native GP / DEAP; DSR and AI-Feynman need the container\
+  \ bridge and FLEXPDE-SR is unidentified (docs/development/external_engines.md)."
+requires:
+- generator.graph_ten_systems
+- graphs.gcn_paper_architecture
+- graphs.dual_representation_objective
+- graphs.general_dual_objective
+- graphs.physics_regularizers
+- graphs.latent_geometry
+- data.noise_families
+- experiments.train_fraction_axis
+- reports.landscape
+- dynamics.pde_stencils
+- engine.native_gp
+external_blockers:
+- original code/data on request only (co-author request drafted in benchmarks/docs/pending_inputs.md)
+- PySR needs Julia
+- DSR and AI-Feynman need the container bridge (docs/development/external_engines.md); FLEXPDE-SR unidentified
+- Symbolic PINN is our interpretation (PINN-SR)
+_problems: &id001
+- graph/hooke
+- graph/stefan_boltzmann
+- graph/sho
+- graph/duffing_forced
+- graph/heat
+- graph/burgers
+- graph/capacitance
+- graph/beer_lambert
+- graph/delayed_logistic
+- graph/mackey_glass
+_paper_scale: &id006
+  graph/hooke:
+    base_parameters:
+      n_samples: 1000
+  graph/stefan_boltzmann:
+    base_parameters:
+      n_samples: 1000
+  graph/sho:
+    base_parameters:
+      n_trajectories: 1000
+      n_points: 100
+  graph/duffing_forced:
+    base_parameters:
+      n_trajectories: 1000
+      n_points: 100
+  graph/heat:
+    base_parameters:
+      n_runs: 1000
+      nx: 100
+      nt: 100
+  graph/burgers:
+    base_parameters:
+      n_runs: 1000
+      nx: 100
+      nt: 100
+  graph/capacitance:
+    base_parameters:
+      n_trajectories: 1000
+      n_points: 100
+  graph/beer_lambert:
+    base_parameters:
+      n_trajectories: 1000
+      n_points: 100
+  graph/delayed_logistic:
+    base_parameters:
+      n_trajectories: 1000
+      n_points: 100
+  graph/mackey_glass:
+    base_parameters:
+      n_trajectories: 1000
+      n_points: 100
+_budget: &id002
+  max_generations: 40
+  population_size: 200
+_engines:
+  gplearn: &id003
+    rerank: true
+  pysr: &id004
+    rerank: true
+_graph: &id005
+  graph:
+    encoder_options:
+      architecture: gcn
+      hidden: 16
+      embedding: 8
+      steps: 200
+    weights_by_representation:
+      tabular:
+        raw: 0.0
+        derivative: 1.0
+        node: 0.0
+        mmd: 0.0
+      dual:
+        raw: 1.0
+        derivative: 1.0
+        node: 0.5
+        mmd: 0.5
+        symm: 0.1
+        bc: 0.1
+        constants: 0.001
+    ic_window: 0.1
+    geometry: true
+studies:
+  table3:
+    schema_version: 1
+    study_id: graph-table3
+    seeds: 10
+    workflow: graph
+    matrix:
+      problem: *id001
+      engine:
+      - native_gp
+      - deap
+      - gplearn
+      - pysr
+      - sindy
+      - eql
+      - pinn_sr
+      representation:
+      - tabular
+      - dual
+      noise:
+      - 0.01
+      noise_type:
+      - all_gaussian
+    optional:
+      engine:
+      - deap
+      - gplearn
+      - pysr
+      - sindy
+    budget: *id002
+    engine_options:
+      gplearn: *id003
+      pysr: *id004
+      eql:
+        rerank: true
+      pinn_sr:
+        parsimony: 0.01
+    workflow_options: *id005
+    profiles:
+      paper:
+        problem_overrides: *id006
+      reference:
+        seeds: 3
+        budget:
+          max_generations: 15
+          population_size: 100
+    exclude:
+    - engine: pinn_sr
+      problem: graph/hooke
+    - engine: pinn_sr
+      problem: graph/stefan_boltzmann
+  noise:
+    schema_version: 1
+    study_id: graph-noise
+    seeds: 10
+    workflow: graph
+    matrix:
+      problem: *id001
+      engine:
+      - native_gp
+      representation:
+      - tabular
+      - dual
+      noise_type:
+      - all_gaussian
+      noise:
+      - 0.0
+      - 0.01
+      - 0.02
+      - 0.03
+      - 0.04
+      - 0.05
+    budget: *id002
+    workflow_options: *id005
+    profiles:
+      paper:
+        problem_overrides: *id006
+      reference:
+        seeds: 3
+        budget:
+          max_generations: 15
+          population_size: 100
+  noise_types:
+    schema_version: 1
+    study_id: graph-noise-types
+    seeds: 10
+    workflow: graph
+    matrix:
+      problem: *id001
+      engine:
+      - native_gp
+      representation:
+      - tabular
+      - dual
+      noise_type:
+      - all_gaussian
+      - all_student_t
+      - all_impulsive
+      - all_drift
+      noise:
+      - 0.02
+    budget: *id002
+    workflow_options: *id005
+    profiles:
+      paper:
+        problem_overrides: *id006
+      reference:
+        seeds: 3
+        budget:
+          max_generations: 15
+          population_size: 100
+  data_efficiency:
+    schema_version: 1
+    study_id: graph-data-efficiency
+    seeds: 10
+    workflow: graph
+    matrix:
+      problem: *id001
+      engine:
+      - native_gp
+      representation:
+      - tabular
+      - dual
+      noise_type:
+      - all_gaussian
+      noise:
+      - 0.01
+      train_fraction:
+      - 0.1
+      - 0.2
+      - 0.3
+      - 0.4
+      - 0.5
+      - 0.6
+      - 0.7
+      - 0.8
+      - 0.9
+      - 1.0
+    budget: *id002
+    workflow_options: *id005
+    profiles:
+      paper:
+        problem_overrides: *id006
+      reference:
+        seeds: 3
+        budget:
+          max_generations: 15
+          population_size: 100
+        matrix:
+          train_fraction:
+          - 0.25
+          - 0.5
+          - 1.0
+  landscape:
+    schema_version: 1
+    study_id: graph-landscape
+    seeds: 10
+    workflow: graph
+    matrix:
+      problem:
+      - graph/sho
+      - graph/heat
+      - graph/capacitance
+      engine:
+      - native_gp
+      representation:
+      - tabular
+      - dual
+      noise_type:
+      - all_gaussian
+      noise:
+      - 0.0
+      - 0.01
+      - 0.02
+      - 0.03
+      - 0.04
+      - 0.05
+      train_fraction:
+      - 0.2
+      - 0.4
+      - 0.6
+      - 0.8
+      - 1.0
+    budget: *id002
+    workflow_options: *id005
+    profiles:
+      paper:
+        problem_overrides: *id006
+      reference:
+        seeds: 2
+        budget:
+          max_generations: 15
+          population_size: 100
+        matrix:
+          noise:
+          - 0.0
+          - 0.02
+          - 0.05
+          train_fraction:
+          - 0.5
+          - 1.0

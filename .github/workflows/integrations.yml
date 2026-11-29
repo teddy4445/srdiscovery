@@ -1,0 +1,34 @@
+name: integrations
+# Optional backends that need extra downloads. Not required for core CI.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 3 * * 1"
+jobs:
+  engines:
+    # PySINDy, gplearn, DEAP and scikit-learn teachers: the full suite runs with zero skips.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+        with: {python-version: "3.12"}
+      - run: uv sync --all-packages --extra dev --extra sindy --extra gplearn --extra deap --extra ml --extra plots --extra automl --extra feyn
+      - run: uv run pytest -q -rs tests
+      - run: uv run pytest -q -rs benchmarks/tests
+  pysr:
+    # Requires Julia (downloaded from julialang-s3.julialang.org on first import); kept
+    # separate so its failure never blocks core CI.
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+        with: {python-version: "3.12"}
+      - run: uv sync --extra dev --extra pysr
+      - run: uv run python -c "import pysr; print(pysr.__version__)"
+  gpu:
+    # Placeholder for accelerator jobs (diffusion enrichment, graph encoder). Needs a GPU runner.
+    if: ${{ false }}
+    runs-on: [self-hosted, gpu]
+    steps:
+      - run: echo "configure a GPU runner to enable"

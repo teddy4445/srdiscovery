@@ -1,0 +1,30 @@
+schema_version: 1
+problem_id: ried/lorenz_x
+title: 'RIED appendix: Lorenz dx/dt'
+kind: trajectory
+model_form: explicit_map
+generator: ried_lorenz
+parameters:
+  component: x
+target: dx
+states:
+- x
+- y
+- z
+time: t
+reference:
+  expression: 10 * (y - x)
+  source: RIED manuscript; evaluation only
+split:
+  policy: grouped
+  fractions:
+    train: 0.6
+    validation: 0.2
+    test: 0.2
+grammar:
+  operators:
+    add: 1.0
+    sub: 1.0
+    mul: 1.0
+  max_size: 15
+structure_rtol: 0.05

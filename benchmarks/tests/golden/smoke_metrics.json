@@ -1,0 +1,597 @@
+{
+ "recipes": {
+  "boosting_distillation": {
+   "conditions": {
+    "{\"engine\": \"native_gp\", \"noise\": \"0.05\", \"problem\": \"algebraic/friedman1\", \"seed\": 11, \"target_mode\": \"cross_fit\", \"teacher\": \"knn\"}": {
+     "equation": "y = (8.72586 + (3.95839 * ((x2 + x1) + x4)))",
+     "metrics": {
+      "y:direct_sr|observed_label|nmse|test": 0.40425643521247845,
+      "y:direct_sr|observed_label|nmse|validation": 0.3462740719570727,
+      "y:direct_sr|observed_label|r2|test": 0.5957435647875216,
+      "y:direct_sr|structure|structure_recovered|test": 0.0,
+      "y:direct_sr|teacher_fidelity|r2|test": 0.21365049060064933,
+      "y:teacher|observed_label|nmse|test": 0.42802505541695696,
+      "y:teacher|observed_label|nmse|validation": 0.39639468797322547,
+      "y:teacher|observed_label|r2|test": 0.5719749445830431,
+      "y__teacher|structure|structure_recovered|test": 0.0,
+      "y|observed_label|nmse|test": 0.5226386136641569,
+      "y|observed_label|nmse|validation": 0.5406946487090276,
+      "y|observed_label|r2|test": 0.47736138633584313,
+      "y|teacher_fidelity|r2|test": 0.4762261174887491
+     },
+     "status": "completed"
+    },
+    "{\"engine\": \"native_gp\", \"noise\": \"0.05\", \"problem\": \"algebraic/friedman1\", \"seed\": 11, \"target_mode\": \"in_sample\", \"teacher\": \"knn\"}": {
+     "equation": "y = (3.70917 * ((x1 + sin(x4)) + ((x2 - (-1.99872)) + x4)))",
+     "metrics": {
+      "y:direct_sr|observed_label|nmse|test": 0.40425643521247845,
+      "y:direct_sr|observed_label|nmse|validation": 0.3462740719570727,
+      "y:direct_sr|observed_label|r2|test": 0.5957435647875216,
+      "y:direct_sr|structure|structure_recovered|test": 0.0,
+      "y:direct_sr|teacher_fidelity|r2|test": 0.21365049060064933,
+      "y:teacher|observed_label|nmse|test": 0.42802505541695696,
+      "y:teacher|observed_label|nmse|validation": 0.39639468797322547,
+      "y:teacher|observed_label|r2|test": 0.5719749445830431,
+      "y__teacher|structure|structure_recovered|test": 0.0,
+      "y|observed_label|nmse|test": 0.4889228444238212,
+      "y|observed_label|nmse|validation": 0.44851936156264993,
+      "y|observed_label|r2|test": 0.5110771555761788,
+      "y|teacher_fidelity|r2|test": 0.408121734095407
+     },
+     "status": "completed"
+    },
+    "{\"engine\": \"native_gp\", \"noise\": \"0.05\", \"problem\": \"algebraic/friedman1\", \"seed\": 23, \"target_mode\": \"cross_fit\", \"teacher\": \"knn\"}": {
+     "equation": "y = (5.9221 + (4.83537 * ((x4 + x2) + ((x5 * x4) + (0.838139 * x1)))))",
+     "metrics": {
+      "y:direct_sr|observed_label|nmse|test": 0.3084734198189381,
+      "y:direct_sr|observed_label|nmse|validation": 0.3171372808722933,
+      "y:direct_sr|observed_label|r2|test": 0.6915265801810618,
+      "y:direct_sr|structure|structure_recovered|test": 0.0,
+      "y:direct_sr|teacher_fidelity|r2|test": 0.27532995876170185,
+      "y:teacher|observed_label|nmse|test": 0.3448768515374893,
+      "y:teacher|observed_label|nmse|validation": 0.4024353259397557,
+      "y:teacher|observed_label|r2|test": 0.6551231484625106,
+      "y__teacher|structure|structure_recovered|test": 0.0,
+      "y|observed_label|nmse|test": 0.3253398694318841,
+      "y|observed_label|nmse|validation": 0.35210590906800904,
+      "y|observed_label|r2|test": 0.6746601305681159,
+      "y|teacher_fidelity|r2|test": 0.7106256437290074
+     },
+     "status": "completed"
+    },
+    "{\"engine\": \"native_gp\", \"noise\": \"0.05\", \"problem\": \"algebraic/friedman1\", \"seed\": 23, \"target_mode\": \"in_sample\", \"teacher\": \"knn\"}": {
+     "equation": "y = (6.30908 + (3.76427 * (((x4 + x4) + square(x2)) + ((x5 * x4) + x1))))",
+     "metrics": {
+      "y:direct_sr|observed_label|nmse|test": 0.3084734198189381,
+      "y:direct_sr|observed_label|nmse|validation": 0.3171372808722933,
+      "y:direct_sr|observed_label|r2|test": 0.6915265801810618,
+      "y:direct_sr|structure|structure_recovered|test": 0.0,
+      "y:direct_sr|teacher_fidelity|r2|test": 0.27532995876170185,
+      "y:teacher|observed_label|nmse|test": 0.3448768515374893,
+      "y:teacher|observed_label|nmse|validation": 0.4024353259397557,
+      "y:teacher|observed_label|r2|test": 0.6551231484625106,
+      "y__teacher|structure|structure_recovered|test": 0.0,
+      "y|observed_label|nmse|test": 0.3137204114427896,
+      "y|observed_label|nmse|validation": 0.3650341212593609,
+      "y|observed_label|r2|test": 0.6862795885572104,
+      "y|teacher_fidelity|r2|test": 0.6658916817746119
+     },
+     "status": "completed"
+    }
+   }
+  },
+  "graph_spatiotemporal_sr": {
+   "conditions": {
+    "{\"engine\": \"native_gp\", \"noise\": \"0.0\", \"noise_type\": \"all_student_t\", \"problem\": \"graph/capacitance\", \"representation\": \"dual\", \"seed\": 5, \"train_fraction\": \"0.5\"}": {
+     "equation": "dV/dt = ((-0.837077) + ((-0.995106) * ((-0.845) - pdiv(i, C))))",
+     "metrics": {
+      "V|derivative_label|nmse|test": 1.3963737154453269e-05,
+      "V|derivative_label|nmse|validation": 3.577299138915232e-05,
+      "V|derivative_label|r2|test": 0.9999860362628455,
+      "V|rollout|rollout_nmse|test": 1.9646449982885688e-05,
+      "V|structure|structure_recovered|test": 1.0
+     },
+     "status": "completed"
+    },
+    "{\"engine\": \"native_gp\", \"noise\": \"0.0\", \"noise_type\": \"all_student_t\", \"problem\": \"graph/capacitance\", \"representation\": \"dual\", \"seed\": 5, \"train_fraction\": \"1.0\"}": {
+     "equation": "dV/dt = (0.00319157 + (0.99666 * pdiv(i, C)))",
+     "metrics": {
+      "V|derivative_label|nmse|test": 7.202443993419379e-06,
+      "V|derivative_label|nmse|validation": 5.694630024821462e-05,
+      "V|derivative_label|r2|test": 0.9999927975560066,
+      "V|rollout|rollout_nmse|test": 5.156047290212856e-06,
+      "V|structure|structure_recovered|test": 1.0
+     },
+     "status": "completed"
+    },
+    "{\"engine\": \"native_gp\", \"noise\": \"0.0\", \"noise_type\": \"all_student_t\", \"problem\": \"graph/capacitance\", \"representation\": \"tabular\", \"seed\": 5, \"train_fraction\": \"0.5\"}": {
+     "equation": "dV/dt = (0.0037874 + (0.995106 * pdiv(i, C)))",
+     "metrics": {
+      "V|derivative_label|nmse|test": 1.396373715443525e-05,
+      "V|derivative_label|nmse|validation": 3.577299138915246e-05,
+      "V|derivative_label|r2|test": 0.9999860362628455,
+      "V|rollout|rollout_nmse|test": 1.96464499828732e-05,
+      "V|structure|structure_recovered|test": 1.0
+     },
+     "status": "completed"
+    },
+    "{\"engine\": \"native_gp\", \"noise\": \"0.0\", \"noise_type\": \"all_student_t\", \"problem\": \"graph/capacitance\", \"representation\": \"tabular\", \"seed\": 5, \"train_fraction\": \"1.0\"}": {
+     "equation": "dV/dt = (0.154258 + (0.803078 * i))",
+     "metrics": {
+      "V|derivative_label|nmse|test": 0.0213123222788639,
+      "V|derivative_label|nmse|validation": 0.03073350524235984,
+      "V|derivative_label|r2|test": 0.9786876777211361,
+      "V|rollout|rollout_nmse|test": 0.008998487799179224,
+      "V|structure|structure_recovered|test": 0.0
+     },
+     "status": "completed"
+    },
+    "{\"engine\": \"native_gp\", \"noise\": \"0.0\", \"noise_type\": \"all_student_t\", \"problem\": \"graph/heat\", \"representation\": \"dual\", \"seed\": 5, \"train_fraction\": \"0.5\"}": {
+     "equation": "du/dt = (0.101371 * u_xx)",
+     "metrics": {
+      "u_t|derivative_label|nmse|test": 0.00020686916430466868,
+      "u_t|derivative_label|nmse|validation": 0.0003328262867747703,
+      "u_t|derivative_label|r2|test": 0.9997931308356953,
+      "u|rollout|rollout_nmse|test": 8.20378135309272e-06,
+      "u|structure|structure_recovered|test": 1.0
+     },
+     "status": "completed"
+    },
+    "{\"engine\": \"native_gp\", \"noise\": \"0.0\", \"noise_type\": \"all_student_t\", \"problem\": \"graph/heat\", \"representation\": \"dual\", \"seed\": 5, \"train_fraction\": \"1.0\"}": {
+     "equation": "du/dt = (0.101262 * u_xx)",
+     "metrics": {
+      "u_t|derivative_label|nmse|test": 0.00021733271867406138,
+      "u_t|derivative_label|nmse|validation": 0.0003618545258583967,
+      "u_t|derivative_label|r2|test": 0.9997826672813259,
+      "u|rollout|rollout_nmse|test": 7.207796816356673e-06,
+      "u|structure|structure_recovered|test": 1.0
+     },
+     "status": "completed"
+    },
+    "{\"engine\": \"native_gp\", \"noise\": \"0.0\", \"noise_type\": \"all_student_t\", \"problem\": \"graph/heat\", \"representation\": \"tabular\", \"seed\": 5, \"train_fraction\": \"0.5\"}": {
+     "equation": "du/dt = (0.101371 * u_xx)",
+     "metrics": {
+      "u_t|derivative_label|nmse|test": 0.00020686916430466868,
+      "u_t|derivative_label|nmse|validation": 0.0003328262867747703,
+      "u_t|derivative_label|r2|test": 0.9997931308356953,
+      "u|rollout|rollout_nmse|test": 8.20378135309272e-06,
+      "u|structure|structure_recovered|test": 1.0
+     },
+     "status": "completed"
+    },
+    "{\"engine\": \"native_gp\", \"noise\": \"0.0\", \"noise_type\": \"all_student_t\", \"problem\": \"graph/heat\", \"representation\": \"tabular\", \"seed\": 5, \"train_fraction\": \"1.0\"}": {
+     "equation": "du/dt = (0.101262 * u_xx)",
+     "metrics": {
+      "u_t|derivative_label|nmse|test": 0.00021733271867406138,
+      "u_t|derivative_label|nmse|validation": 0.0003618545258583967,
+      "u_t|derivative_label|r2|test": 0.9997826672813259,
+      "u|rollout|rollout_nmse|test": 7.207796816356673e-06,
+      "u|structure|structure_recovered|test": 1.0
+     },
+     "status": "completed"
+    },
+    "{\"engine\": \"native_gp\", \"noise\": \"0.0\", \"noise_type\": \"all_student_t\", \"problem\": \"graph/hooke\", \"representation\": \"dual\", \"seed\": 5, \"train_fraction\": \"0.5\"}": {
+     "equation": "force = ((-1) * (x * k))",
+     "metrics": {
+      "force|observed_label|nmse|test": 0.0,
+      "force|observed_label|nmse|validation": 0.0,
+      "force|observed_label|r2|test": 1.0,
+      "force|structure|structure_recovered|test": 1.0
+     },
+     "status": "completed"
+    },
+    "{\"engine\": \"native_gp\", \"noise\": \"0.0\", \"noise_type\": \"all_student_t\", \"problem\": \"graph/hooke\", \"representation\": \"dual\", \"seed\": 5, \"train_fraction\": \"1.0\"}": {
+     "equation": "force = ((-48.0332) * x)",
+     "metrics": {
+      "force|observed_label|nmse|test": 0.21003476292507092,
+      "force|observed_label|nmse|validation": 0.18509508968372065,
+      "force|observed_label|r2|test": 0.789965237074929,
+      "force|structure|structure_recovered|test": 0.0
+     },
+     "status": "completed"
+    },
+    "{\"engine\": \"native_gp\", \"noise\": \"0.0\", \"noise_type\": \"all_student_t\", \"problem\": \"graph/hooke\", \"representation\": \"tabular\", \"seed\": 5, \"train_fraction\": \"0.5\"}": {
+     "equation": "force = ((-0.504541) * (1.982 * (x * k)))",
+     "metrics": {
+      "force|observed_label|nmse|test": 3.18914381773959e-32,
+      "force|observed_label|nmse|validation": 3.2969711857885424e-32,
+      "force|observed_label|r2|test": 1.0,
+      "force|structure|structure_recovered|test": 1.0
+     },
+     "status": "completed"
+    },
+    "{\"engine\": \"native_gp\", \"noise\": \"0.0\", \"noise_type\": \"all_student_t\", \"problem\": \"graph/hooke\", \"representation\": \"tabular\", \"seed\": 5, \"train_fraction\": \"1.0\"}": {
+     "equation": "force = ((-48.0332) * x)",
+     "metrics": {
+      "force|observed_label|nmse|test": 0.21003476304768112,
+      "force|observed_label|nmse|validation": 0.18509508972237435,
+      "force|observed_label|r2|test": 0.7899652369523189,
+      "force|structure|structure_recovered|test": 0.0
+     },
+     "status": "completed"
+    },
+    "{\"engine\": \"native_gp\", \"noise\": \"0.01\", \"noise_type\": \"all_student_t\", \"problem\": \"graph/capacitance\", \"representation\": \"dual\", \"seed\": 5, \"train_fraction\": \"0.5\"}": {
+     "equation": "dV/dt = (4.20512 + ((-2.21321) * C))",
+     "metrics": {
+      "V|derivative_label|nmse|test": 23.488856011274837,
+      "V|derivative_label|nmse|validation": 1.1316338193213367,
+      "V|derivative_label|r2|test": -22.488856011274837,
+      "V|rollout|rollout_nmse|test": 7.3465990689219876,
+      "V|structure|structure_recovered|test": 0.0
+     },
+     "status": "completed"
+    },
+    "{\"engine\": \"native_gp\", \"noise\": \"0.01\", \"noise_type\": \"all_student_t\", \"problem\": \"graph/capacitance\", \"representation\": \"dual\", \"seed\": 5, \"train_fraction\": \"1.0\"}": {
+     "equation": "dV/dt = (2.22174 + (0.777715 * ((i - C) - C)))",
+     "metrics": {
+      "V|derivative_label|nmse|test": 5.098582327062011,
+      "V|derivative_label|nmse|validation": 0.7369663098686612,
+      "V|derivative_label|r2|test": -4.098582327062012,
+      "V|rollout|rollout_nmse|test": 1.3593004942085287,
+      "V|structure|structure_recovered|test": 0.0
+     },
+     "status": "completed"
+    },
+    "{\"engine\": \"native_gp\", \"noise\": \"0.01\", \"noise_type\": \"all_student_t\", \"problem\": \"graph/capacitance\", \"representation\": \"tabular\", \"seed\": 5, \"train_fraction\": \"0.5\"}": {
+     "equation": "dV/dt = (2.32146 + (0.882309 * ((i - C) - C)))",
+     "metrics": {
+      "V|derivative_label|nmse|test": 5.291305282511661,
+      "V|derivative_label|nmse|validation": 0.5600731549123507,
+      "V|derivative_label|r2|test": -4.291305282511661,
+      "V|rollout|rollout_nmse|test": 1.433390326159457,
+      "V|structure|structure_recovered|test": 0.0
+     },
+     "status": "completed"
+    },
+    "{\"engine\": \"native_gp\", \"noise\": \"0.01\", \"noise_type\": \"all_student_t\", \"problem\": \"graph/capacitance\", \"representation\": \"tabular\", \"seed\": 5, \"train_fraction\": \"1.0\"}": {
+     "equation": "dV/dt = (2.22174 + (0.777715 * ((i - C) - C)))",
+     "metrics": {
+      "V|derivative_label|nmse|test": 5.098582327062011,
+      "V|derivative_label|nmse|validation": 0.7369663098686612,
+      "V|derivative_label|r2|test": -4.098582327062012,
+      "V|rollout|rollout_nmse|test": 1.3593004942085287,
+      "V|structure|structure_recovered|test": 0.0
+     },
+     "status": "completed"
+    },
+    "{\"engine\": \"native_gp\", \"noise\": \"0.01\", \"noise_type\": \"all_student_t\", \"problem\": \"graph/heat\", \"representation\": \"dual\", \"seed\": 5, \"train_fraction\": \"0.5\"}": {
+     "equation": "du/dt = (0.0971773 * u_xx)",
+     "metrics": {
+      "u_t|derivative_label|nmse|test": 0.0187933440354075,
+      "u_t|derivative_label|nmse|validation": 0.02153080199209783,
+      "u_t|derivative_label|r2|test": 0.9812066559645924,
+      "u|rollout|rollout_nmse|test": 0.00024430699047137664,
+      "u|structure|structure_recovered|test": 1.0
+     },
+     "status": "completed"
+    },
+    "{\"engine\": \"native_gp\", \"noise\": \"0.01\", \"noise_type\": \"all_student_t\", \"problem\": \"graph/heat\", \"representation\": \"dual\", \"seed\": 5, \"train_fraction\": \"1.0\"}": {
+     "equation": "du/dt = (0.0970354 * u_xx)",
+     "metrics": {
+      "u_t|derivative_label|nmse|test": 0.01891119414051331,
+      "u_t|derivative_label|nmse|validation": 0.021623865131434255,
+      "u_t|derivative_label|r2|test": 0.9810888058594867,
+      "u|rollout|rollout_nmse|test": 0.0002580674320704074,
+      "u|structure|structure_recovered|test": 1.0
+     },
+     "status": "completed"
+    },
+    "{\"engine\": \"native_gp\", \"noise\": \"0.01\", \"noise_type\": \"all_student_t\", \"problem\": \"graph/heat\", \"representation\": \"tabular\", \"seed\": 5, \"train_fraction\": \"0.5\"}": {
+     "equation": "du/dt = (0.0971773 * u_xx)",
+     "metrics": {
+      "u_t|derivative_label|nmse|test": 0.018793344036268728,
+      "u_t|derivative_label|nmse|validation": 0.021530801992774688,
+      "u_t|derivative_label|r2|test": 0.9812066559637312,
+      "u|rollout|rollout_nmse|test": 0.000244306990571542,
+      "u|structure|structure_recovered|test": 1.0
+     },
+     "status": "completed"
+    },
+    "{\"engine\": \"native_gp\", \"noise\": \"0.01\", \"noise_type\": \"all_student_t\", \"problem\": \"graph/heat\", \"representation\": \"tabular\", \"seed\": 5, \"train_fraction\": \"1.0\"}": {
+     "equation": "du/dt = (0.0970354 * u_xx)",
+     "metrics": {
+      "u_t|derivative_label|nmse|test": 0.01891119414051331,
+      "u_t|derivative_label|nmse|validation": 0.021623865131434255,
+      "u_t|derivative_label|r2|test": 0.9810888058594867,
+      "u|rollout|rollout_nmse|test": 0.0002580674320704074,
+      "u|structure|structure_recovered|test": 1.0
+     },
+     "status": "completed"
+    },
+    "{\"engine\": \"native_gp\", \"noise\": \"0.01\", \"noise_type\": \"all_student_t\", \"problem\": \"graph/hooke\", \"representation\": \"dual\", \"seed\": 5, \"train_fraction\": \"0.5\"}": {
+     "equation": "force = ((-0.999917) * (x * k))",
+     "metrics": {
+      "force|observed_label|nmse|test": 0.00026180754384430316,
+      "force|observed_label|nmse|validation": 0.00015073088272989668,
+      "force|observed_label|r2|test": 0.9997381924561557,
+      "force|structure|structure_recovered|test": 1.0
+     },
+     "status": "completed"
+    },
+    "{\"engine\": \"native_gp\", \"noise\": \"0.01\", \"noise_type\": \"all_student_t\", \"problem\": \"graph/hooke\", \"representation\": \"dual\", \"seed\": 5, \"train_fraction\": \"1.0\"}": {
+     "equation": "force = ((-53.8666) * x)",
+     "metrics": {
+      "force|observed_label|nmse|test": 0.08169681501869631,
+      "force|observed_label|nmse|validation": 0.19184692523871832,
+      "force|observed_label|r2|test": 0.9183031849813037,
+      "force|structure|structure_recovered|test": 0.0
+     },
+     "status": "completed"
+    },
+    "{\"engine\": \"native_gp\", \"noise\": \"0.01\", \"noise_type\": \"all_student_t\", \"problem\": \"graph/hooke\", \"representation\": \"tabular\", \"seed\": 5, \"train_fraction\": \"0.5\"}": {
+     "equation": "force = ((-0.999917) * (k * x))",
+     "metrics": {
+      "force|observed_label|nmse|test": 0.00026180754384430316,
+      "force|observed_label|nmse|validation": 0.00015073088272989668,
+      "force|observed_label|r2|test": 0.9997381924561557,
+      "force|structure|structure_recovered|test": 1.0
+     },
+     "status": "completed"
+    },
+    "{\"engine\": \"native_gp\", \"noise\": \"0.01\", \"noise_type\": \"all_student_t\", \"problem\": \"graph/hooke\", \"representation\": \"tabular\", \"seed\": 5, \"train_fraction\": \"1.0\"}": {
+     "equation": "force = ((-1.00034) * (x * k))",
+     "metrics": {
+      "force|observed_label|nmse|test": 0.0002594771451167656,
+      "force|observed_label|nmse|validation": 0.00015096109189719612,
+      "force|observed_label|r2|test": 0.9997405228548832,
+      "force|structure|structure_recovered|test": 1.0
+     },
+     "status": "completed"
+    }
+   }
+  },
+  "hidden_layer_distillation": {
+   "conditions": {
+    "{\"engine\": \"native_gp\", \"noise\": \"0.05\", \"problem\": \"algebraic/friedman1\", \"seed\": 11}": {
+     "equation": "y = head(4 symbolic neurons); h0 = (3.47545 + ((-2.33078) * (square(x2) + x1))); h1 = (5.48516 + (1.49085 * ((((-3.35656) - x6) - (x10 + (-1.71443))) - x4))); h2 = (0.237132 + ((-0.458184) * ((-1.5951) * (x5 + square(x4))))); h3 = (0.766873 * square(x3))",
+     "metrics": {
+      "y:direct_sr|observed_label|nmse|test": 0.6003132754818912,
+      "y:direct_sr|observed_label|nmse|validation": 0.4611894793748336,
+      "y:direct_sr|observed_label|r2|test": 0.3996867245181087,
+      "y:teacher|observed_label|nmse|test": 0.2447900675110667,
+      "y:teacher|observed_label|nmse|validation": 0.20280203876644604,
+      "y:teacher|observed_label|r2|test": 0.7552099324889333,
+      "y|observed_label|nmse|test": 0.4205572973250116,
+      "y|observed_label|nmse|validation": 0.35892266849105453,
+      "y|observed_label|r2|test": 0.5794427026749884,
+      "y|teacher_fidelity|r2|test": 0.7537038352449968
+     },
+     "status": "completed"
+    }
+   }
+  },
+  "llm_guided_sr": {
+   "conditions": {
+    "{\"engine\": \"native_gp\", \"noise\": \"0.01\", \"objective\": \"default\", \"problem\": \"llm_sr/ball_drop\", \"seed\": 11}": {
+     "equation": "v = (4.43004 * sqrt(h))",
+     "metrics": {
+      "v|observed_label|nmse|test": 0.00011508252270698331,
+      "v|observed_label|nmse|validation": 0.00012267936447562023,
+      "v|observed_label|r2|test": 0.999884917477293,
+      "v|structure|structure_recovered|test": 1.0
+     },
+     "status": "completed"
+    },
+    "{\"engine\": \"native_gp\", \"noise\": \"0.01\", \"objective\": \"llm_replay\", \"problem\": \"llm_sr/ball_drop\", \"seed\": 11}": {
+     "equation": "v = (11.7468 + (0.352127 * h))",
+     "metrics": {
+      "v|observed_label|nmse|test": 0.03892127270142312,
+      "v|observed_label|nmse|validation": 0.03712341950696287,
+      "v|observed_label|r2|test": 0.9610787272985769,
+      "v|structure|structure_recovered|test": 0.0
+     },
+     "status": "completed"
+    }
+   }
+  },
+  "particle_interface_closure": {
+   "conditions": {
+    "{\"engine\": \"native_gp\", \"noise\": \"0.0\", \"problem\": \"ode/particle_interface_family\", \"seed\": 3}": {
+     "equation": "closure_force = ((-0.75628) * drho)",
+     "metrics": {
+      "closure:abaid_baseline|events|event_class_agreement|test": 1.0,
+      "closure:abaid_baseline|rollout|rollout_position_rmse|test": 0.00387202717725526,
+      "closure|events|event_class_agreement|test": 0.0,
+      "closure|residual_label|nmse|test": 1.0007986576156942,
+      "closure|residual_label|nmse|validation": 0.9788114996964401,
+      "closure|residual_label|r2|test": -0.0007986576156941982,
+      "closure|rollout|rollout_position_rmse|test": 0.010558636010753998,
+      "closure|structure|structure_recovered|test": 0.0
+     },
+     "status": "completed"
+    }
+   }
+  },
+  "physics_diffusion_enrichment": {
+   "conditions": {
+    "{\"engine\": \"native_gp\", \"enrichment\": \"generative_physics\", \"noise\": \"0.0\", \"problem\": \"diffusion/navier_stokes\", \"retained_frames\": \"4\", \"seed\": 2}": {
+     "equation": "v_t = 0.575744",
+     "metrics": {
+      "p|field_fidelity|field_nmse|validation": 13660.888505396768,
+      "u|field_fidelity|field_nmse|validation": 62.42832831167644,
+      "v_t|observed_label|nmse|test": 244.37338216674877,
+      "v_t|observed_label|nmse|validation": 1.0005572260415585,
+      "v_t|observed_label|r2|test": -243.37338216674877,
+      "v_t|structure|structure_recovered|test": 0.0,
+      "v|field_fidelity|field_nmse|validation": 78.10716291263498
+     },
+     "status": "completed"
+    },
+    "{\"engine\": \"native_gp\", \"enrichment\": \"generative_physics\", \"noise\": \"0.0\", \"problem\": \"pde/heat_2d\", \"retained_frames\": \"4\", \"seed\": 2}": {
+     "equation": "u_t = (0.0878213 * lap_u)",
+     "metrics": {
+      "u_t|observed_label|nmse|test": 0.01678912461361024,
+      "u_t|observed_label|nmse|validation": 0.09334708487806095,
+      "u_t|observed_label|r2|test": 0.9832108753863897,
+      "u_t|structure|structure_recovered|test": 0.0,
+      "u|field_fidelity|field_nmse|validation": 0.018243894514704723
+     },
+     "status": "completed"
+    },
+    "{\"engine\": \"native_gp\", \"enrichment\": \"interpolation\", \"noise\": \"0.0\", \"problem\": \"diffusion/navier_stokes\", \"retained_frames\": \"4\", \"seed\": 2}": {
+     "equation": "v_t = (-0.00243873)",
+     "metrics": {
+      "p|field_fidelity|field_nmse|validation": 3.163387609736068e-05,
+      "u|field_fidelity|field_nmse|validation": 2.7497260799062624e-05,
+      "v_t|observed_label|nmse|test": 1.0042664179774414,
+      "v_t|observed_label|nmse|validation": 1.002415092750088,
+      "v_t|observed_label|r2|test": -0.004266417977441428,
+      "v_t|structure|structure_recovered|test": 0.0,
+      "v|field_fidelity|field_nmse|validation": 1.3815171365417794e-05
+     },
+     "status": "completed"
+    },
+    "{\"engine\": \"native_gp\", \"enrichment\": \"interpolation\", \"noise\": \"0.0\", \"problem\": \"pde/heat_2d\", \"retained_frames\": \"4\", \"seed\": 2}": {
+     "equation": "u_t = (0.0759853 * lap_u)",
+     "metrics": {
+      "u_t|observed_label|nmse|test": 0.060929988581322286,
+      "u_t|observed_label|nmse|validation": 0.08632090186852785,
+      "u_t|observed_label|r2|test": 0.9390700114186777,
+      "u_t|structure|structure_recovered|test": 0.0,
+      "u|field_fidelity|field_nmse|validation": 0.012965583175580553
+     },
+     "status": "completed"
+    },
+    "{\"engine\": \"native_gp\", \"enrichment\": \"real_only\", \"noise\": \"0.0\", \"problem\": \"diffusion/navier_stokes\", \"retained_frames\": \"4\", \"seed\": 2}": {
+     "equation": "v_t = ((-0.15118) * adv_y)",
+     "metrics": {
+      "v_t|observed_label|nmse|test": 0.9946517114892622,
+      "v_t|observed_label|nmse|validation": 0.8989120666323402,
+      "v_t|observed_label|r2|test": 0.005348288510737764,
+      "v_t|structure|structure_recovered|test": 0.0
+     },
+     "status": "completed"
+    },
+    "{\"engine\": \"native_gp\", \"enrichment\": \"real_only\", \"noise\": \"0.0\", \"problem\": \"pde/heat_2d\", \"retained_frames\": \"4\", \"seed\": 2}": {
+     "equation": "u_t = (0.0873504 * lap_u)",
+     "metrics": {
+      "u_t|observed_label|nmse|test": 0.01812352505263361,
+      "u_t|observed_label|nmse|validation": 0.012464853163670447,
+      "u_t|observed_label|r2|test": 0.9818764749473664,
+      "u_t|structure|structure_recovered|test": 0.0
+     },
+     "status": "completed"
+    }
+   }
+  },
+  "ried": {
+   "conditions": {
+    "{\"engine\": \"native_gp\", \"noise\": \"0.0\", \"noise_type\": \"both_gaussian\", \"observation\": \"Cd\", \"problem\": \"ried/ball_drop\", \"reconstruction\": \"gated_encoder\", \"seed\": 11}": {
+     "equation": "a = (11.0429 + ((-0.127077) * (v * pexp(zd1))))",
+     "metrics": {
+      "a|observed_label|nmse|test": 0.6847235085370581,
+      "a|observed_label|nmse|validation": 0.3062535554223842,
+      "a|observed_label|r2|test": 0.3152764914629419,
+      "a|structure|structure_recovered|test": 0.0
+     },
+     "status": "completed"
+    },
+    "{\"engine\": \"native_gp\", \"noise\": \"0.0\", \"noise_type\": \"both_gaussian\", \"observation\": \"Cd\", \"problem\": \"ried/ball_drop\", \"reconstruction\": \"none\", \"seed\": 11}": {
+     "equation": "a = (10.6159 + ((-0.164683) * (r * v)))",
+     "metrics": {
+      "a|observed_label|nmse|test": 0.5677449512500132,
+      "a|observed_label|nmse|validation": 0.3898341057971316,
+      "a|observed_label|r2|test": 0.43225504874998677,
+      "a|structure|structure_recovered|test": 0.0
+     },
+     "status": "completed"
+    },
+    "{\"engine\": \"native_gp\", \"noise\": \"0.0\", \"noise_type\": \"both_gaussian\", \"observation\": \"Cd\", \"problem\": \"ried/ball_drop\", \"reconstruction\": \"ukf\", \"seed\": 11}": {
+     "equation": "a = (10.6159 + ((-0.164683) * (r * v)))",
+     "metrics": {
+      "a|observed_label|nmse|test": 0.5677449512500132,
+      "a|observed_label|nmse|validation": 0.3898341057971316,
+      "a|observed_label|r2|test": 0.43225504874998677,
+      "a|structure|structure_recovered|test": 0.0
+     },
+     "status": "completed"
+    },
+    "{\"engine\": \"native_gp\", \"noise\": \"0.0\", \"noise_type\": \"both_gaussian\", \"observation\": \"full\", \"problem\": \"ried/ball_drop\", \"reconstruction\": \"none\", \"seed\": 11}": {
+     "equation": "a = (8.73399 + (41.9392 * pdiv((r * v), ((r - m) - (r + pdiv(0.239, r))))))",
+     "metrics": {
+      "a|observed_label|nmse|test": 0.6857221741827916,
+      "a|observed_label|nmse|validation": 0.25083105869751576,
+      "a|observed_label|r2|test": 0.3142778258172083,
+      "a|structure|structure_recovered|test": 0.0
+     },
+     "status": "completed"
+    },
+    "{\"engine\": \"native_gp\", \"noise\": \"0.05\", \"noise_type\": \"both_gaussian\", \"observation\": \"Cd\", \"problem\": \"ried/ball_drop\", \"reconstruction\": \"gated_encoder\", \"seed\": 11}": {
+     "equation": "a = (1.34452 + ((-1.98458) * (((-1.0463) - (1.599 - zd0)) - zs0)))",
+     "metrics": {
+      "a|observed_label|nmse|test": 0.7059314963363529,
+      "a|observed_label|nmse|validation": 0.7936611266206746,
+      "a|observed_label|r2|test": 0.2940685036636471,
+      "a|structure|structure_recovered|test": 0.0
+     },
+     "status": "completed"
+    },
+    "{\"engine\": \"native_gp\", \"noise\": \"0.05\", \"noise_type\": \"both_gaussian\", \"observation\": \"Cd\", \"problem\": \"ried/ball_drop\", \"reconstruction\": \"none\", \"seed\": 11}": {
+     "equation": "a = (4.78439 + (0.00486206 * h))",
+     "metrics": {
+      "a|observed_label|nmse|test": 1.1085782518027365,
+      "a|observed_label|nmse|validation": 0.7430804461317607,
+      "a|observed_label|r2|test": -0.1085782518027365,
+      "a|structure|structure_recovered|test": 0.0
+     },
+     "status": "completed"
+    },
+    "{\"engine\": \"native_gp\", \"noise\": \"0.05\", \"noise_type\": \"both_gaussian\", \"observation\": \"Cd\", \"problem\": \"ried/ball_drop\", \"reconstruction\": \"ukf\", \"seed\": 11}": {
+     "equation": "a = (4.78439 + (0.00486206 * h))",
+     "metrics": {
+      "a|observed_label|nmse|test": 1.1085782518027365,
+      "a|observed_label|nmse|validation": 0.7430804461317607,
+      "a|observed_label|r2|test": -0.1085782518027365,
+      "a|structure|structure_recovered|test": 0.0
+     },
+     "status": "completed"
+    },
+    "{\"engine\": \"native_gp\", \"noise\": \"0.05\", \"noise_type\": \"both_gaussian\", \"observation\": \"full\", \"problem\": \"ried/ball_drop\", \"reconstruction\": \"none\", \"seed\": 11}": {
+     "equation": "a = (9.2666 + ((-0.1088) * (r * v)))",
+     "metrics": {
+      "a|observed_label|nmse|test": 0.3411656304680929,
+      "a|observed_label|nmse|validation": 0.44875302247417725,
+      "a|observed_label|r2|test": 0.6588343695319071,
+      "a|structure|structure_recovered|test": 0.0
+     },
+     "status": "completed"
+    }
+   }
+  },
+  "scimed": {
+   "conditions": {
+    "{\"engine\": \"native_gp\", \"knowledge\": \"00000\", \"noise\": \"0.02\", \"problem\": \"scimed/exp_e\", \"seed\": 11}": {
+     "equation": "f = ((-9.28538) + ((-1.18275) * (h4 * ((h1 * (h3 * (-0.970903))) - (h3 * h2)))))",
+     "metrics": {
+      "f:ga|structure|structure_recovered|test": 0.0,
+      "f:las_vegas|structure|structure_recovered|test": 0.0,
+      "f|observed_label|nmse|test": 0.06326498390173521,
+      "f|observed_label|nmse|validation": 0.08255619332383078,
+      "f|observed_label|r2|test": 0.9367350160982648,
+      "f|structure|structure_recovered|test": 0.0
+     },
+     "status": "completed"
+    },
+    "{\"engine\": \"native_gp\", \"knowledge\": \"11111\", \"noise\": \"0.02\", \"problem\": \"scimed/exp_e\", \"seed\": 11}": {
+     "equation": "f = (0.998993 * (((h1 * (h4 - 0.910574)) * h3) * h3))",
+     "metrics": {
+      "f:ga|structure|structure_recovered|test": 0.0,
+      "f:las_vegas|structure|structure_recovered|test": 0.0,
+      "f|observed_label|nmse|test": 0.17026207484347947,
+      "f|observed_label|nmse|validation": 0.1556040765007237,
+      "f|observed_label|r2|test": 0.8297379251565206,
+      "f|structure|structure_recovered|test": 0.0
+     },
+     "status": "completed"
+    }
+   }
+  }
+ },
+ "schema_version": 1,
+ "stack": {
+  "machine": "x86_64",
+  "numpy": "2.4.6",
+  "python": "3.13.18",
+  "scipy": "1.17.1"
+ }
+}

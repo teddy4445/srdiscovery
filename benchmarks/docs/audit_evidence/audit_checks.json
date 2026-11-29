@@ -1,0 +1,423 @@
+{
+  "activation_distillation_frozen_layer": {
+    "n_neurons": 4,
+    "pass": true,
+    "statuses": [
+      "ok",
+      "ok",
+      "ok",
+      "ok"
+    ]
+  },
+  "closure_fixture_event_classes": {
+    "classified": {
+      "bouncing": [
+        "bouncing",
+        0.52
+      ],
+      "minimum": [
+        "minimum",
+        0.3500000000000001
+      ],
+      "no_minimum": [
+        "no_minimum",
+        null
+      ]
+    },
+    "pass": true
+  },
+  "diffusion_frame_contract": {
+    "pass": true
+  },
+  "gplearn_exact_operator_export": {
+    "mapping": {
+      "add": "add",
+      "mul": "mul",
+      "pdiv": "div",
+      "sub": "sub"
+    },
+    "operators": [
+      "add",
+      "gp_div",
+      "mul",
+      "sub"
+    ],
+    "pass": true
+  },
+  "graph_dual_objective_in_search": {
+    "pass": true,
+    "simulator_calls": {
+      "train_objective": 81,
+      "validation_objective": 6
+    }
+  },
+  "graph_general_modes_physics_terms": {
+    "capacitance": {
+      "coupling": "in_search",
+      "terms": [
+        "bc",
+        "complexity",
+        "constants",
+        "derivative",
+        "mmd",
+        "nmse",
+        "node",
+        "parsimony_penalty",
+        "raw",
+        "symm"
+      ],
+      "train_units": 2
+    },
+    "hooke": {
+      "coupling": "in_search",
+      "terms": [
+        "complexity",
+        "constants",
+        "derivative",
+        "mmd",
+        "nmse",
+        "node",
+        "parsimony_penalty",
+        "raw",
+        "symm"
+      ],
+      "train_units": 38
+    },
+    "pass": true
+  },
+  "hooke_cli_artifacts_and_selection": {
+    "exit_code": 0,
+    "n_candidates": 33,
+    "pass": true,
+    "selected": "((-1.00217) * (k * x))",
+    "selection_recomputed_from_validation": true,
+    "split_sizes": {
+      "test": 40,
+      "train": 120,
+      "validation": 40
+    },
+    "structure_metric_splits": [
+      "test"
+    ]
+  },
+  "in_search_objective_changes_search": {
+    "coupling_modes": [
+      "native_fit",
+      "in_search"
+    ],
+    "note": "native engine only; no rerank or external_proposal arm exists yet",
+    "pass": true,
+    "r2_default": 0.9998482652414022,
+    "r2_reversed": -1.4137298797796299e+25
+  },
+  "llm_in_search_offline_replay_paired": {
+    "answer_disclosed": false,
+    "note": "scores come from the deterministic HeuristicProvider stand-in, not an LLM",
+    "pass": true,
+    "prompt_id": "plausibility/A/original-v1",
+    "provider": "replay",
+    "stats": {
+      "budget_exhausted": 0,
+      "cache_hits": 157,
+      "fallback_neutral": 0,
+      "latency_s": 0.0,
+      "malformed": 0,
+      "model_calls": 0,
+      "replay_misses": 0
+    }
+  },
+  "noise_protocol_enrichment_tracks_public_data": {
+    "data_trial": "dataset file <tmp>/pmlb/1027_ESL/1027_ESL.tsv.gz missing; run `srdiscovery fetch papers/boosting_distillation --dest <tmp>`",
+    "divergence": 4.516878594345252e-16,
+    "pass": true
+  },
+  "output_distillation_targets_and_controls": {
+    "lineage": {
+      "origin": "derived",
+      "sources": [
+        "x1",
+        "x2",
+        "x3",
+        "x4",
+        "x5",
+        "x6",
+        "x7",
+        "x8",
+        "x9",
+        "x10"
+      ],
+      "transform": "teacher:knn:in_sample"
+    },
+    "pass": true,
+    "student_target_rows": {
+      "test": "observed (evaluation only)",
+      "train": "teacher",
+      "validation": "teacher"
+    }
+  },
+  "paired_arms_share_data_split": {
+    "arms": [
+      "none",
+      "rollout"
+    ],
+    "calibration": [
+      "none",
+      "improved"
+    ],
+    "pass": true
+  },
+  "paper_smoke_recipes_report_status": {
+    "n_completed": 8,
+    "papers": {
+      "boosting_distillation": {
+        "exit_code": 0,
+        "missing": [],
+        "n_missing": 0,
+        "optional_missing": [],
+        "status": "completed",
+        "trial_counts": {
+          "completed": 4
+        }
+      },
+      "graph_spatiotemporal_sr": {
+        "exit_code": 0,
+        "missing": [],
+        "n_missing": 0,
+        "optional_missing": [],
+        "status": "completed",
+        "trial_counts": {
+          "completed": 24
+        }
+      },
+      "hidden_layer_distillation": {
+        "exit_code": 0,
+        "missing": [],
+        "n_missing": 0,
+        "optional_missing": [],
+        "status": "completed",
+        "trial_counts": {
+          "completed": 1
+        }
+      },
+      "llm_guided_sr": {
+        "exit_code": 0,
+        "missing": [],
+        "n_missing": 0,
+        "optional_missing": [],
+        "status": "completed",
+        "trial_counts": {
+          "completed": 2
+        }
+      },
+      "particle_interface_closure": {
+        "exit_code": 0,
+        "missing": [],
+        "n_missing": 0,
+        "optional_missing": [],
+        "status": "completed",
+        "trial_counts": {
+          "completed": 1
+        }
+      },
+      "physics_diffusion_enrichment": {
+        "exit_code": 0,
+        "missing": [],
+        "n_missing": 0,
+        "optional_missing": [],
+        "status": "completed",
+        "trial_counts": {
+          "completed": 6
+        }
+      },
+      "ried": {
+        "exit_code": 0,
+        "missing": [],
+        "n_missing": 0,
+        "optional_missing": [],
+        "status": "completed",
+        "trial_counts": {
+          "completed": 8
+        }
+      },
+      "scimed": {
+        "exit_code": 0,
+        "missing": [],
+        "n_missing": 0,
+        "optional_missing": [],
+        "status": "completed",
+        "trial_counts": {
+          "completed": 2
+        }
+      }
+    },
+    "pass": true
+  },
+  "per_trial_timeout_recorded": {
+    "counts": {
+      "timed_out": 1
+    },
+    "pass": true
+  },
+  "report_regenerates_without_search": {
+    "error": null,
+    "pass": true
+  },
+  "ried_mask_boundary_and_reconstruction": {
+    "pass": true,
+    "search_variables": {
+      "Cd/gated_encoder/noise0.0": [
+        "h",
+        "v",
+        "m",
+        "r",
+        "zs1",
+        "zd1"
+      ],
+      "Cd/gated_encoder/noise0.05": [
+        "h",
+        "v",
+        "m",
+        "r",
+        "zs0",
+        "zs1",
+        "zd0"
+      ],
+      "Cd/none/noise0.0": [
+        "h",
+        "v",
+        "m",
+        "r"
+      ],
+      "Cd/none/noise0.05": [
+        "h",
+        "v",
+        "m",
+        "r"
+      ],
+      "Cd/ukf/noise0.0": [
+        "h",
+        "v",
+        "m",
+        "r",
+        "ukf_Cd"
+      ],
+      "Cd/ukf/noise0.05": [
+        "h",
+        "v",
+        "m",
+        "r"
+      ],
+      "full/none/noise0.0": [
+        "h",
+        "v",
+        "Cd",
+        "m",
+        "r"
+      ],
+      "full/none/noise0.05": [
+        "h",
+        "v",
+        "Cd",
+        "m",
+        "r"
+      ]
+    }
+  },
+  "scimed_feature_groups_gates_knowledge": {
+    "gates_on": {
+      "consensus": {
+        "fraction": 0.3333333333333333,
+        "passed": false,
+        "structure": "add(1.0,mul(1.0,mul(add(add(h1,h3),h2),mul(add(h3,h3),h4))))",
+        "threshold": 0.6
+      },
+      "quality": {
+        "mean_t_test_p_value": 0.9524694298957018,
+        "passed": true,
+        "rule": "t_test_or_consensus",
+        "threshold": 0.8,
+        "validation_r2": 0.8456841215161823
+      }
+    },
+    "las_vegas_on": true,
+    "pass": true,
+    "performance_gap": {
+      "automl_validation_r2": 0.772100077209631,
+      "flagged": false,
+      "gap": -0.07229584628964536,
+      "interpretation": "no AutoML-SR gap beyond threshold",
+      "sr_validation_r2": 0.8443959234992764
+    },
+    "selected": [
+      "h1",
+      "h2",
+      "h3",
+      "h4",
+      "h5",
+      "h7",
+      "h8",
+      "h9",
+      "h10",
+      "h12"
+    ]
+  },
+  "search_problem_excludes_test_and_reference": {
+    "n_test": 40,
+    "n_train": 120,
+    "n_validation": 40,
+    "pass": true,
+    "search_problem_fields": [
+      "answer_disclosed",
+      "grammar",
+      "metadata",
+      "model_form",
+      "priors",
+      "target",
+      "train",
+      "units",
+      "validation",
+      "variables",
+      "y_train",
+      "y_validation"
+    ]
+  },
+  "sho_grouped_split_rollout_vs_derivative": {
+    "derivative_lineage": {
+      "origin": "derived",
+      "sources": [
+        "x",
+        "t"
+      ],
+      "transform": "time_derivative/central2/v1"
+    },
+    "exit_code": 0,
+    "pass": true,
+    "rollout_nmse": [
+      0.0002462490814113919
+    ],
+    "rollout_trajectories": [
+      "traj007",
+      "traj010",
+      "traj014",
+      "traj016"
+    ],
+    "structure": {
+      "v": 1.0,
+      "x": 1.0
+    },
+    "test_trajectories": [
+      "traj007",
+      "traj010",
+      "traj014",
+      "traj016"
+    ]
+  },
+  "study_interrupt_resume_cli": {
+    "completed_before_resume": 3,
+    "final_statuses": [
+      "completed"
+    ],
+    "n_trials": 8,
+    "pass": true
+  }
+}

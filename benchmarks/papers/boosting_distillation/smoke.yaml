@@ -1,0 +1,33 @@
+schema_version: 1
+recipe_id: boosting_distillation
+profile: smoke
+status: smoke-tested
+paper:
+  title: "Follow the Forest Trail: Distillation by Gradient Boosting Models to Enhance Symbolic Regression Performance"
+  identifier: 10.1109/ACCESS.2026.3657793
+  pdf: gbm_to_sr.pdf
+note: >
+  Mechanism smoke test on the public Friedman #1 fixture with a k-NN teacher (core
+  install), with teacher/student/direct-SR response surfaces. The paper's
+  XGBoost-via-TPOT teacher, QLattice/Feyn student and public tables are in study.yaml. Student and paired direct-SR control share rows, split and
+  budget; both are scored against observed labels and teacher predictions.
+requires: [distillation.output, distillation.response_surface, teacher.knn, generator.friedman1,
+           engine.native_gp]
+external_blockers:
+  - code/data on request only; dataset versions not pinned
+  - paper datasets: only Wine Quality is reachable (PMLB mirror); see study.yaml
+study:
+  schema_version: 1
+  study_id: gbm-distillation-smoke
+  seeds: [11, 23]
+  workflow: output_distillation
+  matrix:
+    problem: [algebraic/friedman1]
+    noise: [0.05]
+    teacher: [knn]
+    target_mode: [in_sample, cross_fit]
+  budget: {max_generations: 8, population_size: 80}
+  workflow_options:
+    output_distillation:
+      teacher_options: {k: 5, weights: uniform}   # distance weights reproduce training labels exactly in-sample
+      response_surface: true

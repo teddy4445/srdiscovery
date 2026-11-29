@@ -1,0 +1,36 @@
+schema_version: 1
+problem_id: graph/delayed_logistic
+title: Delayed logistic (Hutchinson) with teacher-forced lag
+kind: trajectory
+model_form: ode_rhs
+generator: graph_benchmark
+parameters:
+  system: delayed_logistic
+  distractors: true
+states:
+- x
+time: t
+target: x
+reference:
+  expression: x * (1 - x_lag)
+  source: generator ground truth; evaluation only
+distractors:
+- f1 = a sin(b t + c)
+- f2 = a cos(b t + c)
+- f3 = a t^2 + b t + c
+- eta ~ N(0, 1)
+symmetries: []
+split:
+  policy: grouped
+  fractions:
+    train: 0.6
+    validation: 0.2
+    test: 0.2
+grammar:
+  operators:
+    add: 1
+    sub: 1
+    mul: 1
+  max_depth: 4
+  max_size: 11
+structure_rtol: 0.05

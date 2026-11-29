@@ -1,0 +1,27 @@
+# Core smoke suite: one algebraic and one dynamical problem, clean and
+# noisy, two seeds. Deterministic: budgets are generation/population caps only.
+schema_version: 1
+study_id: core-smoke
+description: >
+  Hooke's law (direct SR on random-row splits) and the simple harmonic
+  oscillator (ODE right-hand side on grouped trajectory splits), each with a
+  clean and a noisy observation profile.
+profile: smoke
+seeds: [11, 23]
+matrix:
+  problem: [algebraic/hooke, ode/simple_harmonic_oscillator]
+  noise: [0.0, 0.02]
+  engine: [native_gp]
+split: auto            # problem default: random_rows (tabular), grouped (trajectories)
+budget:
+  max_generations: 15
+  population_size: 120
+selection:
+  partition: validation
+  policy: pareto_error_complexity
+calibration: none
+metrics: [mae, rmse, nmse, r2, rollout_nmse, rollout_failures, structure_recovered]
+profiles:
+  reference:
+    budget: {max_generations: 40, population_size: 300}
+    seeds: [11, 23, 37, 41, 53]

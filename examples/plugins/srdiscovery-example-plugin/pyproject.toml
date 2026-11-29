@@ -1,0 +1,20 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "srdiscovery-example-plugin"
+version = "0.1.0"
+description = "Example srdiscovery plugin: a random-sampling search engine and a PCA reconstructor"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+dependencies = ["srdiscovery"]
+
+[project.entry-points."srdiscovery.engines"]
+random_sampling = "srd_example_plugin:RandomSamplingSearch"
+
+[project.entry-points."srdiscovery.reconstructors"]
+pca_latent = "srd_example_plugin:PCAReconstructor"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/srd_example_plugin"]

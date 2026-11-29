@@ -1,0 +1,49 @@
+schema_version: 1
+recipe_id: ried
+profile: smoke
+status: smoke-tested
+paper:
+  title: Symbolic Regression Reconstruction Under Partial Observability (RIED)
+  identifier: manuscript (supplied PDF; no DOI)
+  pdf: Gilad_master___Symbolic_Regression_Reconstruction_Under_Partial_Observability.pdf
+note: >
+  Mechanism smoke test on the paper's ball-drop system (Table 2 ranges, reduced to 30
+  trajectories x 32 observations) with the drag coefficient hidden. Arms on one grouped
+  split: full information, observed-only, UKF with the declared ball-drop physics model,
+  and the gated static/dynamic encoder; learned latents pass through backward elimination
+  with the appendix cost. Two noise levels (0, 5% Gaussian on inputs and target) use the
+  paper's noise protocol: encoder fitted on the clean data and frozen, SR and selection
+  refitted on noisy data, test metrics on the clean target.
+requires: [workflow.partial_observability, data.masks, generator.ried_systems, reconstruction.ukf,
+           reconstruction.gated_encoder, reconstruction.ried_physics_models,
+           ried.backward_latent_elimination, ried.appendix_cost,
+           ried.clean_encoder_noise_protocol, evaluation.tree_edit_distance, engine.native_gp]
+external_blockers:
+  - supplementary generator/estimator code not in hand (generators reconstructed from Table 2)
+  - paper-scale (torch) GRU encoder and PINN; CPU autograd references are used here
+study:
+  schema_version: 1
+  study_id: ried-smoke
+  seeds: [11]
+  workflow: partial_observability
+  matrix:
+    problem: [ried/ball_drop]
+    observation: [full, Cd]
+    reconstruction: [none, ukf, gated_encoder]
+    noise_type: [both_gaussian]
+    noise: [0.0, 0.05]
+  exclude:
+    - {observation: full, reconstruction: ukf}
+    - {observation: full, reconstruction: gated_encoder}
+  masks:
+    Cd: {hidden: [Cd], kind: static}
+  problem_overrides:
+    ried/ball_drop: {n_trajectories: 30, n_points: 32}
+  budget: {max_generations: 10, population_size: 100}
+  workflow_options:
+    partial_observability:
+      encoder_training: clean
+      reconstruction_options:
+        ukf: {model: ried_ball_drop}
+        gated_encoder: {steps: 150}
+      latent_selection: {cost: appendix, delta: 0.005, reps: 1}

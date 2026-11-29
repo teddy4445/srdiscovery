@@ -1,0 +1,45 @@
+name: reproduce
+# Scheduled / manual paper recipes. Smoke profiles run on CPU; paper profiles
+# need pinned environments and are triggered manually.
+on:
+  workflow_dispatch:
+    inputs:
+      profile:
+        description: smoke | reference | paper
+        default: smoke
+  schedule:
+    - cron: "41 2 * * 0"   # weekly recipes
+    - cron: "23 1 * * *"   # nightly reference-profile recovery tests
+jobs:
+  recipes:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        paper: [scimed, llm_guided_sr, graph_spatiotemporal_sr, ried, physics_diffusion_enrichment,
+                particle_interface_closure, boosting_distillation, hidden_layer_distillation]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+        with: {python-version: "3.12"}
+      - run: uv sync --all-packages --extra dev
+      - name: Fetch public datasets (SHA-256 verified; missing inputs are recorded)
+        run: uv run srdiscovery fetch benchmarks/papers/${{ matrix.paper }} --dest data || true
+      - name: Reproduce
+        run: uv run srbench reproduce benchmarks/papers/${{ matrix.paper }} --profile ${{ inputs.profile || 'smoke' }} --output runs/${{ matrix.paper }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: reproduce-${{ matrix.paper }}
+          path: runs/${{ matrix.paper }}
+  nightly-reference:
+    # Reference-profile recovery tests (pytest -m reference); scheduled, never blocks core CI.
+    runs-on: ubuntu-latest
+    env: {PYTHONHASHSEED: "0", OMP_NUM_THREADS: "1"}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+        with: {python-version: "3.12"}
+      - run: uv sync --all-packages --extra dev --locked
+      - run: uv run pytest -q -m reference --run-reference tests/scientific_regression
+      - run: uv run pytest -q -m reference --run-reference benchmarks/tests/scientific_regression

@@ -1,0 +1,14 @@
+schema_version: 1
+problem_id: pde/heat_1d
+title: 1-D heat equation, zero-flux walls (graph-SR toy)
+kind: trajectory
+model_form: pde_rhs
+generator: heat_1d
+parameters: {n_runs: 6, nx: 32, nt: 41, t_max: 0.5, kappa: 0.1}
+states: [u]
+time: t
+target: u
+reference: {expression: "0.1 * u_xx", source: analytic modal solution; evaluation only}
+split: {policy: grouped, fractions: {train: 0.5, validation: 0.25, test: 0.25}}
+grammar: {operators: {add: 1.0, sub: 1.0, mul: 1.0}, max_depth: 3, max_size: 7}
+structure_rtol: 0.05

@@ -1,0 +1,38 @@
+schema_version: 1
+problem_id: graph/stefan_boltzmann
+title: Stefan-Boltzmann law with distractors
+kind: tabular
+model_form: explicit_map
+generator: graph_benchmark
+parameters:
+  system: stefan_boltzmann
+  distractors: true
+  base_parameters:
+    n_samples: 400
+target: P
+reference:
+  expression: 5.670374e-08 * eps * A * T**4
+  source: generator ground truth; evaluation only
+distractors:
+- f1 = a sin(b t + c)
+- f2 = a cos(b t + c)
+- f3 = a t^2 + b t + c
+- eta ~ N(0, 1)
+symmetries:
+- kind: even
+  variable: T
+split:
+  policy: random_rows
+  fractions:
+    train: 0.6
+    validation: 0.2
+    test: 0.2
+grammar:
+  operators:
+    add: 1
+    sub: 1
+    mul: 1
+    square: 0.5
+  max_depth: 5
+  max_size: 13
+structure_rtol: 0.05

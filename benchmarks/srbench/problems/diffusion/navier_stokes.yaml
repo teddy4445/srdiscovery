@@ -1,0 +1,33 @@
+schema_version: 1
+problem_id: diffusion/navier_stokes
+title: 'PhysLDM Navier-Stokes track: v-momentum (periodic box)'
+kind: trajectory
+model_form: explicit_map
+generator: navier_stokes_2d
+parameters:
+  n_runs: 40
+states:
+- u
+- v
+- p
+time: t
+target: v_t
+reference:
+  expression: -(adv_x) - adv_y - p_y + nu * lap_v
+  source: generator ground truth; evaluation only
+split:
+  policy: grouped
+  fractions:
+    train: 0.5
+    validation: 0.25
+    test: 0.25
+grammar:
+  operators:
+    add: 1
+    sub: 1
+    mul: 1
+    pdiv: 1
+  max_size: 15
+structure_rtol: 0.1
+notes: train runs = fully observed generator library; validation runs = sparse experiments; test runs
+  = full-rate evaluation

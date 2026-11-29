@@ -1,0 +1,41 @@
+schema_version: 1
+problem_id: graph/sho
+title: Simple harmonic oscillator (dv/dt, x teacher-forced) with distractors
+kind: trajectory
+model_form: ode_rhs
+generator: graph_benchmark
+parameters:
+  system: sho
+  distractors: true
+  base_parameters:
+    n_trajectories: 20
+    n_points: 101
+states:
+- v
+time: t
+target: v
+reference:
+  expression: -(4.0 * x)
+  source: generator ground truth; evaluation only
+distractors:
+- f1 = a sin(b t + c)
+- f2 = a cos(b t + c)
+- f3 = a t^2 + b t + c
+- eta ~ N(0, 1)
+symmetries:
+- kind: odd
+  variable: x
+split:
+  policy: grouped
+  fractions:
+    train: 0.6
+    validation: 0.2
+    test: 0.2
+grammar:
+  operators:
+    add: 1
+    sub: 1
+    mul: 1
+  max_depth: 4
+  max_size: 9
+structure_rtol: 0.05

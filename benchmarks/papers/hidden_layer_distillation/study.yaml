@@ -1,0 +1,164 @@
+schema_version: 1
+recipe_id: hidden_layer_distillation
+profile: paper
+status: specified
+paper:
+  title: Interpretable knowledge distillation via symbolic regression for feedforward neural networks
+  identifier: 10.1007/s00521-026-12067-2
+  pdf: distillation_sr_nn.pdf
+requires:
+- distillation.activation
+- teacher.mlp
+- distillation.symbolic_layer_head
+- engine.feyn
+- engine.gplearn
+- engine.native_gp
+- datasets.pmlb_tables
+- evaluation.statistics
+external_blockers:
+- 17 of 20 datasets (OpenML/Materials Benchmark) not reachable here
+- PySR needs Julia
+- Feyn/QLattice community licence is non-commercial
+note: '''main'' (Tables 1-2, Fig. 3): teacher MLP (2 x 32 ReLU, Adam lr 0.2, batch 128, 300 epochs) vs
+  direct SR vs the symbolic-layer student (SR on last-hidden-layer activations + linear head), 10 random 70/30 splits,
+  SR engines gplearn (defaults), QLattice/Feyn (complexity 20) and PySR (30 populations, 30 iterations); paired
+  Wilcoxon signed-rank by dataset and seed (paired_tests.csv). Datasets: the paper''s OpenML 560, 562, 574 via verified
+  PMLB mirrors (`srdiscovery fetch papers/hidden_layer_distillation --dest data`); the other 17 (OpenML 8/507/549/550/45103,
+  Materials Benchmark) are missing inputs, and a 20-table PMLB substitute suite is run separately (''substitute'').
+  Paper lr 0.2 is unusually high; ''lr'' study compares 0.2 with 0.01.'
+studies:
+  main:
+    schema_version: 1
+    workflow: activation_distillation
+    seeds: 10
+    split: &id001
+      policy: random_rows
+      fractions:
+        train: 0.56
+        validation: 0.14
+        test: 0.3
+    engine_options: &id002
+      gplearn:
+        budget:
+          max_generations: 20
+          population_size: 1000
+      feyn:
+        max_complexity: 20
+        budget:
+          max_generations: 10
+      pysr:
+        populations: 30
+        niterations: 30
+        timeout_in_seconds: 600
+    budget: &id003
+      max_generations: 20
+      population_size: 1000
+    workflow_options: &id004
+      activation_distillation:
+        teacher_options: &id007
+          hidden:
+          - 32
+          - 32
+          lr: 0.2
+          epochs: 300
+          batch_size: 128
+    optional: &id005
+      engine:
+      - feyn
+      - gplearn
+      - pysr
+    study_id: nn-main
+    matrix:
+      problem:
+      - tabular/560_bodyfat
+      - tabular/562_cpu_small
+      - tabular/574_house_16h
+      engine:
+      - gplearn
+      - feyn
+      - pysr
+      - native_gp
+    profiles:
+      reference: &id006
+        seeds: 3
+        budget:
+          max_generations: 15
+          population_size: 150
+        matrix:
+          engine:
+          - native_gp
+        workflow_options:
+          activation_distillation:
+            teacher_options:
+              epochs: 150
+  substitute:
+    schema_version: 1
+    workflow: activation_distillation
+    seeds: 10
+    split: *id001
+    engine_options: *id002
+    budget: *id003
+    workflow_options: *id004
+    optional: *id005
+    study_id: nn-substitute
+    matrix:
+      problem:
+      - tabular/1027_esl
+      - tabular/1028_swd
+      - tabular/1029_lev
+      - tabular/1030_era
+      - tabular/210_cloud
+      - tabular/228_elusage
+      - tabular/229_pwlinear
+      - tabular/230_machine_cpu
+      - tabular/522_pm10
+      - tabular/547_no2
+      - tabular/529_pollen
+      - tabular/192_vineyard
+      - tabular/1096_facultysalaries
+      - tabular/1089_uscrime
+      - tabular/527_analcatdata_election2000
+      - tabular/542_pollution
+      - tabular/557_analcatdata_apnea1
+      - tabular/556_analcatdata_apnea2
+      - tabular/523_analcatdata_neavote
+      - tabular/519_vinnie
+      engine:
+      - gplearn
+      - feyn
+      - pysr
+      - native_gp
+    profiles:
+      reference: *id006
+  lr:
+    schema_version: 1
+    workflow: activation_distillation
+    seeds: 10
+    split: *id001
+    engine_options: *id002
+    budget: *id003
+    workflow_options:
+      activation_distillation:
+        teacher_options: *id007
+        variants:
+          lr_0.2: {}
+          lr_0.01:
+            teacher_options:
+              lr: 0.01
+    optional: *id005
+    study_id: nn-lr
+    matrix:
+      problem:
+      - tabular/560_bodyfat
+      - tabular/562_cpu_small
+      engine:
+      - native_gp
+      variant:
+      - lr_0.2
+      - lr_0.01
+    profiles:
+      reference:
+        seeds: 3
+        budget:
+          max_generations: 15
+          population_size: 150

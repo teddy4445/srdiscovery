@@ -1,0 +1,44 @@
+schema_version: 1
+recipe_id: llm_guided_sr
+profile: smoke
+status: smoke-tested
+paper:
+  title: Knowledge integration for physics-informed symbolic regression using pre-trained large language models
+  identifier: 10.1038/s41598-026-35327-6
+  pdf: llm_sr.pdf
+note: >
+  Offline mechanism smoke test on the paper's free-fall system (original generator: five
+  predictors m, r, h, air_res, t; v = sqrt(2 g h); 1% Gaussian noise). The LLM arm uses
+  the original prompt (variant A, verbatim from src/llm_models.py) and the original reply
+  parser, but its replies come from a recorded replay fixture produced by the
+  deterministic HeuristicProvider stand-in (units-based dimensional check,
+  complexity-based simplicity, distractor-based realism). It is NOT a language model.
+  The paired no-LLM arm runs on the same data, split and budget. Re-record with
+  tools/record_llm_fixture.py if search code changes (replay misses fail loudly).
+requires: [knowledge.llm_scorer, knowledge.llm_replay_cache, knowledge.units,
+           generator.llm_sr_physics, engine.native_gp]
+external_blockers:
+  - Falcon-7B / Mistral-7B / Llama-2-7B weights (not run yet; Llama 2 is gated) for live scores
+  - PySR needs Julia
+study:
+  schema_version: 1
+  study_id: llm-guided-smoke
+  seeds: [11]
+  matrix:
+    problem: [llm_sr/ball_drop]
+    noise: [0.01]
+    objective: [default, llm_replay]
+  budget: {max_generations: 10, population_size: 80, early_stop_rel_improvement: 0.001,
+           early_stop_patience: 3}
+  objectives:
+    llm_replay:
+      kind: llm
+      provider: replay
+      fixture: ../../tests/fixtures/ball_drop_original_prompt_replay.jsonl
+      model_id: heuristic-standin
+      model_revision: v1
+      prompt_variant: A
+      prompt_version: original-v1
+      reply_format: original
+      implausible: [m, r, air_res]
+      weight: 0.5

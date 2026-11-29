@@ -1,0 +1,21 @@
+schema_version: 1
+recipe_id: particle_interface_closure
+profile: paper
+status: specified
+paper:
+  title: Physics-informed symbolic regression reveals a delayed oscillatory closure for particle-interface
+    dynamics
+  identifier: 10.1088/2632-2153/ae9c8b
+  pdf: teddy_alex_p.pdf
+requires:
+- workflow.closure
+- dynamics.trajectory_smoothing
+- dynamics.interface_event_detection
+- dynamics.density_profile_fit
+- generator.particle_interface_synthetic
+- baseline.abaid
+- dynamics.rollout_calibration
+external_blockers:
+- 'RESTRICTED DATA: water-salt and water-glycerol trajectories require authorised access'
+- public profile must use a synthetic fixture with expected event classes
+study: null

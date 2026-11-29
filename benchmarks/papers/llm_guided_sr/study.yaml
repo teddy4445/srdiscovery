@@ -1,0 +1,141 @@
+schema_version: 1
+recipe_id: llm_guided_sr
+profile: paper
+status: specified
+paper:
+  title: Knowledge integration for physics-informed symbolic regression using pre-trained large language
+    models
+  identifier: 10.1038/s41598-026-35327-6
+  pdf: llm_sr.pdf
+note: >
+  Four studies on the three systems of the original code (llm_sr/ball_drop, shm, wave):
+  benchmark (3 SR engines x {no LLM, Mistral, Llama-2, Falcon}, Table 2), prompts
+  (variants A-H, Table 2 prompt study), noise (zero-mean Gaussian on target / features /
+  both, 1-5%, Table 3) and noise_biased (mean 1% of each column's mean, Table 4); 25
+  seeds each. The LLM penalty is applied inside search, as the paper describes; the
+  original code never passes it to the SR engines (papers/llm_guided_sr/original_code.md,
+  finding 1), so the no-LLM arm is what the original code's equation path computes.
+  The paper profile uses the paper's ~50,000 samples per system (the original code
+  defaults to 500). Engine settings follow Table 1 except gplearn's parsimony, which the paper does not
+  quantify (the original code's 5e5 is used). `--profile reference` replaces the three
+  LLMs by the deterministic heuristic stand-in and runs 5 seeds with the native engine
+  (DEAP/gplearn/PySR are recorded as unavailable when their extras are missing).
+requires: [knowledge.llm_scorer, knowledge.llm_replay_cache, knowledge.llm_original_prompt,
+           generator.llm_sr_physics, data.gaussian_biased_noise,
+           evaluation.expression_tree_distance, engine.native_gp]
+external_blockers:
+  - Mistral-7B / Llama-2-7B (gated) / Falcon-7B weights and a GPU; pin model revisions before running (model_revision is a placeholder)
+  - PySR needs Julia
+_llm: &llm
+  kind: llm
+  provider: transformers
+  model_revision: main
+  load_in_4bit: true
+  prompt_version: original-v1
+  reply_format: original
+  prompt_variant: A
+  weight: 0.333
+  columns: from_generator
+  experiment: from_generator
+  ground_truth: original_text
+_stand_in: &standin {provider: heuristic, model_id: heuristic-standin, model_revision: v1,
+                      implausible: [m, r, air_res]}
+_engines: &engines
+  deap: {p_crossover: 0.05, p_mutation: 0.01, tournament_size: 3, max_depth: 8, init_depth: [1, 1]}
+  gplearn: {parsimony_coefficient: 500000.0, rerank: true}
+  pysr: {loss: "HuberLoss()", rerank: true, complexity_of_operators: {"^": 4}}
+_budget: &budget {max_generations: 50, population_size: 100, early_stop_rel_improvement: 0.001,
+                  early_stop_patience: 3}
+_grammar: &grammar
+  operators: {add: 1.0, sub: 1.0, mul: 1.0, pdiv: 1.0, neg: 0.5, pexp: 0.5, plog: 0.5, sin: 0.5, cos: 0.5}
+_seeds: &seeds 25
+studies:
+  benchmark:
+    schema_version: 1
+    study_id: llm-sr-benchmark
+    seeds: *seeds
+    matrix:
+      problem: [llm_sr/ball_drop, llm_sr/shm, llm_sr/wave]
+      engine: [native_gp, deap, gplearn, pysr]
+      objective: [default, mistral, llama, falcon]
+      noise: [0.01]
+    optional: {engine: [deap, gplearn, pysr]}
+    budget: *budget
+    grammar: *grammar
+    engine_options: *engines
+    objectives:
+      mistral: {<<: *llm, model_id: mistral}
+      llama: {<<: *llm, model_id: llama}
+      falcon: {<<: *llm, model_id: falcon}
+    profiles:
+      paper: {problem_overrides: {llm_sr/ball_drop: {n_samples: 50000}, llm_sr/shm: {n_samples: 50000}, llm_sr/wave: {n_samples: 50000}}}
+      reference:
+        seeds: 5
+        objectives: {mistral: *standin, llama: *standin, falcon: *standin}
+  prompts:
+    schema_version: 1
+    study_id: llm-sr-prompts
+    seeds: *seeds
+    matrix:
+      problem: [llm_sr/ball_drop, llm_sr/shm, llm_sr/wave]
+      engine: [native_gp, deap]
+      objective: [default, prompt_A, prompt_B, prompt_C, prompt_D, prompt_E, prompt_F, prompt_G, prompt_H]
+      noise: [0.01]
+    optional: {engine: [deap]}
+    budget: *budget
+    grammar: *grammar
+    engine_options: *engines
+    objectives:
+      prompt_A: {<<: *llm, model_id: mistral, prompt_variant: A}
+      prompt_B: {<<: *llm, model_id: mistral, prompt_variant: B}
+      prompt_C: {<<: *llm, model_id: mistral, prompt_variant: C}
+      prompt_D: {<<: *llm, model_id: mistral, prompt_variant: D, allow_answer_disclosure: true}
+      prompt_E: {<<: *llm, model_id: mistral, prompt_variant: E}
+      prompt_F: {<<: *llm, model_id: mistral, prompt_variant: F, allow_answer_disclosure: true}
+      prompt_G: {<<: *llm, model_id: mistral, prompt_variant: G, allow_answer_disclosure: true}
+      prompt_H: {<<: *llm, model_id: mistral, prompt_variant: H, allow_answer_disclosure: true}
+    profiles:
+      paper: {problem_overrides: {llm_sr/ball_drop: {n_samples: 50000}, llm_sr/shm: {n_samples: 50000}, llm_sr/wave: {n_samples: 50000}}}
+      reference:
+        seeds: 5
+        objectives: {prompt_A: *standin, prompt_B: *standin, prompt_C: *standin,
+                     prompt_D: *standin, prompt_E: *standin, prompt_F: *standin,
+                     prompt_G: *standin, prompt_H: *standin}
+  noise:
+    schema_version: 1
+    study_id: llm-sr-noise
+    seeds: *seeds
+    matrix:
+      problem: [llm_sr/ball_drop, llm_sr/shm, llm_sr/wave]
+      engine: [native_gp, deap, gplearn, pysr]
+      objective: [default, mistral]
+      noise_type: [target, inputs_gaussian, both_gaussian]
+      noise: [0.01, 0.02, 0.03, 0.04, 0.05]
+    optional: {engine: [deap, gplearn, pysr]}
+    budget: *budget
+    grammar: *grammar
+    engine_options: *engines
+    objectives:
+      mistral: {<<: *llm, model_id: mistral}
+    profiles:
+      paper: {problem_overrides: {llm_sr/ball_drop: {n_samples: 50000}, llm_sr/shm: {n_samples: 50000}, llm_sr/wave: {n_samples: 50000}}}
+      reference: {seeds: 5, objectives: {mistral: *standin}}
+  noise_biased:
+    schema_version: 1
+    study_id: llm-sr-noise-biased
+    seeds: *seeds
+    matrix:
+      problem: [llm_sr/ball_drop, llm_sr/shm, llm_sr/wave]
+      engine: [native_gp, deap, gplearn, pysr]
+      objective: [default, mistral]
+      noise_type: [target_biased, inputs_biased, both_biased]
+      noise: [0.01, 0.02, 0.03, 0.04, 0.05]
+    optional: {engine: [deap, gplearn, pysr]}
+    budget: *budget
+    grammar: *grammar
+    engine_options: *engines
+    objectives:
+      mistral: {<<: *llm, model_id: mistral}
+    profiles:
+      paper: {problem_overrides: {llm_sr/ball_drop: {n_samples: 50000}, llm_sr/shm: {n_samples: 50000}, llm_sr/wave: {n_samples: 50000}}}
+      reference: {seeds: 5, objectives: {mistral: *standin}}

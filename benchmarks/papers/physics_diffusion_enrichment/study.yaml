@@ -1,0 +1,171 @@
+schema_version: 1
+recipe_id: physics_diffusion_enrichment
+profile: paper
+status: specified
+paper:
+  title: Data Enrichment for Symbolic Regression Using Diffusion Models (PhysLDM)
+  identifier: arXiv:2606.00988v1
+  pdf: 2606.00988v1.pdf
+requires:
+- data.field_batch
+- enrichment.spatiotemporal_vae
+- enrichment.conditional_latent_denoiser
+- enrichment.heun_sampler
+- enrichment.trained_latent_corrector
+- enrichment.physics_tracks
+- generator.diffusion_tracks
+- workflow.generative_enrichment
+- engine.native_gp
+- generator.navier_stokes_obstacle
+external_blockers:
+- torch extra and GPU hours for the paper's 3-D VAE / 3-D U-Net / residual corrector
+- PGDM repository commit and checkpoints not pinned
+- PySR needs Julia
+- paper grid 128 x 128 cells (anisotropic); here square cells 128 x 32
+note: 'Tracks diffusion/heat_fourier, diffusion/navier_stokes_obstacle (cylinder wake on a MAC grid,
+  as in the paper), diffusion/navier_stokes (fast periodic variant) and diffusion/gravity_potential. Study ''sparsity''
+  (Table 3): N in {2, 4, 8, 16} retained frames x {Real only, Real+LDM, Real+PhysLDM} (+ linear interpolation as
+  an extra baseline) x {DEAP, gplearn, PySR} with Table-2 settings; paper scale 30 experiment sequences x 5 seeds
+  = 150 paired runs per level and engine (120 runs per track: 60 library, 30 experiments, 30 test). Study ''synthetic_only''
+  (Table 4): SR on generated frames only (N = 2 measured frames condition the completion; the paper generates without
+  retained frames). Every trial reports field fidelity and track physical-validity metrics (Table 5) for the completed
+  sequences and for the ground truth. CPU deviations: PCA encoder, MLP EDM denoiser anchored to interpolation, ridge
+  latent corrector trained on cached decoded library completions plus a physics projection (Navier-Stokes: Leray
+  projection and pressure Poisson solve; gravity: single-mass trajectory fit);  `--profile reference` uses 40 runs
+  per track, native GP and 2 seeds.'
+studies:
+  sparsity:
+    schema_version: 1
+    workflow: generative_enrichment
+    seeds: 5
+    budget: &id001
+      max_generations: 12
+      population_size: 300
+    engine_options: &id002
+      deap:
+        tournament_size: 7
+        max_depth: 6
+        init_depth:
+        - 1
+        - 4
+        p_crossover: 0.7
+        p_mutation: 0.2
+        parsimony: 0.0001
+        budget:
+          max_generations: 12
+          population_size: 300
+      gplearn:
+        tournament_size: 20
+        parsimony_coefficient: 0.001
+        const_range:
+        - -0.25
+        - 0.25
+        init_depth:
+        - 1
+        - 4
+        budget:
+          max_generations: 8
+          population_size: 500
+      pysr:
+        niterations: 3
+        population_size: 20
+        parsimony: 0.0
+        maxsize: 30
+        model_selection: best
+    optional: &id003
+      engine:
+      - deap
+      - gplearn
+      - pysr
+    workflow_options: &id004
+      generative_enrichment:
+        pipeline_options:
+          n_components: 16
+          hidden: 128
+          steps: 1000
+        max_rows_per_part: 1500
+    study_id: generative_physics-sparsity
+    matrix:
+      problem: &id005
+      - diffusion/heat_fourier
+      - diffusion/navier_stokes
+      - diffusion/navier_stokes_obstacle
+      - diffusion/gravity_potential
+      engine:
+      - deap
+      - gplearn
+      - pysr
+      - native_gp
+      retained_frames:
+      - 2
+      - 4
+      - 8
+      - 16
+      enrichment:
+      - real_only
+      - interpolation
+      - generative
+      - generative_physics
+    profiles:
+      paper: &id006
+        problem_overrides:
+          diffusion/heat_fourier:
+            n_runs: 120
+          diffusion/navier_stokes:
+            n_runs: 120
+          diffusion/gravity_potential:
+            n_runs: 120
+          diffusion/navier_stokes_obstacle:
+            n_runs: 120
+      reference:
+        seeds: 2
+        budget: &id007
+          max_generations: 10
+          population_size: 100
+        matrix:
+          engine:
+          - native_gp
+          retained_frames:
+          - 2
+          - 4
+          - 8
+        workflow_options: &id008
+          generative_enrichment:
+            pipeline_options:
+              steps: 400
+        problem_overrides:
+          diffusion/navier_stokes_obstacle:
+            n_runs: 16
+  synthetic_only:
+    schema_version: 1
+    workflow: generative_enrichment
+    seeds: 5
+    budget: *id001
+    engine_options: *id002
+    optional: *id003
+    workflow_options: *id004
+    study_id: generative_physics-synthetic-only
+    matrix:
+      problem: *id005
+      engine:
+      - deap
+      - gplearn
+      - pysr
+      - native_gp
+      retained_frames:
+      - 2
+      enrichment:
+      - generative_only
+      - generative_physics_only
+    profiles:
+      paper: *id006
+      reference:
+        seeds: 2
+        budget: *id007
+        matrix:
+          engine:
+          - native_gp
+        workflow_options: *id008
+        problem_overrides:
+          diffusion/navier_stokes_obstacle:
+            n_runs: 16

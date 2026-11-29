@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://srdiscovery.invalid/schemas/problem/v1",
+  "title": "benchmark problem definition (schema_version 1)",
+  "type": "object",
+  "required": ["schema_version", "problem_id", "kind", "generator"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "problem_id": {"type": "string", "pattern": "^[a-z0-9_]+/[a-z0-9_]+$"},
+    "title": {"type": "string"},
+    "kind": {"enum": ["tabular", "trajectory"]},
+    "model_form": {"enum": ["explicit_map", "ode_rhs", "pde_rhs", "integral_law", "delay", "discrete_map", "residual_closure"]},
+    "generator": {"type": "string"},
+    "parameters": {"type": "object"},
+    "variables": {"type": "array", "items": {"type": "object", "required": ["id", "role"]}},
+    "target": {"type": "string"},
+    "states": {"type": "array", "items": {"type": "string"}},
+    "time": {"type": "string"},
+    "reference": {"type": "object", "required": ["source"]},
+    "split": {"type": "object"},
+    "grammar": {"type": "object"},
+    "solver": {"type": "object"},
+    "derivatives": {"type": "object"},
+    "structure_rtol": {"type": "number", "exclusiveMinimum": 0}
+  }
+}

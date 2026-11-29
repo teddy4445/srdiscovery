@@ -1,0 +1,225 @@
+schema_version: 1
+recipe_id: boosting_distillation
+profile: paper
+status: specified
+paper:
+  title: 'Follow the Forest Trail: Distillation by Gradient Boosting Models to Enhance Symbolic Regression Performance'
+  identifier: 10.1109/ACCESS.2026.3657793
+  pdf: gbm_to_sr.pdf
+requires:
+- distillation.output
+- distillation.response_surface
+- teacher.xgboost_tpot
+- teacher.random_forest
+- teacher.knn
+- engine.feyn
+- engine.gplearn
+- engine.native_gp
+- datasets.pmlb_tables
+external_blockers:
+- code on request only
+- wildfire danger index and Kaggle/UCI tables not reachable (Wine Quality via PMLB only)
+- PySR needs Julia
+- Feyn/QLattice community licence is non-commercial
+note: 'Studies on public tables fetched and SHA-256 verified by `srdiscovery fetch papers/boosting_distillation
+  --dest data` (PMLB mirrors): the paper''s Wine Quality red/white, plus a 10-table substitute robustness suite
+  (not the paper''s datasets; the wildfire index and the Kaggle/UCI tables are not yet obtained and stay missing
+  inputs in data_manifest.yaml). ''main'' (Fig. 3-4, Table 2): XGBoost-via-TPOT teacher (15 min) distilled into
+  QLattice/Feyn, gplearn (50 generations, parsimony 0.01) and PySR students vs the paired direct-SR control, 50
+  repeated 80/20 splits, in-sample teacher targets (the paper''s protocol) and cross-fitted targets; response surfaces
+  for the two most important features. ''teacher_time'' (1/5/10/20 min TPOT) and ''teachers'' (XGBoost-TPOT, random
+  forest, k-NN). Trials whose data file is missing are recorded as unavailable with the fetch command.'
+studies:
+  main:
+    schema_version: 1
+    workflow: output_distillation
+    seeds: 50
+    split: &id001
+      policy: random_rows
+      fractions:
+        train: 0.64
+        validation: 0.16
+        test: 0.2
+    engine_options: &id002
+      gplearn:
+        parsimony_coefficient: 0.01
+        rerank: false
+        budget:
+          max_generations: 50
+          population_size: 1000
+      feyn:
+        max_complexity: 10
+        criterion: bic
+        budget:
+          max_generations: 10
+      pysr:
+        populations: 15
+    budget: &id003
+      max_generations: 50
+      population_size: 1000
+    workflow_options: &id007
+      output_distillation:
+        teacher_options: &id004
+          max_time_mins: 15
+        response_surface: true
+        teacher_options_by_teacher: &id005
+          xgboost_tpot:
+            max_time_mins: 15
+            cv: 5
+          random_forest:
+            n_estimators: 200
+          knn:
+            k: 5
+            weights: uniform
+    optional: &id006
+      engine:
+      - feyn
+      - gplearn
+      - pysr
+      teacher:
+      - xgboost_tpot
+      - random_forest
+    study_id: gbm-main
+    matrix:
+      problem:
+      - tabular/wine_quality_red
+      - tabular/wine_quality_white
+      - tabular/1027_esl
+      - tabular/1028_swd
+      - tabular/1029_lev
+      - tabular/1030_era
+      - tabular/210_cloud
+      - tabular/228_elusage
+      - tabular/229_pwlinear
+      - tabular/230_machine_cpu
+      - tabular/522_pm10
+      - tabular/547_no2
+      engine:
+      - feyn
+      - gplearn
+      - pysr
+      - native_gp
+      teacher:
+      - xgboost_tpot
+      target_mode:
+      - in_sample
+      - cross_fit
+    profiles:
+      reference:
+        seeds: 3
+        budget: &id008
+          max_generations: 15
+          population_size: 150
+        matrix:
+          engine:
+          - native_gp
+          teacher:
+          - random_forest
+        workflow_options: &id009
+          output_distillation:
+            teacher_options_by_teacher:
+              random_forest:
+                n_estimators: 100
+  teacher_time:
+    schema_version: 1
+    workflow: output_distillation
+    seeds: 50
+    split: *id001
+    engine_options: *id002
+    budget: *id003
+    workflow_options:
+      output_distillation:
+        teacher_options: *id004
+        response_surface: true
+        teacher_options_by_teacher: *id005
+        variants:
+          tpot_1min:
+            teacher_options_by_teacher:
+              xgboost_tpot:
+                max_time_mins: 1
+          tpot_5min:
+            teacher_options_by_teacher:
+              xgboost_tpot:
+                max_time_mins: 5
+          tpot_10min:
+            teacher_options_by_teacher:
+              xgboost_tpot:
+                max_time_mins: 10
+          tpot_20min:
+            teacher_options_by_teacher:
+              xgboost_tpot:
+                max_time_mins: 20
+    optional: *id006
+    study_id: gbm-teacher-time
+    matrix:
+      problem:
+      - tabular/wine_quality_red
+      - tabular/wine_quality_white
+      engine:
+      - feyn
+      - native_gp
+      teacher:
+      - xgboost_tpot
+      target_mode:
+      - in_sample
+      variant:
+      - tpot_1min
+      - tpot_5min
+      - tpot_10min
+      - tpot_20min
+    profiles:
+      reference:
+        seeds: 2
+        budget:
+          max_generations: 15
+          population_size: 150
+        matrix:
+          engine:
+          - native_gp
+          variant:
+          - tpot_1min
+  teachers:
+    schema_version: 1
+    workflow: output_distillation
+    seeds: 50
+    split: *id001
+    engine_options: *id002
+    budget: *id003
+    workflow_options: *id007
+    optional: *id006
+    study_id: gbm-teachers
+    matrix:
+      problem:
+      - tabular/wine_quality_red
+      - tabular/wine_quality_white
+      - tabular/1027_esl
+      - tabular/1028_swd
+      - tabular/1029_lev
+      - tabular/1030_era
+      - tabular/210_cloud
+      - tabular/228_elusage
+      - tabular/229_pwlinear
+      - tabular/230_machine_cpu
+      - tabular/522_pm10
+      - tabular/547_no2
+      engine:
+      - feyn
+      - gplearn
+      - native_gp
+      teacher:
+      - xgboost_tpot
+      - random_forest
+      - knn
+      target_mode:
+      - in_sample
+    profiles:
+      reference:
+        seeds: 3
+        budget: *id008
+        matrix:
+          engine:
+          - native_gp
+          teacher:
+          - random_forest
+          - knn
+        workflow_options: *id009

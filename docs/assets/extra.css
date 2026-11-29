@@ -1,0 +1,30 @@
+/* srdiscovery house style: paper, ink, one blue, one orange accent */
+:root, [data-md-color-scheme="default"] {
+  --md-primary-fg-color: #F9F9F9;
+  --md-primary-fg-color--light: #FFFFFF;
+  --md-primary-fg-color--dark: #EDEDED;
+  --md-primary-bg-color: #191919;
+  --md-primary-bg-color--light: #555555;
+  --md-accent-fg-color: #F47230;
+  --md-typeset-a-color: #1F6FC9;
+}
+[data-md-color-scheme="slate"] {
+  --md-primary-fg-color: #191919;
+  --md-primary-fg-color--light: #222222;
+  --md-primary-fg-color--dark: #111111;
+  --md-primary-bg-color: #F2F2F2;
+  --md-primary-bg-color--light: #BBBBBB;
+  --md-accent-fg-color: #F47230;
+  --md-typeset-a-color: #5AA2F0;
+}
+.md-header { border-bottom: 1px solid rgba(0, 0, 0, .08); box-shadow: none; }
+[data-md-color-scheme="slate"] .md-header { border-bottom-color: rgba(255, 255, 255, .08); }
+.md-tabs { background: var(--md-primary-fg-color); }
+.md-header__button.md-logo img { height: 1.6rem; }
+/* dark theme: swap black ink for light ink in the logos (keeps blue and orange) */
+[data-md-color-scheme="slate"] .md-header__button.md-logo img,
+[data-md-color-scheme="slate"] img.ink-logo { filter: invert(1) hue-rotate(180deg); }
+.md-typeset img.figure { border-radius: 10px; border: 1px solid rgba(0, 0, 0, .08); }
+.md-typeset .caption { display: block; margin-top: -.6em; font-size: .72rem; color: var(--md-default-fg-color--light); }
+.md-typeset video { width: 100%; border-radius: 10px; }
+.md-footer-meta a { color: inherit; text-decoration: underline; }

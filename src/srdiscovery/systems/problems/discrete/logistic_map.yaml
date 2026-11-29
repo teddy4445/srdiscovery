@@ -1,0 +1,13 @@
+schema_version: 1
+problem_id: discrete/logistic_map
+title: Logistic map x[k+1] = r x[k] (1 - x[k])
+kind: trajectory
+model_form: discrete_map
+generator: logistic_map
+parameters: {n_trajectories: 12, n_steps: 40, r: 3.7}
+states: [x]
+time: t
+reference: {equations: {x: "3.7 * x * (1 - x)"}, source: analytic map; evaluation only}
+split: {policy: grouped, fractions: {train: 0.6, validation: 0.2, test: 0.2}}
+grammar: {operators: {add: 1.0, sub: 1.0, mul: 1.0}, max_depth: 4, max_size: 9}
+structure_rtol: 0.02

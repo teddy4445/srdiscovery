@@ -1,0 +1,15 @@
+schema_version: 1
+problem_id: events/two_body_collision
+title: 1-D elastic two-body collision events
+kind: tabular
+grouped: true          # each event is its own group (independent events)
+model_form: explicit_map
+generator: two_body_collision
+parameters: {n_events: 300, mass_levels: [0.5, 1.0, 2.0, 4.0]}
+target: v1
+reference:
+  expression: "((m1 - m2) * u1 + 2 * m2 * u2) / (m1 + m2)"
+  source: analytic elastic collision; evaluation only
+split: {policy: grouped, fractions: {train: 0.6, validation: 0.2, test: 0.2}}
+grammar: {operators: {add: 1.0, sub: 1.0, mul: 1.0, pdiv: 1.0}, max_depth: 5, max_size: 17}
+structure_rtol: 0.05

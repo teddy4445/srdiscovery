@@ -1,0 +1,17 @@
+schema_version: 1
+recipe_id: scimed
+sources:
+- id: scimed_generators
+  description: synthetic data from the original generators (constant acceleration, steady free fall
+    with drag cases 1-3), ported into srdiscovery.benchmarks.generators; nothing to download
+  retrieval: generated (see papers/scimed/original_code.md for the pinned original files)
+  version: LironSimon/SciMED@master, fetched 2026-11-29 (file SHA-256 in original_code.md)
+  sha256: null
+  license: article CC BY 4.0; original code MIT (Copyright (c) 2022 Teddy Lazebnik)
+  redistributable: true
+- id: scimed_exp_e
+  description: experiment E generator reconstructed from Table 3 (absent from the original code)
+  retrieval: generated
+  version: srdiscovery scimed_exp_e
+  sha256: null
+  redistributable: true

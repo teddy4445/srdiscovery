@@ -1,0 +1,14 @@
+schema_version: 1
+problem_id: ode/capacitor_charging
+title: RC capacitor charging V' = (Vs - V) / RC
+kind: trajectory
+model_form: ode_rhs
+generator: capacitor_charging
+parameters: {n_trajectories: 12, n_points: 101, t_max: 5.0}
+states: [V]
+time: t
+reference: {equations: {V: "(Vs - V) / RC"}, source: analytic circuit law}
+derivatives: {method: central2}
+split: {policy: grouped, fractions: {train: 0.6, validation: 0.2, test: 0.2}}
+grammar: {operators: {add: 1.0, sub: 1.0, mul: 1.0, pdiv: 1.0}, max_depth: 4, max_size: 9}
+structure_rtol: 0.05

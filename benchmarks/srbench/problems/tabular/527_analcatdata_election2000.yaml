@@ -1,0 +1,24 @@
+schema_version: 1
+problem_id: tabular/527_analcatdata_election2000
+title: PMLB 527_analcatdata_election2000 (public regression table)
+kind: tabular
+model_form: explicit_map
+generator: tabular_file
+parameters:
+  dataset: pmlb/527_analcatdata_election2000
+  manifest: papers/hidden_layer_distillation
+target: target
+split:
+  policy: random_rows
+  fractions:
+    train: 0.6
+    validation: 0.2
+    test: 0.2
+grammar:
+  operators:
+    add: 1.0
+    sub: 1.0
+    mul: 1.0
+    pdiv: 1.0
+  max_size: 25
+structure_rtol: 0.05

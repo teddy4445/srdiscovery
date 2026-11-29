@@ -1,0 +1,35 @@
+schema_version: 1
+problem_id: ode/simple_harmonic_oscillator
+title: Simple harmonic oscillator x'' = -omega^2 x (first-order system in x, v)
+kind: trajectory
+model_form: ode_rhs
+generator: simple_harmonic_oscillator
+parameters:
+  n_trajectories: 20
+  n_points: 101
+  t_max: 6.0
+  omega: 2.0
+  x0_range: [-1.0, 1.0]
+  v0_range: [-1.0, 1.0]
+states: [x, v]
+time: t
+reference:
+  equations: {x: "v", v: "-(omega**2) * x"}
+  source: analytic SHO (generator ground truth; omega from parameters); evaluation only
+observation_model: exact analytic states plus Gaussian noise with std = noise * std(state)
+initial_conditions: independent uniform draws per trajectory (x0_range, v0_range)
+derivatives:
+  method: central2   # per-trajectory finite differences, never across trajectories
+solver:
+  method: RK45
+  rtol: 1.0e-8
+  atol: 1.0e-10
+split:
+  policy: grouped    # whole trajectories per partition
+  fractions: {train: 0.6, validation: 0.2, test: 0.2}
+grammar:
+  operators: {add: 1.0, sub: 1.0, mul: 1.0}
+  max_depth: 3
+  max_size: 9
+structure_rtol: 0.05
+metrics: [derivative nmse/r2, rollout_nmse, rollout_failures, structure_recovered]

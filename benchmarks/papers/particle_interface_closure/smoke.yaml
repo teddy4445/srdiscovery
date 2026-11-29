@@ -1,0 +1,32 @@
+schema_version: 1
+recipe_id: particle_interface_closure
+profile: smoke
+status: smoke-tested
+paper:
+  title: Physics-informed symbolic regression reveals a delayed oscillatory closure for particle-interface
+    dynamics
+  identifier: 10.1088/2632-2153/ae9c8b
+  pdf: teddy_alex_p.pdf
+note: >
+  Public synthetic fixture only (four density contrasts, one closure law). Closure search
+  inside the motion equation with dimensional, far-field, homogeneity and dissipation
+  penalties, admissibility filtering, rollout calibration and a calibrated Abaid-type
+  baseline. The smoke budget checks the mechanism; recovery of the exact law needs the
+  reference profile (30 generations x 300 population).
+requires: [workflow.closure, dynamics.trajectory_smoothing, dynamics.interface_event_detection,
+           dynamics.density_profile_fit, generator.particle_interface_synthetic, baseline.abaid,
+           dynamics.rollout_calibration]
+external_blockers:
+  - 'RESTRICTED DATA: water-salt and water-glycerol trajectories require authorised access'
+study:
+  schema_version: 1
+  study_id: closure-smoke
+  seeds: [3]
+  workflow: closure
+  matrix:
+    problem: [ode/particle_interface_family]
+  problem_overrides:
+    ode/particle_interface_family: {per_level: 2, n_points: 401}
+  budget: {max_generations: 4, population_size: 60}
+  workflow_options:
+    closure: {max_train_calibration: 2}

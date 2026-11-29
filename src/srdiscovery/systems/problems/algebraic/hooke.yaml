@@ -1,0 +1,30 @@
+schema_version: 1
+problem_id: algebraic/hooke
+title: Hooke's law - restoring force of a linear spring
+kind: tabular
+model_form: explicit_map
+generator: hooke_spring
+parameters:
+  n_samples: 200
+  k_range: [10.0, 100.0]
+  x_range: [-0.2, 0.2]
+  mass_range: [0.1, 2.0]
+variables:
+  - {id: k, role: input, units: N/m}
+  - {id: x, role: input, units: m}
+  - {id: mass, role: input, units: kg, note: distractor that does not enter the law}
+  - {id: force, role: target, units: N}
+target: force
+reference:
+  expression: "-(k * x)"
+  source: analytic Hooke's law (generator ground truth); evaluation only
+observation_model: Gaussian noise with std = noise * std(clean force)
+split:
+  policy: random_rows
+  fractions: {train: 0.6, validation: 0.2, test: 0.2}
+grammar:
+  operators: {add: 1.0, sub: 1.0, mul: 1.0, pdiv: 0.5}
+  max_depth: 4
+  max_size: 15
+structure_rtol: 0.02
+metrics: [mae, rmse, nmse, r2, structure_recovered]

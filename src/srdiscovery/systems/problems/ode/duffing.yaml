@@ -1,0 +1,14 @@
+schema_version: 1
+problem_id: ode/duffing
+title: Unforced damped Duffing oscillator
+kind: trajectory
+model_form: ode_rhs
+generator: duffing
+parameters: {n_trajectories: 12, n_points: 151, t_max: 15.0}
+states: [x, v]
+time: t
+reference: {equations: {x: "v", v: "-(0.2 * v) - x - 0.5 * x**3"}, source: analytic ODE}
+derivatives: {method: central2}
+split: {policy: grouped, fractions: {train: 0.6, validation: 0.2, test: 0.2}}
+grammar: {operators: {add: 1.0, sub: 1.0, mul: 1.0, cube: 0.5}, max_depth: 4, max_size: 13}
+structure_rtol: 0.05

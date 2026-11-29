@@ -1,0 +1,19 @@
+# Cross-paper suite: the same algebraic laws through three papers' workflows on one
+# shared split per (problem, seed): direct SR (baseline), SciMED (feature selection +
+# GA + Las Vegas consensus) and output distillation (k-NN teacher -> SR student).
+# Paired comparisons in the report use workflow=direct as the control.
+schema_version: 1
+study_id: cross-paper
+profile: smoke
+seeds: [11, 23, 37]
+matrix:
+  problem: [algebraic/hooke, algebraic/stefan_boltzmann, algebraic/beer_lambert]
+  workflow: [direct, feature_group_search, output_distillation]
+budget: {max_generations: 10, population_size: 80}
+workflow_options:
+  output_distillation: {teacher: knn, teacher_options: {k: 5, weights: uniform}}
+max_trial_seconds: 300
+profiles:
+  reference:
+    budget: {max_generations: 40, population_size: 300}
+    seeds: [11, 23, 37, 41, 53]

@@ -1,0 +1,28 @@
+schema_version: 1
+problem_id: ried/collision
+title: RIED two-body collision, restitution law (Table 2 ranges)
+kind: tabular
+grouped: true
+model_form: explicit_map
+generator: ried_collision
+parameters: {}
+target: e
+reference:
+  expression: (v2 - v1) / (u1 - u2)
+  source: RIED manuscript; evaluation only
+split:
+  policy: grouped
+  fractions:
+    train: 0.6
+    validation: 0.2
+    test: 0.2
+grammar:
+  operators:
+    add: 1.0
+    sub: 1.0
+    mul: 1.0
+    pdiv: 1.0
+    pexp: 0.5
+    plog: 0.5
+  max_size: 20
+structure_rtol: 0.05

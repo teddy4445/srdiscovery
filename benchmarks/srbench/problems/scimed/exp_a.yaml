@@ -1,0 +1,13 @@
+schema_version: 1
+problem_id: scimed/exp_a
+title: SciMED exp. A - constant acceleration v = v0 + a t (original generator)
+kind: tabular
+generator: scimed_constant_acceleration
+parameters: {n_samples: 400}
+target: v
+reference: {expression: "v0 + a * t", source: "SciMED Table 3 f1; LironSimon/SciMED experiments/exp_constant_acceleration.py"}
+split: {policy: random_rows, fractions: {train: 0.2, validation: 0.05, test: 0.75}}
+grammar: {operators: {add: 1.0, sub: 1.0, mul: 1.0, pdiv: 1.0}, max_depth: 4, max_size: 9}
+structure_rtol: 0.05
+notes: Table 4 and the original code use test_size 0.75 (the Methods text says 75/25 train/test).
+  Default noise is the original 2% per-sample relative uniform target noise.

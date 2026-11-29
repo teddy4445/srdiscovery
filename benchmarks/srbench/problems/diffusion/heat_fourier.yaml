@@ -1,0 +1,33 @@
+schema_version: 1
+problem_id: diffusion/heat_fourier
+title: 'PhysLDM heat track: Fourier''s law from 2-D conduction fields'
+kind: trajectory
+model_form: explicit_map
+generator: heat_fourier_2d
+parameters:
+  n_runs: 40
+states:
+- T
+- qx
+- qy
+time: t
+target: qx
+reference:
+  expression: -(k * dTdx)
+  source: generator ground truth; evaluation only
+split:
+  policy: grouped
+  fractions:
+    train: 0.5
+    validation: 0.25
+    test: 0.25
+grammar:
+  operators:
+    add: 1
+    sub: 1
+    mul: 1
+    pdiv: 1
+  max_size: 15
+structure_rtol: 0.1
+notes: train runs = fully observed generator library; validation runs = sparse experiments; test runs
+  = full-rate evaluation

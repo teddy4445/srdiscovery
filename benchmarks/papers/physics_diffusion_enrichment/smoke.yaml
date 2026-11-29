@@ -1,0 +1,42 @@
+schema_version: 1
+recipe_id: physics_diffusion_enrichment
+profile: smoke
+status: smoke-tested
+paper:
+  title: Data Enrichment for Symbolic Regression Using Diffusion Models (PhysLDM)
+  identifier: arXiv:2606.00988v1
+  pdf: 2606.00988v1.pdf
+note: >
+  CPU toy of two tracks. Heat (pde/heat_2d, diffusivity form): PCA encoder, autograd MLP
+  EDM denoiser with Heun sampling, optimisation-based heat-residual corrector. Navier-Stokes
+  (diffusion/navier_stokes, periodic box, 16 x 16): multi-channel (u, v, p) PCA encoder,
+  interpolation-anchored denoiser, ridge latent corrector trained on cached decoded
+  library completions, Leray projection + pressure Poisson solve on generated frames;
+  physical-validity metrics (divergence, momentum residual, pressure gauge). Generator
+  library = train runs; sparse experiments keep N = 4 frames; arms are paired on the same
+  retained frames.
+requires: [data.field_batch, enrichment.spatiotemporal_vae,
+           enrichment.conditional_latent_denoiser, enrichment.heun_sampler,
+           enrichment.physics_residual_corrector, enrichment.trained_latent_corrector,
+           enrichment.physics_tracks, generator.heat_conduction_field,
+           generator.diffusion_tracks, workflow.generative_enrichment]
+external_blockers:
+  - torch extra and (for paper profile) GPU hours
+  - PGDM repository commit and checkpoints not pinned
+  - Navier-Stokes obstacle flow on a MAC grid (periodic pseudo-spectral box used here)
+study:
+  schema_version: 1
+  study_id: diffusion-smoke
+  seeds: [2]
+  workflow: generative_enrichment
+  matrix:
+    problem: [pde/heat_2d, diffusion/navier_stokes]
+    retained_frames: [4]
+    enrichment: [real_only, interpolation, generative_physics]
+  problem_overrides:
+    diffusion/navier_stokes: {n_runs: 12, n: 16, nt: 12}
+  budget: {max_generations: 6, population_size: 40}
+  workflow_options:
+    generative_enrichment:
+      pipeline_options: {steps: 300}
+      max_rows_per_part: 600

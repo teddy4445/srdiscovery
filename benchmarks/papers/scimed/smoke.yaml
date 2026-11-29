@@ -1,0 +1,47 @@
+schema_version: 1
+recipe_id: scimed
+profile: smoke
+status: smoke-tested
+paper:
+  title: A computational framework for physics-informed symbolic regression with straightforward integration of domain knowledge (SciMED)
+  identifier: 10.1038/s41598-023-28328-2
+  pdf: liron_simon.pdf
+note: >
+  Experiment F mechanism on experiment E data (reduced to 2,000 samples): no knowledge
+  vs all five insertion points, with the reference code's gate rule (mean t-test
+  p-value >= 0.8 and 60% structural consensus, else Las Vegas). The experiment-E
+  generator is reconstructed from Table 3 (the original repository has none);
+  experiments A-D use the original generators (see papers/scimed/original_code.md).
+  AutoML is the paper's k-NN surrogate (kappa = 3); TPOT runs in the paper profile.
+requires: [workflow.feature_group_search, search.grouped_feature_selection, search.las_vegas,
+           search.consensus_gate, scimed.reference_code_gates, automl.knn_surrogate,
+           generator.scimed_original, engine.native_gp]
+external_blockers:
+  - AI-Feynman (needs torch + Fortran) and GP-GOMEA (C++ build from GitHub) not installed in CI
+  - original repository fetched by path without a commit hash; files pinned by SHA-256 instead
+study:
+  schema_version: 1
+  study_id: scimed-smoke
+  seeds: [11]
+  workflow: feature_group_search
+  matrix:
+    problem: [scimed/exp_e]
+    noise: [0.02]
+    knowledge: ["00000", "11111"]
+  problem_overrides:
+    scimed/exp_e: {n_samples: 2000}
+  budget: {max_generations: 10, population_size: 100}
+  engine_options:
+    native_gp: {parsimony: 0.02}
+  workflow_options:
+    feature_group_search:
+      feature_groups: from_generator
+      loss: mixed_norm
+      feature_weights: {h3: 2.0, h4: 2.0, h7: 2.0, h8: 2.0}
+      sampling_policy: {feature: h3, fraction: 0.8}
+      structural_constraints: {must_include: [h1]}
+      gate_rule: t_test_or_consensus
+      ga_runs: 3
+      consensus_fraction: 0.6
+      lv: {mode: fallback, enumeration: random, max_leaves: 6, n_samples: 4000}
+      feature_selection: {population: 8, generations: 2, folds: 3}

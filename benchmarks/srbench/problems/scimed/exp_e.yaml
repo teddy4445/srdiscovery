@@ -1,0 +1,11 @@
+schema_version: 1
+problem_id: scimed/exp_e
+title: SciMED exp. E - f5 = 0.125 h1 h2 h3^2 h4^2 from 12 features (reconstructed generator)
+kind: tabular
+generator: scimed_exp_e
+parameters: {n_samples: 10000}
+target: f
+reference: {expression: "0.125 * h1 * h2 * square(h3) * square(h4)", source: "SciMED Table 3 f5 (generator reconstructed; not in the original repository)"}
+split: {policy: random_rows, fractions: {train: 0.7, validation: 0.1, test: 0.2}}
+grammar: {operators: {add: 1.0, sub: 1.0, mul: 1.0, pdiv: 1.0}, max_depth: 6, max_size: 15}
+structure_rtol: 0.05

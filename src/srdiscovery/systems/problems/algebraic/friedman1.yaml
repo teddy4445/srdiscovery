@@ -1,0 +1,14 @@
+schema_version: 1
+problem_id: algebraic/friedman1
+title: Friedman 1 regression benchmark with distractors (public synthetic tabular fixture)
+kind: tabular
+model_form: explicit_map
+generator: friedman1
+parameters: {n_samples: 400, n_distractors: 5}
+target: y
+reference:
+  expression: "10*sin(pi*x1*x2) + 20*(x3-0.5)^2 + 10*x4 + 5*x5"
+  source: analytic Friedman 1
+split: {policy: random_rows, fractions: {train: 0.6, validation: 0.2, test: 0.2}}
+grammar: {operators: {add: 1.0, sub: 1.0, mul: 1.0, sin: 0.5, square: 0.5}, max_depth: 4, max_size: 15}
+structure_rtol: 0.05

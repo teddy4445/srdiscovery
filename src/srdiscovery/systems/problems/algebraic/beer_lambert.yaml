@@ -1,0 +1,11 @@
+schema_version: 1
+problem_id: algebraic/beer_lambert
+title: Beer-Lambert attenuation I = I0 exp(-eps c l)
+kind: tabular
+generator: beer_lambert
+parameters: {n_samples: 200}
+target: I
+reference: {expression: "I0 * exp(-(eps * c * l))", source: analytic law}
+split: {policy: random_rows, fractions: {train: 0.6, validation: 0.2, test: 0.2}}
+grammar: {operators: {add: 1.0, mul: 1.0, exp: 0.5, neg: 0.5}, max_depth: 5, max_size: 11}
+structure_rtol: 0.02

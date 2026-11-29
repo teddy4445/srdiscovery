@@ -1,0 +1,18 @@
+schema_version: 1
+problem_id: pde/heat_2d
+title: 2-D heat conduction fields (exact discrete-Laplacian modes)
+kind: trajectory
+model_form: pde_rhs
+generator: heat_2d
+parameters: {n_runs: 16, n: 12, nt: 17, t_max: 0.5, kappa: 0.1}
+states: [u]
+time: t
+target: u_t
+reference:
+  expression: "0.1 * lap_u"
+  source: analytic heat equation (generator ground truth); evaluation only
+split: {policy: grouped, fractions: {train: 0.5, validation: 0.25, test: 0.25}}
+grammar: {operators: {add: 1.0, sub: 1.0, mul: 1.0}, max_depth: 3, max_size: 7}
+structure_rtol: 0.1
+notes: train runs = fully observed generator library; validation runs = sparse experiments
+  (N retained frames, enriched, SR fit/selection); test runs = full-rate evaluation.

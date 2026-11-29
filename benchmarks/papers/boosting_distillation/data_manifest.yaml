@@ -1,0 +1,156 @@
+schema_version: 1
+recipe_id: boosting_distillation
+sources:
+- id: pmlb/wine_quality_red
+  description: 'PMLB wine_quality_red (paper dataset: Wine Quality, red)'
+  url: https://media.githubusercontent.com/media/EpistasisLab/pmlb/master/datasets/wine_quality_red/wine_quality_red.tsv.gz
+  path: pmlb/wine_quality_red/wine_quality_red.tsv.gz
+  sha256: 6402396156d04f7269074f4e58fa40ad1147f9298179bf388962d6ef9f916824
+  bytes: 23999
+  license: PMLB repository (MIT); original dataset licence per PMLB metadata
+  redistributable: true
+  retrieval: Git LFS object of EpistasisLab/pmlb@master; sha256 = LFS oid
+- id: pmlb/wine_quality_white
+  description: 'PMLB wine_quality_white (paper dataset: Wine Quality, white)'
+  url: https://media.githubusercontent.com/media/EpistasisLab/pmlb/master/datasets/wine_quality_white/wine_quality_white.tsv.gz
+  path: pmlb/wine_quality_white/wine_quality_white.tsv.gz
+  sha256: 0d39f17afc3a1712bd6c460aa941aed7835b3feb142538adfdd31ddc2451d60d
+  bytes: 70816
+  license: PMLB repository (MIT); original dataset licence per PMLB metadata
+  redistributable: true
+  retrieval: Git LFS object of EpistasisLab/pmlb@master; sha256 = LFS oid
+- id: pmlb/1027_ESL
+  description: PMLB 1027_ESL (substitute robustness suite)
+  url: https://media.githubusercontent.com/media/EpistasisLab/pmlb/master/datasets/1027_ESL/1027_ESL.tsv.gz
+  path: pmlb/1027_ESL/1027_ESL.tsv.gz
+  sha256: cb678bbf79f2daf10d64ecbafab7019ead486dad2e925ba4bdab445a4886fc79
+  bytes: 1489
+  license: PMLB repository (MIT); original dataset licence per PMLB metadata
+  redistributable: true
+  retrieval: Git LFS object of EpistasisLab/pmlb@master; sha256 = LFS oid
+- id: pmlb/1028_SWD
+  description: PMLB 1028_SWD (substitute robustness suite)
+  url: https://media.githubusercontent.com/media/EpistasisLab/pmlb/master/datasets/1028_SWD/1028_SWD.tsv.gz
+  path: pmlb/1028_SWD/1028_SWD.tsv.gz
+  sha256: b0526495039ad62169c52a9cf34a957f16b1d02cab995746d3098bbdbfa951cc
+  bytes: 3096
+  license: PMLB repository (MIT); original dataset licence per PMLB metadata
+  redistributable: true
+  retrieval: Git LFS object of EpistasisLab/pmlb@master; sha256 = LFS oid
+- id: pmlb/1029_LEV
+  description: PMLB 1029_LEV (substitute robustness suite)
+  url: https://media.githubusercontent.com/media/EpistasisLab/pmlb/master/datasets/1029_LEV/1029_LEV.tsv.gz
+  path: pmlb/1029_LEV/1029_LEV.tsv.gz
+  sha256: 3964b6b6cff54dc436705f70389b6adb12f28c2af43cba666498fda2daf2a1eb
+  bytes: 2490
+  license: PMLB repository (MIT); original dataset licence per PMLB metadata
+  redistributable: true
+  retrieval: Git LFS object of EpistasisLab/pmlb@master; sha256 = LFS oid
+- id: pmlb/1030_ERA
+  description: PMLB 1030_ERA (substitute robustness suite)
+  url: https://media.githubusercontent.com/media/EpistasisLab/pmlb/master/datasets/1030_ERA/1030_ERA.tsv.gz
+  path: pmlb/1030_ERA/1030_ERA.tsv.gz
+  sha256: cc5b7c9f04e56da7063b1162ec057f6e777634b73d4cd0e3a4b253ba330bce91
+  bytes: 2589
+  license: PMLB repository (MIT); original dataset licence per PMLB metadata
+  redistributable: true
+  retrieval: Git LFS object of EpistasisLab/pmlb@master; sha256 = LFS oid
+- id: pmlb/210_cloud
+  description: PMLB 210_cloud (substitute robustness suite)
+  url: https://media.githubusercontent.com/media/EpistasisLab/pmlb/master/datasets/210_cloud/210_cloud.tsv.gz
+  path: pmlb/210_cloud/210_cloud.tsv.gz
+  sha256: 030e8ed8bc25b858a391eb1f9eb275c144de9bbe08ce0e5150c068903d8f8246
+  bytes: 2024
+  license: PMLB repository (MIT); original dataset licence per PMLB metadata
+  redistributable: true
+  retrieval: Git LFS object of EpistasisLab/pmlb@master; sha256 = LFS oid
+- id: pmlb/228_elusage
+  description: PMLB 228_elusage (substitute robustness suite)
+  url: https://media.githubusercontent.com/media/EpistasisLab/pmlb/master/datasets/228_elusage/228_elusage.tsv.gz
+  path: pmlb/228_elusage/228_elusage.tsv.gz
+  sha256: 3928945d6aa3bf9ed029c35c270e8791cfd127d1641dc7e0b655ff069b8af480
+  bytes: 647
+  license: PMLB repository (MIT); original dataset licence per PMLB metadata
+  redistributable: true
+  retrieval: Git LFS object of EpistasisLab/pmlb@master; sha256 = LFS oid
+- id: pmlb/229_pwLinear
+  description: PMLB 229_pwLinear (substitute robustness suite)
+  url: https://media.githubusercontent.com/media/EpistasisLab/pmlb/master/datasets/229_pwLinear/229_pwLinear.tsv.gz
+  path: pmlb/229_pwLinear/229_pwLinear.tsv.gz
+  sha256: b815690f48bb9680c2c997c9190b826099d93178f6d948c2b525b44b3672f0c1
+  bytes: 2118
+  license: PMLB repository (MIT); original dataset licence per PMLB metadata
+  redistributable: true
+  retrieval: Git LFS object of EpistasisLab/pmlb@master; sha256 = LFS oid
+- id: pmlb/230_machine_cpu
+  description: PMLB 230_machine_cpu (substitute robustness suite)
+  url: https://media.githubusercontent.com/media/EpistasisLab/pmlb/master/datasets/230_machine_cpu/230_machine_cpu.tsv.gz
+  path: pmlb/230_machine_cpu/230_machine_cpu.tsv.gz
+  sha256: 937b0a23076f948343b8b7ac005bc70ea7080c391218fb4896462699b8cb59c4
+  bytes: 1628
+  license: PMLB repository (MIT); original dataset licence per PMLB metadata
+  redistributable: true
+  retrieval: Git LFS object of EpistasisLab/pmlb@master; sha256 = LFS oid
+- id: pmlb/522_pm10
+  description: PMLB 522_pm10 (substitute robustness suite)
+  url: https://media.githubusercontent.com/media/EpistasisLab/pmlb/master/datasets/522_pm10/522_pm10.tsv.gz
+  path: pmlb/522_pm10/522_pm10.tsv.gz
+  sha256: ecbabaa5a989a8c11f5a57e874c135f386da5379d6689ae6d5d4264a652fa5e0
+  bytes: 13373
+  license: PMLB repository (MIT); original dataset licence per PMLB metadata
+  redistributable: true
+  retrieval: Git LFS object of EpistasisLab/pmlb@master; sha256 = LFS oid
+- id: pmlb/547_no2
+  description: PMLB 547_no2 (substitute robustness suite)
+  url: https://media.githubusercontent.com/media/EpistasisLab/pmlb/master/datasets/547_no2/547_no2.tsv.gz
+  path: pmlb/547_no2/547_no2.tsv.gz
+  sha256: e116f24d2cabc7388a0714f1d0bf3a85f7613e3fc2b88642c47154fece000c73
+  bytes: 15471
+  license: PMLB repository (MIT); original dataset licence per PMLB metadata
+  redistributable: true
+  retrieval: Git LFS object of EpistasisLab/pmlb@master; sha256 = LFS oid
+- id: wildfire_danger_index
+  description: wildfire danger index (paper's main example; source not public)
+  retrieval: not yet mirrored (Kaggle/UCI download) or not public; supply the file and its sha256
+  sha256: null
+  redistributable: null
+- id: mobile_price_prediction
+  description: Mobile Price Prediction (Kaggle)
+  retrieval: not yet mirrored (Kaggle/UCI download) or not public; supply the file and its sha256
+  sha256: null
+  redistributable: null
+- id: bike_rental
+  description: Bike Rental (UCI/Kaggle)
+  retrieval: not yet mirrored (Kaggle/UCI download) or not public; supply the file and its sha256
+  sha256: null
+  redistributable: null
+- id: car_emissions
+  description: Car emissions (Kaggle)
+  retrieval: not yet mirrored (Kaggle/UCI download) or not public; supply the file and its sha256
+  sha256: null
+  redistributable: null
+- id: forest_fires
+  description: Forest Fires (UCI)
+  retrieval: not yet mirrored (Kaggle/UCI download) or not public; supply the file and its sha256
+  sha256: null
+  redistributable: null
+- id: medical_cost_personal
+  description: Medical Cost Personal (Kaggle)
+  retrieval: not yet mirrored (Kaggle/UCI download) or not public; supply the file and its sha256
+  sha256: null
+  redistributable: null
+- id: real_estate_valuation
+  description: Real Estate Valuation (UCI)
+  retrieval: not yet mirrored (Kaggle/UCI download) or not public; supply the file and its sha256
+  sha256: null
+  redistributable: null
+- id: advertising
+  description: Advertising (Kaggle)
+  retrieval: not yet mirrored (Kaggle/UCI download) or not public; supply the file and its sha256
+  sha256: null
+  redistributable: null
+- id: concrete_compressive_strength
+  description: Concrete Compressive Strength (UCI)
+  retrieval: not yet mirrored (Kaggle/UCI download) or not public; supply the file and its sha256
+  sha256: null
+  redistributable: null

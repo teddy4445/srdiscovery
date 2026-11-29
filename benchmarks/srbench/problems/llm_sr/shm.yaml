@@ -1,0 +1,12 @@
+schema_version: 1
+problem_id: llm_sr/shm
+title: LLM-guided SR shm (original generator, five predictors m, r, h, air_res, t)
+kind: tabular
+generator: llm_sr_physics
+parameters: {system: shm, n_samples: 500}
+target: x
+reference: {expression: "cos(sqrt(1 / m) * t)", source: "Taskin et al. 2026 Eqs. 2-4 with the constants of src/run_main_claim.py"}
+split: {policy: random_rows, fractions: {train: 0.6, validation: 0.2, test: 0.2}}
+grammar: {operators: {add: 1.0, sub: 1.0, mul: 1.0, pdiv: 1.0, pexp: 0.5, plog: 0.5, sin: 0.5, cos: 0.5, sqrt: 0.5, neg: 0.5}, max_depth: 6, max_size: 15}
+structure_rtol: 0.05
+notes: Default noise is 1% zero-mean Gaussian on the target (set the study noise axis to 0.01).

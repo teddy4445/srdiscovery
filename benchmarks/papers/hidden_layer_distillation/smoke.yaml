@@ -1,0 +1,29 @@
+schema_version: 1
+recipe_id: hidden_layer_distillation
+profile: smoke
+status: smoke-tested
+paper:
+  title: Interpretable knowledge distillation via symbolic regression for feedforward neural networks
+  identifier: 10.1007/s00521-026-12067-2
+  pdf: distillation_sr_nn.pdf
+note: >
+  Mechanism smoke test on Friedman #1 with a small NumPy MLP teacher (6x4 instead of the
+  paper's 2x32, 100 epochs instead of 300). One SR model per final-hidden-layer neuron,
+  frozen symbolic layer, least-squares head refit, paired direct-SR control.
+requires: [distillation.activation, distillation.symbolic_layer_head, teacher.mlp,
+           generator.friedman1, engine.native_gp]
+external_blockers:
+  - 20 public datasets not pinned (versions/checksums)
+  - Feyn/QLattice and PySR students not integrated (PySR needs Julia)
+study:
+  schema_version: 1
+  study_id: nn-distillation-smoke
+  seeds: [11]
+  workflow: activation_distillation
+  matrix:
+    problem: [algebraic/friedman1]
+    noise: [0.05]
+  budget: {max_generations: 6, population_size: 60}
+  workflow_options:
+    activation_distillation:
+      teacher_options: {hidden: [6, 4], epochs: 100, lr: 0.01}

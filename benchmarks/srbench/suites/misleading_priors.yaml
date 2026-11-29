@@ -1,0 +1,29 @@
+# Misleading-prior audit: how much does a wrong scientist prior hurt, and does the soft
+# form fail more gracefully than the hard form? Arms per problem and seed:
+#   default            no prior
+#   correct_hard       declared units, hard, every constant dimensionless
+#   correct_hard_scale declared units, hard, one root scale constant may carry units
+#                      (needed for laws with a dimensioned constant: Stefan-Boltzmann)
+#   misleading_hard    one input's units deliberately wrong, hard
+#   misleading_soft    same wrong units, soft penalty (weight 0.5)
+# A hard misleading prior can leave no admissible candidate; those trials fail and stay
+# in the denominators, which is the audit's point.
+schema_version: 1
+study_id: misleading-priors
+profile: smoke
+seeds: [11, 23, 37]
+matrix:
+  problem: [algebraic/hooke, algebraic/stefan_boltzmann, algebraic/beer_lambert]
+  objective: [default, correct_hard, correct_hard_scale, misleading_hard, misleading_soft]
+budget: {max_generations: 10, population_size: 80}
+objectives:
+  correct_hard: {kind: units, mode: hard, source: declared, constant_policy: dimensionless}
+  correct_hard_scale: {kind: units, mode: hard, source: declared, constant_policy: scale}
+  misleading_hard: {kind: units, mode: hard, source: misleading,
+                    units: {k: "N/m^2", T: "K^2", l: "m^2"}}
+  misleading_soft: {kind: units, mode: soft, weight: 0.5, source: misleading,
+                    units: {k: "N/m^2", T: "K^2", l: "m^2"}}
+profiles:
+  reference:
+    budget: {max_generations: 40, population_size: 300}
+    seeds: [11, 23, 37, 41, 53]

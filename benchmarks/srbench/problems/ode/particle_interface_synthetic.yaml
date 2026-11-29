@@ -1,0 +1,12 @@
+schema_version: 1
+problem_id: ode/particle_interface_synthetic
+title: Synthetic particle crossing a density interface (public fixture for the closure workflow)
+kind: trajectory
+model_form: residual_closure
+generator: particle_interface_synthetic
+parameters: {classes: [minimum, bouncing, no_minimum], per_class: 1}
+states: [y]
+time: t
+reference:
+  source: "synthetic closure F_S = -A exp(-tau/T) cos(w tau); measured data are restricted"
+split: {policy: grouped, fractions: {train: 0.34, validation: 0.33, test: 0.33}}

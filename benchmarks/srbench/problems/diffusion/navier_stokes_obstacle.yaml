@@ -1,0 +1,38 @@
+schema_version: 1
+problem_id: diffusion/navier_stokes_obstacle
+title: 'PhysLDM Navier-Stokes track: cylinder wake on a MAC grid (v-momentum)'
+kind: trajectory
+model_form: explicit_map
+generator: navier_stokes_obstacle_2d
+parameters:
+  n_runs: 24
+  nx: 128
+  ny: 32
+  nt: 32
+  t_save: 0.05
+  t_spinup: 8.0
+states:
+- u
+- v
+- p
+time: t
+target: v_t
+reference:
+  expression: -(adv_x) - adv_y - p_y + nu * lap_v
+  source: incompressible Navier-Stokes v-momentum; evaluation only
+split:
+  policy: grouped
+  fractions:
+    train: 0.5
+    validation: 0.25
+    test: 0.25
+grammar:
+  operators:
+    add: 1
+    sub: 1
+    mul: 1
+    pdiv: 1
+  max_size: 15
+structure_rtol: 0.1
+notes: 'MAC projection solver (BFECC advection), square cells 1/32 (paper: 128 x 128 cells on 4 x 1);
+  ~15 s per run on one CPU core'

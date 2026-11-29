@@ -1,0 +1,31 @@
+schema_version: 1
+problem_id: ried/ball_drop
+title: RIED ball drop with quadratic drag (Table 2 ranges)
+kind: trajectory
+model_form: explicit_map
+generator: ried_ball_drop
+parameters: {}
+target: a
+states:
+- h
+- v
+time: t
+reference:
+  expression: 9.81 - 1.9242255003237483 * Cd * r**2 * v**2 / m
+  source: RIED manuscript; evaluation only
+split:
+  policy: grouped
+  fractions:
+    train: 0.6
+    validation: 0.2
+    test: 0.2
+grammar:
+  operators:
+    add: 1.0
+    sub: 1.0
+    mul: 1.0
+    pdiv: 1.0
+    pexp: 0.5
+    plog: 0.5
+  max_size: 20
+structure_rtol: 0.05

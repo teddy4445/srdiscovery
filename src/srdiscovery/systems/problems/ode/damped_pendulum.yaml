@@ -1,0 +1,16 @@
+schema_version: 1
+problem_id: ode/damped_pendulum
+title: Damped pendulum angular acceleration
+kind: trajectory
+model_form: explicit_map
+generator: damped_pendulum
+parameters: {n_trajectories: 24, n_points: 120, t_max: 12.0}
+states: [theta, omega]
+time: t
+target: alpha
+reference:
+  expression: "-((9.81 / L) * sin(theta)) - c * omega"
+  source: analytic damped pendulum; evaluation only
+split: {policy: grouped, fractions: {train: 0.6, validation: 0.2, test: 0.2}}
+grammar: {operators: {add: 1.0, sub: 1.0, mul: 1.0, pdiv: 1.0, sin: 0.5}, max_depth: 5, max_size: 17}
+structure_rtol: 0.05

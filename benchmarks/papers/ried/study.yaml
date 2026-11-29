@@ -1,0 +1,2265 @@
+schema_version: 1
+recipe_id: ried
+profile: paper
+status: specified
+paper:
+  title: Symbolic Regression Reconstruction Under Partial Observability (RIED)
+  identifier: manuscript (supplied PDF; no DOI)
+  pdf: Gilad_master___Symbolic_Regression_Reconstruction_Under_Partial_Observability.pdf
+note: 'Main results (Table 3, one study per system: all 1-, 2- and 3-feature masks x {observed-only,
+  HMM/GMM, UKF, PINN, gated encoder} x {PySR, gplearn, SINDy, native GP}); sample size and reconstructor hyperparameters
+  (Fig. 8); latent-elimination tolerance delta/delta0 in {0..50} (Table 6, appendix cost J); Gaussian noise with
+  a frozen clean-trained encoder and clean test targets (Table 7); representative masks fixed on development seed
+  907 by tools/ried_representative_masks.py (Table 8; the collision choice matches the paper); Lorenz and logistic-map
+  appendix. The gated encoder stands in for the paper''s GRU encoder; UKF and PINN use declared physics models of
+  the ball drop and pendulum with the mask''s hidden quantities. Paper scale N = 10,000; --profile reference uses
+  generator defaults (80 trajectories / 1,280 events), native GP, 2 seeds.'
+requires:
+- workflow.partial_observability
+- data.masks
+- generator.ried_systems
+- reconstruction.gaussian_mixture
+- reconstruction.gaussian_hmm
+- reconstruction.ukf
+- reconstruction.pinn
+- reconstruction.gated_encoder
+- reconstruction.ried_physics_models
+- ried.backward_latent_elimination
+- ried.appendix_cost
+- ried.clean_encoder_noise_protocol
+- ried.representative_masks
+- experiments.variant_axis
+- experiments.train_fraction_axis
+- evaluation.tree_edit_distance
+- engine.native_gp
+external_blockers:
+- supplementary generator/estimator code not in hand (generators reconstructed from Table 2)
+- paper's GRU encoder and PINN at 3x128/8000 iterations are CPU autograd stand-ins here
+- PySR needs Julia
+- 'HMM/GMM use diagonal covariances (paper: full)'
+studies:
+  table3_ball_drop:
+    schema_version: 1
+    study_id: ried-table3-ball_drop
+    seeds: 5
+    workflow: partial_observability
+    split:
+      policy: grouped
+      fractions:
+        train: 0.64
+        validation: 0.16
+        test: 0.2
+    matrix:
+      problem:
+      - ried/ball_drop
+      engine:
+      - pysr
+      - gplearn
+      - sindy
+      - native_gp
+      observation:
+      - full
+      - Cd
+      - m
+      - r
+      - v
+      - Cd_m
+      - Cd_r
+      - Cd_v
+      - m_r
+      - m_v
+      - r_v
+      - Cd_m_r
+      - Cd_m_v
+      - Cd_r_v
+      - m_r_v
+      reconstruction:
+      - none
+      - gaussian_hmm
+      - ukf
+      - pinn
+      - gated_encoder
+    optional:
+      engine:
+      - pysr
+      - gplearn
+      - sindy
+    exclude:
+    - observation: full
+      reconstruction: gaussian_hmm
+    - observation: full
+      reconstruction: ukf
+    - observation: full
+      reconstruction: pinn
+    - observation: full
+      reconstruction: gated_encoder
+    masks:
+      Cd:
+        hidden:
+        - Cd
+        kind: static
+      m:
+        hidden:
+        - m
+        kind: static
+      r:
+        hidden:
+        - r
+        kind: static
+      v:
+        hidden:
+        - v
+        kind: dynamic
+      Cd_m:
+        hidden:
+        - Cd
+        - m
+        kind: static
+      Cd_r:
+        hidden:
+        - Cd
+        - r
+        kind: static
+      Cd_v:
+        hidden:
+        - Cd
+        - v
+        kind: mixed
+      m_r:
+        hidden:
+        - m
+        - r
+        kind: static
+      m_v:
+        hidden:
+        - m
+        - v
+        kind: mixed
+      r_v:
+        hidden:
+        - r
+        - v
+        kind: mixed
+      Cd_m_r:
+        hidden:
+        - Cd
+        - m
+        - r
+        kind: static
+      Cd_m_v:
+        hidden:
+        - Cd
+        - m
+        - v
+        kind: mixed
+      Cd_r_v:
+        hidden:
+        - Cd
+        - r
+        - v
+        kind: mixed
+      m_r_v:
+        hidden:
+        - m
+        - r
+        - v
+        kind: mixed
+    budget: &id001
+      max_generations: 100
+      population_size: 1000
+    engine_options: &id002
+      gplearn:
+        parsimony_coefficient: 0.01
+        rerank: true
+      pysr:
+        populations: 33
+        niterations: 1000
+        maxsize: 20
+        early_stop_condition: 0.001
+        rerank: true
+      sindy:
+        degree: 2
+        thresholds:
+        - 0.1
+        functions:
+        - exp
+        - log
+        - sin
+        - cos
+        - sqrt_abs
+    workflow_options:
+      partial_observability:
+        reconstruction_options:
+          gated_encoder:
+            n_static: 2
+            n_dynamic: 2
+            hidden: 32
+            steps: 400
+          gaussian_hmm:
+            n_components: 8
+            max_iter: 200
+          gaussian_mixture:
+            n_components: 8
+            max_iter: 200
+          ukf:
+            model: ried_ball_drop
+          pinn:
+            model: ried_ball_drop
+            hidden: 128
+            layers: 3
+            steps: 8000
+            lr: 0.001
+        latent_selection: &id003
+          cost: appendix
+          delta: 0.005
+          reps: 2
+    profiles:
+      paper:
+        problem_overrides:
+          ried/ball_drop: &id005
+            n_trajectories: 10000
+            n_points: 64
+      reference:
+        seeds: 2
+        budget: &id004
+          max_generations: 20
+          population_size: 200
+        matrix:
+          engine:
+          - native_gp
+        workflow_options:
+          partial_observability:
+            reconstruction_options:
+              pinn:
+                hidden: 32
+                layers: 2
+                steps: 400
+                lr: 0.01
+              gated_encoder:
+                steps: 200
+  table3_pendulum:
+    schema_version: 1
+    study_id: ried-table3-pendulum
+    seeds: 5
+    workflow: partial_observability
+    split:
+      policy: grouped
+      fractions:
+        train: 0.64
+        validation: 0.16
+        test: 0.2
+    matrix:
+      problem:
+      - ried/damped_pendulum
+      engine:
+      - pysr
+      - gplearn
+      - sindy
+      - native_gp
+      observation:
+      - full
+      - m
+      - L
+      - c
+      - theta
+      - omega
+      - m_L
+      - m_c
+      - m_theta
+      - m_omega
+      - L_c
+      - L_theta
+      - L_omega
+      - c_theta
+      - c_omega
+      - theta_omega
+      - m_L_c
+      - m_L_theta
+      - m_L_omega
+      - m_c_theta
+      - m_c_omega
+      - m_theta_omega
+      - L_c_theta
+      - L_c_omega
+      - L_theta_omega
+      - c_theta_omega
+      reconstruction:
+      - none
+      - gaussian_hmm
+      - ukf
+      - pinn
+      - gated_encoder
+    optional:
+      engine:
+      - pysr
+      - gplearn
+      - sindy
+    exclude:
+    - observation: full
+      reconstruction: gaussian_hmm
+    - observation: full
+      reconstruction: ukf
+    - observation: full
+      reconstruction: pinn
+    - observation: full
+      reconstruction: gated_encoder
+    - observation: theta_omega
+      reconstruction: ukf
+    - observation: theta_omega
+      reconstruction: pinn
+    - observation: m_theta_omega
+      reconstruction: ukf
+    - observation: m_theta_omega
+      reconstruction: pinn
+    - observation: L_theta_omega
+      reconstruction: ukf
+    - observation: L_theta_omega
+      reconstruction: pinn
+    - observation: c_theta_omega
+      reconstruction: ukf
+    - observation: c_theta_omega
+      reconstruction: pinn
+    masks:
+      m:
+        hidden:
+        - m
+        kind: static
+      L:
+        hidden:
+        - L
+        kind: static
+      c:
+        hidden:
+        - c
+        kind: static
+      theta:
+        hidden:
+        - theta
+        kind: dynamic
+      omega:
+        hidden:
+        - omega
+        kind: dynamic
+      m_L:
+        hidden:
+        - m
+        - L
+        kind: static
+      m_c:
+        hidden:
+        - m
+        - c
+        kind: static
+      m_theta:
+        hidden:
+        - m
+        - theta
+        kind: mixed
+      m_omega:
+        hidden:
+        - m
+        - omega
+        kind: mixed
+      L_c:
+        hidden:
+        - L
+        - c
+        kind: static
+      L_theta:
+        hidden:
+        - L
+        - theta
+        kind: mixed
+      L_omega:
+        hidden:
+        - L
+        - omega
+        kind: mixed
+      c_theta:
+        hidden:
+        - c
+        - theta
+        kind: mixed
+      c_omega:
+        hidden:
+        - c
+        - omega
+        kind: mixed
+      theta_omega:
+        hidden:
+        - theta
+        - omega
+        kind: dynamic
+      m_L_c:
+        hidden:
+        - m
+        - L
+        - c
+        kind: static
+      m_L_theta:
+        hidden:
+        - m
+        - L
+        - theta
+        kind: mixed
+      m_L_omega:
+        hidden:
+        - m
+        - L
+        - omega
+        kind: mixed
+      m_c_theta:
+        hidden:
+        - m
+        - c
+        - theta
+        kind: mixed
+      m_c_omega:
+        hidden:
+        - m
+        - c
+        - omega
+        kind: mixed
+      m_theta_omega:
+        hidden:
+        - m
+        - theta
+        - omega
+        kind: mixed
+      L_c_theta:
+        hidden:
+        - L
+        - c
+        - theta
+        kind: mixed
+      L_c_omega:
+        hidden:
+        - L
+        - c
+        - omega
+        kind: mixed
+      L_theta_omega:
+        hidden:
+        - L
+        - theta
+        - omega
+        kind: mixed
+      c_theta_omega:
+        hidden:
+        - c
+        - theta
+        - omega
+        kind: mixed
+    budget: *id001
+    engine_options: *id002
+    workflow_options:
+      partial_observability:
+        reconstruction_options:
+          gated_encoder:
+            n_static: 2
+            n_dynamic: 2
+            hidden: 32
+            steps: 400
+          gaussian_hmm:
+            n_components: 8
+            max_iter: 200
+          gaussian_mixture:
+            n_components: 8
+            max_iter: 200
+          ukf:
+            model: ried_pendulum
+          pinn:
+            model: ried_pendulum
+            hidden: 128
+            layers: 3
+            steps: 8000
+            lr: 0.001
+        latent_selection: *id003
+    profiles:
+      paper:
+        problem_overrides:
+          ried/damped_pendulum: &id007
+            n_trajectories: 10000
+            n_points: 64
+      reference:
+        seeds: 2
+        budget: *id004
+        matrix:
+          engine:
+          - native_gp
+        workflow_options:
+          partial_observability:
+            reconstruction_options:
+              pinn:
+                hidden: 32
+                layers: 2
+                steps: 400
+                lr: 0.01
+              gated_encoder:
+                steps: 200
+  table3_collision:
+    schema_version: 1
+    study_id: ried-table3-collision
+    seeds: 5
+    workflow: partial_observability
+    split:
+      policy: grouped
+      fractions:
+        train: 0.64
+        validation: 0.16
+        test: 0.2
+    matrix:
+      problem:
+      - ried/collision
+      engine:
+      - pysr
+      - gplearn
+      - sindy
+      - native_gp
+      observation:
+      - full
+      - m1
+      - m2
+      - u1
+      - u2
+      - v1
+      - v2
+      - m1_m2
+      - m1_u1
+      - m1_u2
+      - m1_v1
+      - m1_v2
+      - m2_u1
+      - m2_u2
+      - m2_v1
+      - m2_v2
+      - u1_u2
+      - u1_v1
+      - u1_v2
+      - u2_v1
+      - u2_v2
+      - v1_v2
+      - m1_m2_u1
+      - m1_m2_u2
+      - m1_m2_v1
+      - m1_m2_v2
+      - m1_u1_u2
+      - m1_u1_v1
+      - m1_u1_v2
+      - m1_u2_v1
+      - m1_u2_v2
+      - m1_v1_v2
+      - m2_u1_u2
+      - m2_u1_v1
+      - m2_u1_v2
+      - m2_u2_v1
+      - m2_u2_v2
+      - m2_v1_v2
+      - u1_u2_v1
+      - u1_u2_v2
+      - u1_v1_v2
+      - u2_v1_v2
+      reconstruction:
+      - none
+      - gaussian_mixture
+      - gated_encoder
+    optional:
+      engine:
+      - pysr
+      - gplearn
+      - sindy
+    exclude:
+    - observation: full
+      reconstruction: gaussian_mixture
+    - observation: full
+      reconstruction: gated_encoder
+    masks:
+      m1:
+        hidden:
+        - m1
+        kind: static
+      m2:
+        hidden:
+        - m2
+        kind: static
+      u1:
+        hidden:
+        - u1
+        kind: dynamic
+      u2:
+        hidden:
+        - u2
+        kind: dynamic
+      v1:
+        hidden:
+        - v1
+        kind: dynamic
+      v2:
+        hidden:
+        - v2
+        kind: dynamic
+      m1_m2:
+        hidden:
+        - m1
+        - m2
+        kind: static
+      m1_u1:
+        hidden:
+        - m1
+        - u1
+        kind: mixed
+      m1_u2:
+        hidden:
+        - m1
+        - u2
+        kind: mixed
+      m1_v1:
+        hidden:
+        - m1
+        - v1
+        kind: mixed
+      m1_v2:
+        hidden:
+        - m1
+        - v2
+        kind: mixed
+      m2_u1:
+        hidden:
+        - m2
+        - u1
+        kind: mixed
+      m2_u2:
+        hidden:
+        - m2
+        - u2
+        kind: mixed
+      m2_v1:
+        hidden:
+        - m2
+        - v1
+        kind: mixed
+      m2_v2:
+        hidden:
+        - m2
+        - v2
+        kind: mixed
+      u1_u2:
+        hidden:
+        - u1
+        - u2
+        kind: dynamic
+      u1_v1:
+        hidden:
+        - u1
+        - v1
+        kind: dynamic
+      u1_v2:
+        hidden:
+        - u1
+        - v2
+        kind: dynamic
+      u2_v1:
+        hidden:
+        - u2
+        - v1
+        kind: dynamic
+      u2_v2:
+        hidden:
+        - u2
+        - v2
+        kind: dynamic
+      v1_v2:
+        hidden:
+        - v1
+        - v2
+        kind: dynamic
+      m1_m2_u1:
+        hidden:
+        - m1
+        - m2
+        - u1
+        kind: mixed
+      m1_m2_u2:
+        hidden:
+        - m1
+        - m2
+        - u2
+        kind: mixed
+      m1_m2_v1:
+        hidden:
+        - m1
+        - m2
+        - v1
+        kind: mixed
+      m1_m2_v2:
+        hidden:
+        - m1
+        - m2
+        - v2
+        kind: mixed
+      m1_u1_u2:
+        hidden:
+        - m1
+        - u1
+        - u2
+        kind: mixed
+      m1_u1_v1:
+        hidden:
+        - m1
+        - u1
+        - v1
+        kind: mixed
+      m1_u1_v2:
+        hidden:
+        - m1
+        - u1
+        - v2
+        kind: mixed
+      m1_u2_v1:
+        hidden:
+        - m1
+        - u2
+        - v1
+        kind: mixed
+      m1_u2_v2:
+        hidden:
+        - m1
+        - u2
+        - v2
+        kind: mixed
+      m1_v1_v2:
+        hidden:
+        - m1
+        - v1
+        - v2
+        kind: mixed
+      m2_u1_u2:
+        hidden:
+        - m2
+        - u1
+        - u2
+        kind: mixed
+      m2_u1_v1:
+        hidden:
+        - m2
+        - u1
+        - v1
+        kind: mixed
+      m2_u1_v2:
+        hidden:
+        - m2
+        - u1
+        - v2
+        kind: mixed
+      m2_u2_v1:
+        hidden:
+        - m2
+        - u2
+        - v1
+        kind: mixed
+      m2_u2_v2:
+        hidden:
+        - m2
+        - u2
+        - v2
+        kind: mixed
+      m2_v1_v2:
+        hidden:
+        - m2
+        - v1
+        - v2
+        kind: mixed
+      u1_u2_v1:
+        hidden:
+        - u1
+        - u2
+        - v1
+        kind: dynamic
+      u1_u2_v2:
+        hidden:
+        - u1
+        - u2
+        - v2
+        kind: dynamic
+      u1_v1_v2:
+        hidden:
+        - u1
+        - v1
+        - v2
+        kind: dynamic
+      u2_v1_v2:
+        hidden:
+        - u2
+        - v1
+        - v2
+        kind: dynamic
+    budget: *id001
+    engine_options: *id002
+    workflow_options:
+      partial_observability:
+        reconstruction_options:
+          gated_encoder:
+            n_static: 2
+            n_dynamic: 2
+            hidden: 32
+            steps: 400
+          gaussian_hmm:
+            n_components: 8
+            max_iter: 200
+          gaussian_mixture:
+            n_components: 8
+            max_iter: 200
+        latent_selection: *id003
+    profiles:
+      paper:
+        problem_overrides:
+          ried/collision: &id009
+            n_events: 10000
+      reference:
+        seeds: 2
+        budget: *id004
+        matrix:
+          engine:
+          - native_gp
+  sample_size_ball_drop:
+    schema_version: 1
+    study_id: ried-sample-size-ball_drop
+    seeds: 5
+    workflow: partial_observability
+    matrix:
+      problem:
+      - ried/ball_drop
+      engine:
+      - sindy
+      - native_gp
+      observation:
+      - Cd
+      - m
+      - r
+      - v
+      reconstruction:
+      - gated_encoder
+      train_fraction:
+      - 0.05
+      - 0.1
+      - 0.2
+      - 0.4
+      - 1.0
+    optional:
+      engine:
+      - sindy
+    masks: &id006
+      Cd:
+        hidden:
+        - Cd
+        kind: static
+      m:
+        hidden:
+        - m
+        kind: static
+      r:
+        hidden:
+        - r
+        kind: static
+      v:
+        hidden:
+        - v
+        kind: dynamic
+    budget: *id001
+    engine_options: *id002
+    workflow_options:
+      partial_observability:
+        reconstruction_options:
+          gated_encoder:
+            n_static: 2
+            n_dynamic: 2
+            hidden: 32
+            steps: 400
+          gaussian_hmm:
+            n_components: 8
+            max_iter: 200
+          gaussian_mixture:
+            n_components: 8
+            max_iter: 200
+          ukf:
+            model: ried_ball_drop
+          pinn:
+            model: ried_ball_drop
+            hidden: 128
+            layers: 3
+            steps: 8000
+            lr: 0.001
+        latent_selection: *id003
+    profiles:
+      paper:
+        problem_overrides:
+          ried/ball_drop: *id005
+      reference:
+        seeds: 2
+        budget: *id004
+        matrix:
+          engine:
+          - native_gp
+          train_fraction:
+          - 0.25
+          - 1.0
+        workflow_options:
+          partial_observability:
+            reconstruction_options:
+              pinn:
+                hidden: 32
+                layers: 2
+                steps: 400
+                lr: 0.01
+              gated_encoder:
+                steps: 200
+  hyperparameters_ball_drop:
+    schema_version: 1
+    study_id: ried-hyperparameters-ball_drop
+    seeds: 5
+    workflow: partial_observability
+    matrix:
+      problem:
+      - ried/ball_drop
+      engine:
+      - sindy
+      - native_gp
+      observation:
+      - Cd
+      - m
+      - r
+      - v
+      reconstruction:
+      - pinn
+      - ukf
+      - gaussian_hmm
+      variant:
+      - default
+      - pinn_small
+      - pinn_lr3e-3
+      - ukf_q1e-4
+      - ukf_q1e-2
+      - hmm_k4
+      - hmm_k16
+    optional:
+      engine:
+      - sindy
+    masks: *id006
+    exclude:
+    - variant: pinn_small
+      reconstruction: ukf
+    - variant: pinn_small
+      reconstruction: gaussian_hmm
+    - variant: pinn_lr3e-3
+      reconstruction: ukf
+    - variant: pinn_lr3e-3
+      reconstruction: gaussian_hmm
+    - variant: ukf_q1e-4
+      reconstruction: pinn
+    - variant: ukf_q1e-4
+      reconstruction: gaussian_hmm
+    - variant: ukf_q1e-2
+      reconstruction: pinn
+    - variant: ukf_q1e-2
+      reconstruction: gaussian_hmm
+    - variant: hmm_k4
+      reconstruction: pinn
+    - variant: hmm_k4
+      reconstruction: ukf
+    - variant: hmm_k16
+      reconstruction: pinn
+    - variant: hmm_k16
+      reconstruction: ukf
+    budget: *id001
+    engine_options: *id002
+    workflow_options:
+      partial_observability:
+        reconstruction_options:
+          gated_encoder:
+            n_static: 2
+            n_dynamic: 2
+            hidden: 32
+            steps: 400
+          gaussian_hmm:
+            n_components: 8
+            max_iter: 200
+          gaussian_mixture:
+            n_components: 8
+            max_iter: 200
+          ukf:
+            model: ried_ball_drop
+          pinn:
+            model: ried_ball_drop
+            hidden: 128
+            layers: 3
+            steps: 8000
+            lr: 0.001
+        latent_selection: *id003
+        variants:
+          default: {}
+          pinn_small:
+            reconstruction_options:
+              pinn:
+                hidden: 32
+                steps: 2000
+          pinn_lr3e-3:
+            reconstruction_options:
+              pinn:
+                lr: 0.003
+          ukf_q1e-4:
+            reconstruction_options:
+              ukf:
+                process_std: 0.0001
+          ukf_q1e-2:
+            reconstruction_options:
+              ukf:
+                process_std: 0.01
+          hmm_k4:
+            reconstruction_options:
+              gaussian_hmm:
+                n_components: 4
+          hmm_k16:
+            reconstruction_options:
+              gaussian_hmm:
+                n_components: 16
+    profiles:
+      reference:
+        seeds: 2
+        budget: *id004
+        matrix:
+          engine:
+          - native_gp
+        workflow_options:
+          partial_observability:
+            reconstruction_options:
+              pinn:
+                hidden: 32
+                layers: 2
+                steps: 400
+                lr: 0.01
+              gated_encoder:
+                steps: 200
+  sample_size_pendulum:
+    schema_version: 1
+    study_id: ried-sample-size-pendulum
+    seeds: 5
+    workflow: partial_observability
+    matrix:
+      problem:
+      - ried/damped_pendulum
+      engine:
+      - sindy
+      - native_gp
+      observation:
+      - m
+      - L
+      - c
+      - theta
+      - omega
+      reconstruction:
+      - gated_encoder
+      train_fraction:
+      - 0.05
+      - 0.1
+      - 0.2
+      - 0.4
+      - 1.0
+    optional:
+      engine:
+      - sindy
+    masks: &id008
+      m:
+        hidden:
+        - m
+        kind: static
+      L:
+        hidden:
+        - L
+        kind: static
+      c:
+        hidden:
+        - c
+        kind: static
+      theta:
+        hidden:
+        - theta
+        kind: dynamic
+      omega:
+        hidden:
+        - omega
+        kind: dynamic
+    budget: *id001
+    engine_options: *id002
+    workflow_options:
+      partial_observability:
+        reconstruction_options:
+          gated_encoder:
+            n_static: 2
+            n_dynamic: 2
+            hidden: 32
+            steps: 400
+          gaussian_hmm:
+            n_components: 8
+            max_iter: 200
+          gaussian_mixture:
+            n_components: 8
+            max_iter: 200
+          ukf:
+            model: ried_pendulum
+          pinn:
+            model: ried_pendulum
+            hidden: 128
+            layers: 3
+            steps: 8000
+            lr: 0.001
+        latent_selection: *id003
+    profiles:
+      paper:
+        problem_overrides:
+          ried/damped_pendulum: *id007
+      reference:
+        seeds: 2
+        budget: *id004
+        matrix:
+          engine:
+          - native_gp
+          train_fraction:
+          - 0.25
+          - 1.0
+        workflow_options:
+          partial_observability:
+            reconstruction_options:
+              pinn:
+                hidden: 32
+                layers: 2
+                steps: 400
+                lr: 0.01
+              gated_encoder:
+                steps: 200
+  hyperparameters_pendulum:
+    schema_version: 1
+    study_id: ried-hyperparameters-pendulum
+    seeds: 5
+    workflow: partial_observability
+    matrix:
+      problem:
+      - ried/damped_pendulum
+      engine:
+      - sindy
+      - native_gp
+      observation:
+      - m
+      - L
+      - c
+      - theta
+      - omega
+      reconstruction:
+      - pinn
+      - ukf
+      - gaussian_hmm
+      variant:
+      - default
+      - pinn_small
+      - pinn_lr3e-3
+      - ukf_q1e-4
+      - ukf_q1e-2
+      - hmm_k4
+      - hmm_k16
+    optional:
+      engine:
+      - sindy
+    masks: *id008
+    exclude:
+    - variant: pinn_small
+      reconstruction: ukf
+    - variant: pinn_small
+      reconstruction: gaussian_hmm
+    - variant: pinn_lr3e-3
+      reconstruction: ukf
+    - variant: pinn_lr3e-3
+      reconstruction: gaussian_hmm
+    - variant: ukf_q1e-4
+      reconstruction: pinn
+    - variant: ukf_q1e-4
+      reconstruction: gaussian_hmm
+    - variant: ukf_q1e-2
+      reconstruction: pinn
+    - variant: ukf_q1e-2
+      reconstruction: gaussian_hmm
+    - variant: hmm_k4
+      reconstruction: pinn
+    - variant: hmm_k4
+      reconstruction: ukf
+    - variant: hmm_k16
+      reconstruction: pinn
+    - variant: hmm_k16
+      reconstruction: ukf
+    budget: *id001
+    engine_options: *id002
+    workflow_options:
+      partial_observability:
+        reconstruction_options:
+          gated_encoder:
+            n_static: 2
+            n_dynamic: 2
+            hidden: 32
+            steps: 400
+          gaussian_hmm:
+            n_components: 8
+            max_iter: 200
+          gaussian_mixture:
+            n_components: 8
+            max_iter: 200
+          ukf:
+            model: ried_pendulum
+          pinn:
+            model: ried_pendulum
+            hidden: 128
+            layers: 3
+            steps: 8000
+            lr: 0.001
+        latent_selection: *id003
+        variants:
+          default: {}
+          pinn_small:
+            reconstruction_options:
+              pinn:
+                hidden: 32
+                steps: 2000
+          pinn_lr3e-3:
+            reconstruction_options:
+              pinn:
+                lr: 0.003
+          ukf_q1e-4:
+            reconstruction_options:
+              ukf:
+                process_std: 0.0001
+          ukf_q1e-2:
+            reconstruction_options:
+              ukf:
+                process_std: 0.01
+          hmm_k4:
+            reconstruction_options:
+              gaussian_hmm:
+                n_components: 4
+          hmm_k16:
+            reconstruction_options:
+              gaussian_hmm:
+                n_components: 16
+    profiles:
+      reference:
+        seeds: 2
+        budget: *id004
+        matrix:
+          engine:
+          - native_gp
+        workflow_options:
+          partial_observability:
+            reconstruction_options:
+              pinn:
+                hidden: 32
+                layers: 2
+                steps: 400
+                lr: 0.01
+              gated_encoder:
+                steps: 200
+  sample_size_collision:
+    schema_version: 1
+    study_id: ried-sample-size-collision
+    seeds: 5
+    workflow: partial_observability
+    matrix:
+      problem:
+      - ried/collision
+      engine:
+      - sindy
+      - native_gp
+      observation:
+      - m1
+      - m2
+      - u1
+      - u2
+      - v1
+      - v2
+      reconstruction:
+      - gated_encoder
+      train_fraction:
+      - 0.05
+      - 0.1
+      - 0.2
+      - 0.4
+      - 1.0
+    optional:
+      engine:
+      - sindy
+    masks: &id010
+      m1:
+        hidden:
+        - m1
+        kind: static
+      m2:
+        hidden:
+        - m2
+        kind: static
+      u1:
+        hidden:
+        - u1
+        kind: dynamic
+      u2:
+        hidden:
+        - u2
+        kind: dynamic
+      v1:
+        hidden:
+        - v1
+        kind: dynamic
+      v2:
+        hidden:
+        - v2
+        kind: dynamic
+    budget: *id001
+    engine_options: *id002
+    workflow_options:
+      partial_observability:
+        reconstruction_options:
+          gated_encoder:
+            n_static: 2
+            n_dynamic: 2
+            hidden: 32
+            steps: 400
+          gaussian_hmm:
+            n_components: 8
+            max_iter: 200
+          gaussian_mixture:
+            n_components: 8
+            max_iter: 200
+        latent_selection: *id003
+    profiles:
+      paper:
+        problem_overrides:
+          ried/collision: *id009
+      reference:
+        seeds: 2
+        budget: *id004
+        matrix:
+          engine:
+          - native_gp
+          train_fraction:
+          - 0.25
+          - 1.0
+  hyperparameters_collision:
+    schema_version: 1
+    study_id: ried-hyperparameters-collision
+    seeds: 5
+    workflow: partial_observability
+    matrix:
+      problem:
+      - ried/collision
+      engine:
+      - sindy
+      - native_gp
+      observation:
+      - m1
+      - m2
+      - u1
+      - u2
+      - v1
+      - v2
+      reconstruction:
+      - gaussian_mixture
+      variant:
+      - default
+      - gmm_k4
+      - gmm_k16
+    optional:
+      engine:
+      - sindy
+    masks: *id010
+    exclude: []
+    budget: *id001
+    engine_options: *id002
+    workflow_options:
+      partial_observability:
+        reconstruction_options:
+          gated_encoder:
+            n_static: 2
+            n_dynamic: 2
+            hidden: 32
+            steps: 400
+          gaussian_hmm:
+            n_components: 8
+            max_iter: 200
+          gaussian_mixture:
+            n_components: 8
+            max_iter: 200
+        latent_selection: *id003
+        variants:
+          default: {}
+          gmm_k4:
+            reconstruction_options:
+              gaussian_mixture:
+                n_components: 4
+          gmm_k16:
+            reconstruction_options:
+              gaussian_mixture:
+                n_components: 16
+    profiles:
+      reference:
+        seeds: 2
+        budget: *id004
+        matrix:
+          engine:
+          - native_gp
+  tolerance_ball_drop:
+    schema_version: 1
+    study_id: ried-tolerance-ball_drop
+    seeds: 5
+    workflow: partial_observability
+    matrix:
+      problem:
+      - ried/ball_drop
+      engine:
+      - sindy
+      - native_gp
+      observation:
+      - r_v
+      reconstruction:
+      - none
+      - gated_encoder
+      variant:
+      - delta_0x
+      - delta_0.25x
+      - delta_0.5x
+      - delta_1x
+      - delta_2x
+      - delta_4x
+      - delta_10x
+      - delta_20x
+      - delta_50x
+    optional:
+      engine:
+      - sindy
+    masks:
+      r_v:
+        hidden: &id011
+        - r
+        - v
+        kind: pair
+    problem_overrides:
+      ried/ball_drop: &id012
+        n_trajectories: 80
+        n_points: 64
+    budget: *id001
+    engine_options: *id002
+    workflow_options:
+      partial_observability:
+        reconstruction_options:
+          gated_encoder:
+            n_static: 2
+            n_dynamic: 2
+            hidden: 32
+            steps: 400
+          gaussian_hmm:
+            n_components: 8
+            max_iter: 200
+          gaussian_mixture:
+            n_components: 8
+            max_iter: 200
+          ukf:
+            model: ried_ball_drop
+          pinn:
+            model: ried_ball_drop
+            hidden: 128
+            layers: 3
+            steps: 8000
+            lr: 0.001
+        latent_selection: *id003
+        variants: &id014
+          delta_0x:
+            latent_selection:
+              delta: 0.0
+          delta_0.25x:
+            latent_selection:
+              delta: 0.00125
+          delta_0.5x:
+            latent_selection:
+              delta: 0.0025
+          delta_1x:
+            latent_selection:
+              delta: 0.005
+          delta_2x:
+            latent_selection:
+              delta: 0.01
+          delta_4x:
+            latent_selection:
+              delta: 0.02
+          delta_10x:
+            latent_selection:
+              delta: 0.05
+          delta_20x:
+            latent_selection:
+              delta: 0.1
+          delta_50x:
+            latent_selection:
+              delta: 0.25
+    profiles:
+      reference:
+        seeds: 2
+        budget: *id004
+        matrix:
+          engine:
+          - native_gp
+        workflow_options:
+          partial_observability:
+            reconstruction_options:
+              pinn:
+                hidden: 32
+                layers: 2
+                steps: 400
+                lr: 0.01
+              gated_encoder:
+                steps: 200
+  noise_ball_drop:
+    schema_version: 1
+    study_id: ried-noise-ball_drop
+    seeds: 5
+    workflow: partial_observability
+    matrix:
+      problem:
+      - ried/ball_drop
+      engine:
+      - sindy
+      - native_gp
+      observation:
+      - r
+      - r_v
+      - m_r_v
+      reconstruction:
+      - none
+      - gated_encoder
+      noise_type:
+      - both_gaussian
+      noise:
+      - 0.0
+      - 0.01
+      - 0.02
+      - 0.03
+      - 0.04
+      - 0.05
+    optional:
+      engine:
+      - sindy
+    masks:
+      r:
+        hidden:
+        - r
+        kind: single
+      r_v:
+        hidden: *id011
+        kind: pair
+      m_r_v:
+        hidden: &id013
+        - m
+        - r
+        - v
+        kind: triple
+    problem_overrides:
+      ried/ball_drop: *id012
+    budget: *id001
+    engine_options: *id002
+    workflow_options:
+      partial_observability:
+        encoder_training: clean
+        reconstruction_options:
+          gated_encoder:
+            n_static: 2
+            n_dynamic: 2
+            hidden: 32
+            steps: 400
+          gaussian_hmm:
+            n_components: 8
+            max_iter: 200
+          gaussian_mixture:
+            n_components: 8
+            max_iter: 200
+          ukf:
+            model: ried_ball_drop
+          pinn:
+            model: ried_ball_drop
+            hidden: 128
+            layers: 3
+            steps: 8000
+            lr: 0.001
+        latent_selection: *id003
+    profiles:
+      reference:
+        seeds: 2
+        budget: *id004
+        matrix:
+          engine:
+          - native_gp
+          noise:
+          - 0.0
+          - 0.05
+        workflow_options:
+          partial_observability:
+            reconstruction_options:
+              pinn:
+                hidden: 32
+                layers: 2
+                steps: 400
+                lr: 0.01
+              gated_encoder:
+                steps: 200
+  representative_ball_drop:
+    schema_version: 1
+    study_id: ried-representative-ball_drop
+    seeds: 5
+    workflow: partial_observability
+    matrix:
+      problem:
+      - ried/ball_drop
+      engine:
+      - sindy
+      - native_gp
+      observation:
+      - Cd_m
+      - Cd_r
+      - r_v
+      - m_r_v
+      reconstruction:
+      - none
+      - gated_encoder
+    optional:
+      engine:
+      - sindy
+    masks:
+      Cd_m:
+        hidden:
+        - Cd
+        - m
+        kind: pair_lowest
+      Cd_r:
+        hidden:
+        - Cd
+        - r
+        kind: pair_central
+      r_v:
+        hidden: *id011
+        kind: pair_highest
+      m_r_v:
+        hidden: *id013
+        kind: triple_highest
+    problem_overrides:
+      ried/ball_drop: *id012
+    budget: *id001
+    engine_options: *id002
+    workflow_options:
+      partial_observability:
+        reconstruction_options:
+          gated_encoder:
+            n_static: 2
+            n_dynamic: 2
+            hidden: 32
+            steps: 400
+          gaussian_hmm:
+            n_components: 8
+            max_iter: 200
+          gaussian_mixture:
+            n_components: 8
+            max_iter: 200
+          ukf:
+            model: ried_ball_drop
+          pinn:
+            model: ried_ball_drop
+            hidden: 128
+            layers: 3
+            steps: 8000
+            lr: 0.001
+        latent_selection: *id003
+    profiles:
+      reference:
+        seeds: 2
+        budget: *id004
+        matrix:
+          engine:
+          - native_gp
+        workflow_options:
+          partial_observability:
+            reconstruction_options:
+              pinn:
+                hidden: 32
+                layers: 2
+                steps: 400
+                lr: 0.01
+              gated_encoder:
+                steps: 200
+  tolerance_pendulum:
+    schema_version: 1
+    study_id: ried-tolerance-pendulum
+    seeds: 5
+    workflow: partial_observability
+    matrix:
+      problem:
+      - ried/damped_pendulum
+      engine:
+      - sindy
+      - native_gp
+      observation:
+      - L_theta
+      reconstruction:
+      - none
+      - gated_encoder
+      variant:
+      - delta_0x
+      - delta_0.25x
+      - delta_0.5x
+      - delta_1x
+      - delta_2x
+      - delta_4x
+      - delta_10x
+      - delta_20x
+      - delta_50x
+    optional:
+      engine:
+      - sindy
+    masks:
+      L_theta:
+        hidden: &id015
+        - L
+        - theta
+        kind: pair
+    problem_overrides:
+      ried/damped_pendulum: &id016
+        n_trajectories: 80
+        n_points: 64
+    budget: *id001
+    engine_options: *id002
+    workflow_options:
+      partial_observability:
+        reconstruction_options:
+          gated_encoder:
+            n_static: 2
+            n_dynamic: 2
+            hidden: 32
+            steps: 400
+          gaussian_hmm:
+            n_components: 8
+            max_iter: 200
+          gaussian_mixture:
+            n_components: 8
+            max_iter: 200
+          ukf:
+            model: ried_pendulum
+          pinn:
+            model: ried_pendulum
+            hidden: 128
+            layers: 3
+            steps: 8000
+            lr: 0.001
+        latent_selection: *id003
+        variants: *id014
+    profiles:
+      reference:
+        seeds: 2
+        budget: *id004
+        matrix:
+          engine:
+          - native_gp
+        workflow_options:
+          partial_observability:
+            reconstruction_options:
+              pinn:
+                hidden: 32
+                layers: 2
+                steps: 400
+                lr: 0.01
+              gated_encoder:
+                steps: 200
+  noise_pendulum:
+    schema_version: 1
+    study_id: ried-noise-pendulum
+    seeds: 5
+    workflow: partial_observability
+    matrix:
+      problem:
+      - ried/damped_pendulum
+      engine:
+      - sindy
+      - native_gp
+      observation:
+      - theta
+      - L_theta
+      - L_omega_theta
+      reconstruction:
+      - none
+      - gated_encoder
+      noise_type:
+      - both_gaussian
+      noise:
+      - 0.0
+      - 0.01
+      - 0.02
+      - 0.03
+      - 0.04
+      - 0.05
+    optional:
+      engine:
+      - sindy
+    masks:
+      theta:
+        hidden:
+        - theta
+        kind: single
+      L_theta:
+        hidden: *id015
+        kind: pair
+      L_omega_theta:
+        hidden: &id017
+        - L
+        - omega
+        - theta
+        kind: triple
+    problem_overrides:
+      ried/damped_pendulum: *id016
+    budget: *id001
+    engine_options: *id002
+    workflow_options:
+      partial_observability:
+        encoder_training: clean
+        reconstruction_options:
+          gated_encoder:
+            n_static: 2
+            n_dynamic: 2
+            hidden: 32
+            steps: 400
+          gaussian_hmm:
+            n_components: 8
+            max_iter: 200
+          gaussian_mixture:
+            n_components: 8
+            max_iter: 200
+          ukf:
+            model: ried_pendulum
+          pinn:
+            model: ried_pendulum
+            hidden: 128
+            layers: 3
+            steps: 8000
+            lr: 0.001
+        latent_selection: *id003
+    profiles:
+      reference:
+        seeds: 2
+        budget: *id004
+        matrix:
+          engine:
+          - native_gp
+          noise:
+          - 0.0
+          - 0.05
+        workflow_options:
+          partial_observability:
+            reconstruction_options:
+              pinn:
+                hidden: 32
+                layers: 2
+                steps: 400
+                lr: 0.01
+              gated_encoder:
+                steps: 200
+  representative_pendulum:
+    schema_version: 1
+    study_id: ried-representative-pendulum
+    seeds: 5
+    workflow: partial_observability
+    matrix:
+      problem:
+      - ried/damped_pendulum
+      engine:
+      - sindy
+      - native_gp
+      observation:
+      - c_m
+      - L_omega
+      - L_theta
+      - L_omega_theta
+      reconstruction:
+      - none
+      - gated_encoder
+    optional:
+      engine:
+      - sindy
+    masks:
+      c_m:
+        hidden:
+        - c
+        - m
+        kind: pair_lowest
+      L_omega:
+        hidden:
+        - L
+        - omega
+        kind: pair_central
+      L_theta:
+        hidden: *id015
+        kind: pair_highest
+      L_omega_theta:
+        hidden: *id017
+        kind: triple_highest
+    problem_overrides:
+      ried/damped_pendulum: *id016
+    budget: *id001
+    engine_options: *id002
+    workflow_options:
+      partial_observability:
+        reconstruction_options:
+          gated_encoder:
+            n_static: 2
+            n_dynamic: 2
+            hidden: 32
+            steps: 400
+          gaussian_hmm:
+            n_components: 8
+            max_iter: 200
+          gaussian_mixture:
+            n_components: 8
+            max_iter: 200
+          ukf:
+            model: ried_pendulum
+          pinn:
+            model: ried_pendulum
+            hidden: 128
+            layers: 3
+            steps: 8000
+            lr: 0.001
+        latent_selection: *id003
+    profiles:
+      reference:
+        seeds: 2
+        budget: *id004
+        matrix:
+          engine:
+          - native_gp
+        workflow_options:
+          partial_observability:
+            reconstruction_options:
+              pinn:
+                hidden: 32
+                layers: 2
+                steps: 400
+                lr: 0.01
+              gated_encoder:
+                steps: 200
+  tolerance_collision:
+    schema_version: 1
+    study_id: ried-tolerance-collision
+    seeds: 5
+    workflow: partial_observability
+    matrix:
+      problem:
+      - ried/collision
+      engine:
+      - sindy
+      - native_gp
+      observation:
+      - v1_v2
+      reconstruction:
+      - none
+      - gated_encoder
+      variant:
+      - delta_0x
+      - delta_0.25x
+      - delta_0.5x
+      - delta_1x
+      - delta_2x
+      - delta_4x
+      - delta_10x
+      - delta_20x
+      - delta_50x
+    optional:
+      engine:
+      - sindy
+    masks:
+      v1_v2:
+        hidden: &id018
+        - v1
+        - v2
+        kind: pair
+    problem_overrides:
+      ried/collision: &id019
+        n_events: 1280
+    budget: *id001
+    engine_options: *id002
+    workflow_options:
+      partial_observability:
+        reconstruction_options:
+          gated_encoder:
+            n_static: 2
+            n_dynamic: 2
+            hidden: 32
+            steps: 400
+          gaussian_hmm:
+            n_components: 8
+            max_iter: 200
+          gaussian_mixture:
+            n_components: 8
+            max_iter: 200
+        latent_selection: *id003
+        variants: *id014
+    profiles:
+      reference:
+        seeds: 2
+        budget: *id004
+        matrix:
+          engine:
+          - native_gp
+  noise_collision:
+    schema_version: 1
+    study_id: ried-noise-collision
+    seeds: 5
+    workflow: partial_observability
+    matrix:
+      problem:
+      - ried/collision
+      engine:
+      - sindy
+      - native_gp
+      observation:
+      - v1
+      - v1_v2
+      - u2_v1_v2
+      reconstruction:
+      - none
+      - gated_encoder
+      noise_type:
+      - both_gaussian
+      noise:
+      - 0.0
+      - 0.01
+      - 0.02
+      - 0.03
+      - 0.04
+      - 0.05
+    optional:
+      engine:
+      - sindy
+    masks:
+      v1:
+        hidden:
+        - v1
+        kind: single
+      v1_v2:
+        hidden: *id018
+        kind: pair
+      u2_v1_v2:
+        hidden: &id020
+        - u2
+        - v1
+        - v2
+        kind: triple
+    problem_overrides:
+      ried/collision: *id019
+    budget: *id001
+    engine_options: *id002
+    workflow_options:
+      partial_observability:
+        encoder_training: clean
+        reconstruction_options:
+          gated_encoder:
+            n_static: 2
+            n_dynamic: 2
+            hidden: 32
+            steps: 400
+          gaussian_hmm:
+            n_components: 8
+            max_iter: 200
+          gaussian_mixture:
+            n_components: 8
+            max_iter: 200
+        latent_selection: *id003
+    profiles:
+      reference:
+        seeds: 2
+        budget: *id004
+        matrix:
+          engine:
+          - native_gp
+          noise:
+          - 0.0
+          - 0.05
+  representative_collision:
+    schema_version: 1
+    study_id: ried-representative-collision
+    seeds: 5
+    workflow: partial_observability
+    matrix:
+      problem:
+      - ried/collision
+      engine:
+      - sindy
+      - native_gp
+      observation:
+      - m1_m2
+      - u1_u2
+      - v1_v2
+      - u2_v1_v2
+      reconstruction:
+      - none
+      - gated_encoder
+    optional:
+      engine:
+      - sindy
+    masks:
+      m1_m2:
+        hidden:
+        - m1
+        - m2
+        kind: pair_lowest
+      u1_u2:
+        hidden:
+        - u1
+        - u2
+        kind: pair_central
+      v1_v2:
+        hidden: *id018
+        kind: pair_highest
+      u2_v1_v2:
+        hidden: *id020
+        kind: triple_highest
+    problem_overrides:
+      ried/collision: *id019
+    budget: *id001
+    engine_options: *id002
+    workflow_options:
+      partial_observability:
+        reconstruction_options:
+          gated_encoder:
+            n_static: 2
+            n_dynamic: 2
+            hidden: 32
+            steps: 400
+          gaussian_hmm:
+            n_components: 8
+            max_iter: 200
+          gaussian_mixture:
+            n_components: 8
+            max_iter: 200
+        latent_selection: *id003
+    profiles:
+      reference:
+        seeds: 2
+        budget: *id004
+        matrix:
+          engine:
+          - native_gp
+  lorenz:
+    schema_version: 1
+    study_id: ried-lorenz
+    seeds: 5
+    workflow: partial_observability
+    matrix:
+      problem:
+      - ried/lorenz_x
+      - ried/lorenz_y
+      - ried/lorenz_z
+      engine:
+      - sindy
+      - native_gp
+      observation:
+      - full
+      - z
+      - y_z
+      reconstruction:
+      - none
+      - gated_encoder
+    exclude:
+    - observation: full
+      reconstruction: gated_encoder
+    optional:
+      engine:
+      - sindy
+    masks:
+      z:
+        hidden:
+        - z
+        kind: dynamic
+      y_z:
+        hidden:
+        - y
+        - z
+        kind: dynamic
+    budget: *id001
+    engine_options:
+      sindy:
+        degree: 2
+        thresholds:
+        - 0.1
+    workflow_options:
+      partial_observability:
+        reconstruction_options:
+          gated_encoder:
+            n_static: 0
+            n_dynamic: 2
+            hidden: 32
+            steps: 400
+        latent_selection: *id003
+    profiles:
+      reference:
+        seeds: 2
+        budget: *id004
+        matrix:
+          engine:
+          - native_gp
+  logistic_map:
+    schema_version: 1
+    study_id: ried-logistic-map
+    seeds: 5
+    workflow: partial_observability
+    matrix:
+      problem:
+      - ried/logistic_stable
+      - ried/logistic_periodic
+      - ried/logistic_chaotic
+      engine:
+      - sindy
+      - native_gp
+      observation:
+      - full
+      - r
+      reconstruction:
+      - none
+      - gated_encoder
+    exclude:
+    - observation: full
+      reconstruction: gated_encoder
+    optional:
+      engine:
+      - sindy
+    masks:
+      r:
+        hidden:
+        - r
+        kind: static
+    budget: *id001
+    engine_options:
+      sindy:
+        degree: 3
+        thresholds:
+        - 0.01
+    workflow_options:
+      partial_observability:
+        reconstruction_options:
+          gated_encoder:
+            n_static: 2
+            n_dynamic: 0
+            hidden: 32
+            steps: 400
+        latent_selection: *id003
+    profiles:
+      reference:
+        seeds: 2
+        budget: *id004
+        matrix:
+          engine:
+          - native_gp

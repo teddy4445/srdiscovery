@@ -1,0 +1,13 @@
+schema_version: 1
+problem_id: delay/mackey_glass
+title: Mackey-Glass delay equation (tau = 17)
+kind: trajectory
+model_form: delay
+generator: mackey_glass
+parameters: {n_trajectories: 6, n_points: 301, t_max: 150.0, tau: 17.0}
+states: [x]
+time: t
+reference: {equations: {x: "0.2 * x_lag / (1 + x_lag**10) - 0.1 * x"}, source: Mackey and Glass (1977)}
+split: {policy: grouped, fractions: {train: 0.6, validation: 0.2, test: 0.2}}
+grammar: {operators: {add: 1.0, sub: 1.0, mul: 1.0, pdiv: 1.0, square: 0.5}, max_depth: 6, max_size: 21}
+structure_rtol: 0.05

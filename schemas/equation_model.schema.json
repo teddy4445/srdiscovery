@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://srdiscovery.invalid/schemas/equation_model/v1",
+  "title": "portable equation model / system (schema_version 1)",
+  "$defs": {
+    "expr": {
+      "oneOf": [
+        {"type": "object", "required": ["type", "name"], "properties": {"type": {"const": "var"}, "name": {"type": "string"}}},
+        {"type": "object", "required": ["type", "value"], "properties": {"type": {"const": "const"}, "value": {"type": "number"}, "id": {"type": "string"}}},
+        {"type": "object", "required": ["type", "op", "args"], "properties": {"type": {"const": "call"}, "op": {"type": "string"}, "args": {"type": "array", "items": {"$ref": "#/$defs/expr"}}}}
+      ]
+    },
+    "model": {
+      "type": "object",
+      "required": ["kind", "schema_version", "ast_version", "target", "variables", "model_form", "expression", "parameters"],
+      "properties": {
+        "kind": {"const": "equation_model"},
+        "schema_version": {"const": 1},
+        "expression": {"$ref": "#/$defs/expr"},
+        "variables": {"type": "array", "items": {"type": "string"}},
+        "parameters": {"type": "object", "additionalProperties": {"type": "number"}}
+      }
+    }
+  },
+  "oneOf": [
+    {"$ref": "#/$defs/model"},
+    {"type": "object", "required": ["kind", "states", "equations"], "properties": {
+      "kind": {"const": "equation_system"},
+      "equations": {"type": "object", "additionalProperties": {"$ref": "#/$defs/model"}}}}
+  ]
+}
