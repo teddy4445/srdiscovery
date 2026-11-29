@@ -30,7 +30,7 @@ co-authors who hold specific pieces.
 
 **To a co-author holding original code (graph, RIED, PGDM):**
 
-> Subject: sr-ecosystem — original code for <paper>
+> Subject: srdiscovery — original code for <paper>
 >
 > Hi <name>, we are packaging the eight SR papers into one open-source library
 > (srdiscovery, MIT). The <paper> workflow is implemented and smoke-tested on synthetic

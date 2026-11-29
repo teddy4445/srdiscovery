@@ -8,7 +8,7 @@ version = "0.1.0.dev0"
 description = "Paper benchmark suites for srdiscovery (generators, recipes, reproduction runner)"
 license = "MIT"
 requires-python = ">=3.11"
-dependencies = ["sr-ecosystem"]
+dependencies = ["srdiscovery"]
 
 [project.scripts]
 srbench = "srbench.cli:main"
@@ -20,4 +20,4 @@ srbench = "srbench.extension"
 packages = ["srbench"]
 
 [tool.uv.sources]
-sr-ecosystem = { workspace = true }
+srdiscovery = { workspace = true }

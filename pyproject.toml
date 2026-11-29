@@ -3,13 +3,13 @@ requires = ["hatchling>=1.24"]
 build-backend = "hatchling.build"
 
 [project]
-name = "sr-ecosystem"
+name = "srdiscovery"
 dynamic = ["version"]
 description = "A library for scientific symbolic regression and equation discovery."
 readme = "README.md"
 requires-python = ">=3.11"
 license = { text = "MIT" }
-authors = [{ name = "SR ecosystem contributors" }]
+authors = [{ name = "srdiscovery contributors" }]
 keywords = ["symbolic regression", "equation discovery", "scientific machine learning"]
 classifiers = [
   "License :: OSI Approved :: MIT License",
@@ -30,6 +30,11 @@ dependencies = [
 ]
 
 [project.urls]
+Homepage = "https://github.com/teddy4445/srdiscovery"
+Documentation = "https://teddy4445.github.io/srdiscovery/"
+Repository = "https://github.com/teddy4445/srdiscovery"
+Issues = "https://github.com/teddy4445/srdiscovery/issues"
+Changelog = "https://github.com/teddy4445/srdiscovery/blob/main/CHANGELOG.md"
 "Lab (ACML)" = "https://acml.teddylazebnik.com/"
 
 [project.optional-dependencies]

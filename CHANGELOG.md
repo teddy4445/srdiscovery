@@ -96,6 +96,9 @@ capabilities on the settings of the papers they were learned from.
   capabilities and architecture, and result figures, used in the README, the
   documentation site and the board's built-in docs.
 - A 90-second introduction video (website and GitHub only; not shipped in the wheel).
+- Documentation site published to GitHub Pages by `.github/workflows/docs.yml`
+  (https://teddy4445.github.io/srdiscovery/); the distribution is named `srdiscovery`
+  (`pip install srdiscovery`), matching the import name and the repository.
 - Credits for the Applied Computational Mathematics Lab (ACML,
   https://acml.teddylazebnik.com/) in the README, a Credits page, the site footer and
   the board's sidebars.

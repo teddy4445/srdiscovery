@@ -1,0 +1,88 @@
+name: core
+on:
+  push:
+  pull_request:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12", "3.13"]
+    env:
+      OMP_NUM_THREADS: "1"
+      OPENBLAS_NUM_THREADS: "1"
+      MKL_NUM_THREADS: "1"
+      PYTHONHASHSEED: "0"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install (CPU-only library + srbench + dev)
+        run: uv sync --all-packages --extra dev --locked
+      - name: Lint
+        run: uv run ruff check .
+      - name: CLI help
+        run: uv run srdiscovery --help
+      - name: Validate configs
+        run: |
+          uv run srdiscovery study validate examples/studies/core_smoke.yaml
+      - name: Library tests (with and without extensions)
+        run: |
+          uv run pytest -q tests
+          SRDISCOVERY_NO_EXTENSIONS=1 uv run pytest -q tests
+      - name: Benchmark tests (srbench)
+        run: uv run pytest -q benchmarks/tests
+      - name: Acceptance path (Hooke + core study, resume, report)
+        run: |
+          uv run srdiscovery fit examples/data/hooke.csv --target force --engine native_gp --seed 11 --output runs/hooke
+          uv run srdiscovery study run examples/studies/core_smoke.yaml --output runs/core --max-trials 3
+          uv run srdiscovery study resume runs/core
+          uv run srdiscovery report runs/core --output runs/core/report
+      - name: Paper recipes report explicit status (exit 3 = unavailable)
+        run: |
+          for p in benchmarks/papers/*/; do
+            set +e; uv run srbench reproduce "$p" --profile smoke --output "runs/$(basename $p)"; rc=$?; set -e
+            if [ "$rc" != "0" ] && [ "$rc" != "3" ]; then exit 1; fi
+          done
+      - name: Smoke recipes match golden values (pinned numpy/scipy)
+        run: uv run srbench verify-smoke --strict --output runs/verify-smoke
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: runs-${{ matrix.python-version }}
+          path: runs/
+  typing-and-package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+        with:
+          python-version: "3.12"
+      - run: uv sync --extra dev --locked
+      - name: Type check (public API strict; internal debt listed in pyproject)
+        run: uv run mypy
+      - name: Wheel/sdist contain only the library; installed wheel works
+        run: uv run python tools/check_wheel.py
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Board stylesheet is up to date with its sources
+        run: |
+          sh tools/board/build.sh
+          git diff --exit-code -- src/srdiscovery/board/static/app.css
+  docs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+        with:
+          python-version: "3.12"
+      - run: uv sync --extra docs --locked
+      - name: Build the documentation site (warnings are errors)
+        run: uv run mkdocs build --strict
+      - uses: actions/upload-artifact@v4
+        with:
+          name: site
+          path: site/

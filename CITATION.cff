@@ -4,6 +4,8 @@ title: "srdiscovery: a library for scientific symbolic regression and equation d
 version: 0.1.0.dev0
 type: software
 license: MIT
+repository-code: "https://github.com/teddy4445/srdiscovery"
+url: "https://teddy4445.github.io/srdiscovery/"
 keywords:
   - symbolic regression
   - equation discovery
@@ -11,4 +13,5 @@ keywords:
 authors:
   - family-names: Lazebnik
     given-names: Teddy
+    affiliation: "Applied Computational Mathematics Lab (ACML)"
   - name: "srdiscovery contributors"

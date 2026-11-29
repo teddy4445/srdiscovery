@@ -1,0 +1,91 @@
+site_name: srdiscovery
+site_description: A library for scientific symbolic regression and equation discovery
+site_url: https://teddy4445.github.io/srdiscovery/
+repo_name: teddy4445/srdiscovery
+repo_url: https://github.com/teddy4445/srdiscovery
+edit_uri: edit/main/docs/
+docs_dir: docs
+strict: true
+copyright: >-
+  Developed by the <a href="https://acml.teddylazebnik.com/">Applied Computational
+  Mathematics Lab (ACML)</a> · MIT licence
+theme:
+  name: material
+  logo: assets/logo.svg
+  favicon: assets/favicon.svg
+  features: [navigation.sections, navigation.top, content.code.copy, search.suggest]
+  palette:
+    - scheme: default
+      primary: custom
+      accent: custom
+      toggle: {icon: material/brightness-7, name: Dark mode}
+    - scheme: slate
+      primary: custom
+      accent: custom
+      toggle: {icon: material/brightness-4, name: Light mode}
+extra_css: [assets/extra.css]
+extra:
+  generator: false
+  social:
+    - icon: fontawesome/solid/flask
+      link: https://acml.teddylazebnik.com/
+      name: Applied Computational Mathematics Lab (ACML)
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - tables
+  - toc: {permalink: true}
+  - pymdownx.highlight
+  - pymdownx.superfences
+  - pymdownx.snippets: {base_path: ["."], check_paths: true}
+plugins:
+  - search
+  - mkdocstrings:
+      handlers:
+        python:
+          paths: [src]
+          options:
+            docstring_style: sphinx
+            show_source: false
+            show_root_heading: true
+            show_root_full_path: false
+            members_order: source
+            separate_signature: true
+            show_signature_annotations: true
+            filters: ["!^_"]
+            merge_init_into_class: true
+nav:
+  - Home: index.md
+  - Getting started: tutorials/quickstart.md
+  - Try every feature: tutorials/try_it.md
+  - Guides:
+      - Workflows: tutorials/workflows.md
+      - Dashboard: tutorials/board.md
+      - Plugins and extensions: tutorials/plugins.md
+  - Examples:
+      - Feature-group search: examples/feature_groups.md
+      - Partial observability: examples/partial_observability.md
+      - Distillation: examples/distillation.md
+      - Graph-regularised SR: examples/graph_tabular.md
+      - Generative enrichment: examples/generative_enrichment.md
+      - scikit-learn estimator: examples/sklearn_estimator.md
+  - API reference:
+      - Top level: reference/index.md
+      - Capabilities (discover): reference/discover.md
+      - scikit-learn: reference/sklearn.md
+      - Data: reference/data.md
+      - Expressions: reference/expressions.md
+      - Search: reference/search.md
+      - Workflows: reference/workflows.md
+      - Evaluation: reference/evaluation.md
+      - Studies: reference/experiments.md
+      - Knowledge: reference/knowledge.md
+      - Systems and catalog: reference/systems.md
+      - Plugins: reference/plugins.md
+      - Dashboard and progress: reference/board.md
+  - Development:
+      - External engines: development/external_engines.md
+      - Release checklist: development/release_checklist.md
+      - Changelog: changelog.md
+  - Credits: credits.md

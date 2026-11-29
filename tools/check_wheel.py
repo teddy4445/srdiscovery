@@ -54,16 +54,16 @@ def run(cmd: list[str], **kw) -> subprocess.CompletedProcess:
 def main() -> int:
     with tempfile.TemporaryDirectory() as tmp:
         dist = Path(tmp) / "dist"
-        run(["uv", "build", "--package", "sr-ecosystem", "--out-dir", str(dist)], cwd=ROOT)
+        run(["uv", "build", "--package", "srdiscovery", "--out-dir", str(dist)], cwd=ROOT)
         import tarfile
 
-        sdist = next(dist.glob("sr_ecosystem-*.tar.gz"))
+        sdist = next(dist.glob("srdiscovery-*.tar.gz"))
         with tarfile.open(sdist) as tf:
             sleaked = [n for n in tf.getnames() if "benchmarks/" in n or "srbench" in n]
         if sleaked:
             print("sdist contains benchmark material:", sleaked[:10])
             return 1
-        wheel = next(dist.glob("sr_ecosystem-*.whl"))
+        wheel = next(dist.glob("srdiscovery-*.whl"))
         names = zipfile.ZipFile(wheel).namelist()
         missing = [r for r in REQUIRED if r not in names]
         leaked = [n for n in names if n.startswith(FORBIDDEN) or "srbench" in n

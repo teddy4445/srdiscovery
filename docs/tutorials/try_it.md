@@ -155,7 +155,7 @@ Fits started from the command line appear live too:
 by hand:
 
 ```bash
-uv build --package sr-ecosystem --out-dir dist
+uv build --package srdiscovery --out-dir dist
 python -m venv /tmp/srd && /tmp/srd/bin/pip install "dist/$(ls dist | grep whl)[board]"
 /tmp/srd/bin/srdiscovery --help && /tmp/srd/bin/srdiscovery board --logdir runs/demo
 ```

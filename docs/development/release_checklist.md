@@ -1,17 +1,19 @@
 # Release checklist (maintainers)
 
-## First publication on GitHub
+## Repository setup (once)
 
-1. Create an empty repository (no README, licence or `.gitignore`), for example
-   `gh repo create <owner>/sr-ecosystem --public`.
-2. Run `tools/push_to_github.sh <remote-url>`. It refuses a dirty tree, runs the
-   pre-push checks below and pushes `main`.
-3. In **Actions**, confirm `core` is green on Python 3.11–3.13 (tests, golden smoke
+The repository lives at https://github.com/teddy4445/srdiscovery.
+
+1. **Settings → Pages**: set *Source* to **GitHub Actions**. The `docs` workflow then
+   publishes the documentation site to https://teddy4445.github.io/srdiscovery/ on every push to `main`.
+2. In **Actions**, confirm `core` is green on Python 3.11–3.13 (tests, golden smoke
    values, typing, wheel check, board stylesheet, docs build). Trigger `integrations`
    and `reproduce` once by hand; afterwards they run on their schedules.
-4. **Settings**: protect `main` and require `core`; enable Dependabot for GitHub
-   Actions; add topics (`symbolic-regression`, `equation-discovery`, `physics`).
-5. Optional: connect Zenodo so tagged releases get a DOI (`CITATION.cff` is present).
+3. **Settings**: protect `main` and require `core`; enable Dependabot for GitHub
+   Actions; upload `docs/assets/social-preview.png` as the social preview; add the
+   description and topics (`symbolic-regression`, `equation-discovery`,
+   `scientific-machine-learning`, `physics-informed`, `genetic-programming`, `python`).
+4. Optional: connect Zenodo so tagged releases get a DOI (`CITATION.cff` is present).
 
 ## Pre-push checks
 
@@ -32,9 +34,9 @@ uv run --extra docs mkdocs build --strict
 2. Set the version in `src/srdiscovery/_version.py` and `CITATION.cff`; keep
    `benchmarks/pyproject.toml` in step.
 3. Run the pre-push checks, commit, and tag: `git tag -a v0.1.0 -m "srdiscovery 0.1.0"`.
-4. Build and upload: `uv build --package sr-ecosystem` then `uv publish` (the wheel
+4. Build and upload: `uv build --package srdiscovery` then `uv publish` (the wheel
    contains only the library; `srbench` is not published).
-5. Publish the documentation site (`mkdocs gh-deploy` or a Pages workflow).
+5. The documentation site updates itself from `main` (`.github/workflows/docs.yml`).
 
 ## Open external inputs
 

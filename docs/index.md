@@ -15,7 +15,7 @@ resume and report regeneration. Everything runs on a CPU-only install. Developed
 ![How srdiscovery finds an equation](assets/how-it-works.png)
 
 ```bash
-pip install -e ".[board]"           # from a clone; `pip install sr-ecosystem` once released
+pip install -e ".[board]"           # from a clone; `pip install srdiscovery` once released
 ```
 
 ```python
@@ -38,7 +38,7 @@ SymbolicRegressor(budget={"max_generations": 20}).fit(X, y).predict(X_new)
 ```
 
 ```bash
-srdiscovery board --logdir runs     # live web dashboard (pip install "sr-ecosystem[board]")
+srdiscovery board --logdir runs     # live web dashboard (pip install "srdiscovery[board]")
 ```
 
 ![The six capabilities and the search engines](assets/capabilities.png)
@@ -78,7 +78,7 @@ part of this library.
 
 ---
 
-[![Applied Computational Mathematics Lab](assets/acml-logo.svg){ .ink-logo width="220" }](https://acml.teddylazebnik.com/)
+[![Applied Computational Mathematics Lab](assets/acml-logo.svg){ .ink-logo width="140" }](https://acml.teddylazebnik.com/)
 
 srdiscovery is developed by the [Applied Computational Mathematics Lab (ACML)](https://acml.teddylazebnik.com/).
 See [Credits](credits.md).

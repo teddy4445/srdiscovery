@@ -1,6 +1,6 @@
 # Credits
 
-[![Applied Computational Mathematics Lab](assets/acml-logo.svg){ .ink-logo width="340" }](https://acml.teddylazebnik.com/)
+[![Applied Computational Mathematics Lab](assets/acml-logo.svg){ .ink-logo width="200" }](https://acml.teddylazebnik.com/)
 
 srdiscovery is developed and maintained by the
 **[Applied Computational Mathematics Lab (ACML)](https://acml.teddylazebnik.com/)**.

@@ -1,11 +1,12 @@
 <p align="center">
-  <img src="docs/assets/srdiscovery-banner.png" alt="srdiscovery: find the equation behind your data" width="100%">
+  <img src="https://raw.githubusercontent.com/teddy4445/srdiscovery/main/docs/assets/srdiscovery-banner.png" alt="srdiscovery: find the equation behind your data" width="100%">
 </p>
 
 <p align="center">
   <img alt="python 3.11 | 3.12 | 3.13" src="https://img.shields.io/badge/python-3.11%20%7C%203.12%20%7C%203.13-257DE0">
   <img alt="licence MIT" src="https://img.shields.io/badge/licence-MIT-191919">
   <img alt="status beta" src="https://img.shields.io/badge/status-beta-F47230">
+  <a href="https://teddy4445.github.io/srdiscovery/"><img alt="docs" src="https://img.shields.io/badge/docs-online-257DE0"></a>
   <a href="https://acml.teddylazebnik.com/"><img alt="by ACML" src="https://img.shields.io/badge/by-ACML-257DE0"></a>
 </p>
 
@@ -21,13 +22,13 @@ resume and report regeneration. Developed by the
 > the library implements the *capabilities*, not the papers.
 
 <p align="center">
-  <a href="docs/assets/srdiscovery-intro.mp4"><img src="docs/assets/srdiscovery-intro-poster.png" alt="Watch the 90-second introduction" width="80%"></a><br>
-  <sub><a href="docs/assets/srdiscovery-intro.mp4">Watch the 90-second introduction</a> (fit, studies, the dashboard and the docs)</sub>
+  <a href="https://github.com/teddy4445/srdiscovery/blob/main/docs/assets/srdiscovery-intro.mp4"><img src="https://raw.githubusercontent.com/teddy4445/srdiscovery/main/docs/assets/srdiscovery-intro-poster.png" alt="Watch the 90-second introduction" width="80%"></a><br>
+  <sub><a href="https://github.com/teddy4445/srdiscovery/blob/main/docs/assets/srdiscovery-intro.mp4">Watch the 90-second introduction</a> (fit, studies, the dashboard and the docs)</sub>
 </p>
 
 ## How it works
 
-![How srdiscovery finds an equation: data, split, search, candidates, select, evidence](docs/assets/how-it-works.png)
+![How srdiscovery finds an equation: data, split, search, candidates, select, evidence](https://raw.githubusercontent.com/teddy4445/srdiscovery/main/docs/assets/how-it-works.png)
 
 The search only ever sees the training and inner-validation data. The outer test split
 and any reference law are used afterwards, to produce evidence about the equation you
@@ -48,7 +49,7 @@ The core install is CPU-only (no Julia, GPU, LLMs or downloads). Optional extras
 `board` (web dashboard and offline docs), `sympy`, `plots`, `sindy`, `gplearn`, `deap`,
 `ml` (scikit-learn teachers), `automl` (TPOT/XGBoost), `feyn`, `pysr` (needs Julia),
 `docs` (documentation site). A hands-on tour of every feature is in
-[`docs/tutorials/try_it.md`](docs/tutorials/try_it.md).
+[`docs/tutorials/try_it.md`](https://teddy4445.github.io/srdiscovery/tutorials/try_it/).
 
 ## Quickstart
 
@@ -76,7 +77,7 @@ srdiscovery.load_run("runs/core"); srdiscovery.generate_report("runs/core")
 `data` may be a mapping of columns, a `pandas.DataFrame`, a `pyarrow.Table` or an
 `ObservationSet` (`ObservationSet.from_columns` / `from_csv`).
 
-![srdiscovery fit on the Hooke's-law example](docs/assets/terminal.png)
+![srdiscovery fit on the Hooke's-law example](https://raw.githubusercontent.com/teddy4445/srdiscovery/main/docs/assets/terminal.png)
 
 ```bash
 # Direct SR: fit, save archive + selected equation, evidence on the outer test split
@@ -103,7 +104,7 @@ uv run srdiscovery review revise runs/core --unit k=N/m --unit x=m --output stud
 ### Dashboard
 
 ```bash
-pip install "sr-ecosystem[board]"
+pip install "srdiscovery[board]"
 srdiscovery board --logdir runs          # http://localhost:6006
 ```
 
@@ -111,22 +112,18 @@ A self-hosted web dashboard (like TensorBoard) for every study and fit below a
 directory: progress, live search convergence of running trials, results by condition,
 a sortable trial table, per-trial equations, Pareto fronts and metrics, and the full
 documentation (guides, examples, API reference, search) for the installed version. See
-[the dashboard guide](docs/tutorials/board.md).
+[the dashboard guide](https://teddy4445.github.io/srdiscovery/tutorials/board/).
 
-![srdiscovery board: the run overview](docs/assets/board-overview.png)
+![srdiscovery board: the run overview](https://raw.githubusercontent.com/teddy4445/srdiscovery/main/docs/assets/board-overview.png)
 
-<sub>Screenshot of the real dashboard. A dark theme is one click away (illustrated below).</sub>
-
-<img src="docs/assets/board-dark.png" alt="Illustration of the dashboard in dark mode with a trial open" width="70%">
-
-Tutorials: [quickstart](docs/tutorials/quickstart.md),
-[workflows](docs/tutorials/workflows.md), [plugins and extensions](docs/tutorials/plugins.md).
-Runnable examples for every capability: [`examples/workflows/`](examples/workflows/).
-Documentation site (API reference from docstrings): `uv sync --extra docs && uv run mkdocs serve`.
+Tutorials: [quickstart](https://teddy4445.github.io/srdiscovery/tutorials/quickstart/),
+[workflows](https://teddy4445.github.io/srdiscovery/tutorials/workflows/), [plugins and extensions](https://teddy4445.github.io/srdiscovery/tutorials/plugins/).
+Runnable examples for every capability: [`examples/workflows/`](https://github.com/teddy4445/srdiscovery/tree/main/examples/workflows).
+Documentation site: **https://teddy4445.github.io/srdiscovery/** (build it locally with `uv sync --extra docs && uv run mkdocs serve`).
 
 ## Features
 
-![The six capabilities and the search engines](docs/assets/capabilities.png)
+![The six capabilities and the search engines](https://raw.githubusercontent.com/teddy4445/srdiscovery/main/docs/assets/capabilities.png)
 
 **Search engines** (`srdiscovery engines`): native GP, Las Vegas full-binary-tree
 search, EQL (equation learner), PINN-SR (network + sparse library), and adapters for
@@ -161,13 +158,13 @@ Holm-corrected paired tests; HTML reports.
 Equations recovered by the library on the bundled examples and smoke studies (values from
 the actual runs; reproduce them with `examples/demo_runs.py` and `srbench verify-smoke`):
 
-![Laws recovered from data](docs/assets/fig-gallery.png)
+![Laws recovered from data](https://raw.githubusercontent.com/teddy4445/srdiscovery/main/docs/assets/fig-gallery.png)
 
 <table><tr>
-<td width="50%"><img src="docs/assets/fig-hooke.png" alt="Hooke's law: data and the recovered line"></td>
-<td width="50%"><img src="docs/assets/fig-oscillator.png" alt="Oscillator phase portrait: held-out trajectories and rollouts"></td>
+<td width="50%"><img src="https://raw.githubusercontent.com/teddy4445/srdiscovery/main/docs/assets/fig-hooke.png" alt="Hooke's law: data and the recovered line"></td>
+<td width="50%"><img src="https://raw.githubusercontent.com/teddy4445/srdiscovery/main/docs/assets/fig-oscillator.png" alt="Oscillator phase portrait: held-out trajectories and rollouts"></td>
 </tr><tr>
-<td colspan="2" align="center"><img src="docs/assets/fig-pareto.png" alt="Pareto front of complexity against validation error" width="60%"></td>
+<td colspan="2" align="center"><img src="https://raw.githubusercontent.com/teddy4445/srdiscovery/main/docs/assets/fig-pareto.png" alt="Pareto front of complexity against validation error" width="60%"></td>
 </tr></table>
 <sub>The three charts are illustrations of the kind of output the library produces; the
 equations and scores shown come from real runs, the plotted points are schematic.</sub>
@@ -185,12 +182,12 @@ equations and scores shown come from real runs, the plotted points are schematic
 
 ## Extending
 
-![Architecture: the library, the separate srbench package and plugin entry points](docs/assets/architecture.png)
+![Architecture: the library, the separate srbench package and plugin entry points](https://raw.githubusercontent.com/teddy4445/srdiscovery/main/docs/assets/architecture.png)
 
 Engines and reconstructors are entry-point plugins (`srdiscovery.engines`,
 `srdiscovery.reconstructors`). Whole packages of data generators, problem catalogs,
 physics systems, prompt templates and reply parsers register through the
-`srdiscovery.extensions` entry point. See [plugins](docs/tutorials/plugins.md).
+`srdiscovery.extensions` entry point. See [plugins](https://teddy4445.github.io/srdiscovery/tutorials/plugins/).
 
 ## Benchmarks (`srbench`, separate package)
 
@@ -205,14 +202,14 @@ uv run srbench reproduce benchmarks/papers/scimed --profile smoke --output runs/
 uv run srbench verify-smoke --strict
 ```
 
-See [`benchmarks/README.md`](benchmarks/README.md).
+See [`benchmarks/README.md`](https://github.com/teddy4445/srdiscovery/blob/main/benchmarks/README.md).
 
 ## Feature provenance
 
 Which paper motivated which feature, and how far each capability has been checked
 against its source, is tracked in
-[`benchmarks/docs/paper_coverage_audit.md`](benchmarks/docs/paper_coverage_audit.md)
-and [`benchmarks/docs/status.md`](benchmarks/docs/status.md).
+[`benchmarks/docs/paper_coverage_audit.md`](https://github.com/teddy4445/srdiscovery/blob/main/benchmarks/docs/paper_coverage_audit.md)
+and [`benchmarks/docs/status.md`](https://github.com/teddy4445/srdiscovery/blob/main/benchmarks/docs/status.md).
 
 ## Layout
 
@@ -229,13 +226,13 @@ Licence: MIT (see `LICENSE`). Paper PDFs, data and third-party engines keep thei
 
 <a href="https://acml.teddylazebnik.com/">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/acml-logo-white.svg">
-    <img src="docs/assets/acml-logo.svg" alt="Applied Computational Mathematics Lab" width="260">
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/teddy4445/srdiscovery/main/docs/assets/acml-logo-white.svg?sanitize=true">
+    <img src="https://raw.githubusercontent.com/teddy4445/srdiscovery/main/docs/assets/acml-logo.svg?sanitize=true" alt="Applied Computational Mathematics Lab" width="160">
   </picture>
 </a>
 
 srdiscovery is developed and maintained by the
 **[Applied Computational Mathematics Lab (ACML)](https://acml.teddylazebnik.com/)**.
 Third-party code and engines are acknowledged in
-[`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md); to cite the software, see
-[`CITATION.cff`](CITATION.cff).
+[`THIRD_PARTY_NOTICES.md`](https://github.com/teddy4445/srdiscovery/blob/main/THIRD_PARTY_NOTICES.md); to cite the software, see
+[`CITATION.cff`](https://github.com/teddy4445/srdiscovery/blob/main/CITATION.cff).

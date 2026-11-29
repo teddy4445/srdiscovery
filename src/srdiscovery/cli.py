@@ -176,7 +176,7 @@ def cmd_board(args) -> int:
         from .board.app import serve
     except ImportError as exc:  # pragma: no cover - depends on the extra
         print(f"error: the board needs the 'board' extra (pip install "
-              f"'sr-ecosystem[board]'): {exc}", file=sys.stderr)
+              f"'srdiscovery[board]'): {exc}", file=sys.stderr)
         return EXIT_ERROR
     if not Path(args.logdir).is_dir():
         print(f"error: log directory {args.logdir!r} does not exist", file=sys.stderr)

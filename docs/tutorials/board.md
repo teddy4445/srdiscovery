@@ -4,7 +4,7 @@ A self-hosted web dashboard for your runs, in the spirit of TensorBoard. Point i
 directory; every study and fit below it is listed and updates live while it runs.
 
 ```bash
-pip install "sr-ecosystem[board]"          # FastAPI + uvicorn
+pip install "srdiscovery[board]"          # FastAPI + uvicorn
 srdiscovery board --logdir runs            # then open http://localhost:6006
 ```
 
@@ -18,12 +18,7 @@ srdiscovery board --logdir runs            # then open http://localhost:6006
 
 ![Overview of a running study](../assets/board-overview.png)
 
-The moon button in the header switches to the dark theme:
-
-![Illustration of the dark theme with a trial open](../assets/board-dark.png)
-
-*Illustration of the dark theme; the screenshots above and below are of the real board.*
-{ .caption }
+The moon button in the header switches to a dark theme.
 
 ## What it shows
 

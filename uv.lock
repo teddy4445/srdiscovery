@@ -21,8 +21,8 @@ resolution-markers = [
 
 [manifest]
 members = [
-    "sr-ecosystem",
     "srbench",
+    "srdiscovery",
 ]
 constraints = [
     { name = "numpy", specifier = "<2.5" },
@@ -3365,7 +3365,18 @@ wheels = [
 ]
 
 [[package]]
-name = "sr-ecosystem"
+name = "srbench"
+version = "0.1.0.dev0"
+source = { editable = "benchmarks" }
+dependencies = [
+    { name = "srdiscovery" },
+]
+
+[package.metadata]
+requires-dist = [{ name = "srdiscovery", editable = "." }]
+
+[[package]]
+name = "srdiscovery"
 source = { editable = "." }
 dependencies = [
     { name = "autograd" },
@@ -3471,17 +3482,6 @@ requires-dist = [
     { name = "xgboost", marker = "extra == 'automl'", specifier = ">=2.0" },
 ]
 provides-extras = ["automl", "board", "deap", "dev", "docs", "feyn", "gplearn", "ml", "plots", "pysr", "sindy", "sympy"]
-
-[[package]]
-name = "srbench"
-version = "0.1.0.dev0"
-source = { editable = "benchmarks" }
-dependencies = [
-    { name = "sr-ecosystem" },
-]
-
-[package.metadata]
-requires-dist = [{ name = "sr-ecosystem", editable = "." }]
 
 [[package]]
 name = "starlette"

@@ -5,7 +5,7 @@ outputs, ``srdiscovery fit`` outputs) and it shows progress, trial status, searc
 convergence, Pareto fronts, selected equations and metrics, updating live while runs
 are in progress. Needs the ``board`` extra (FastAPI + uvicorn)::
 
-    pip install "sr-ecosystem[board]"
+    pip install "srdiscovery[board]"
     srdiscovery board --logdir runs            # http://localhost:6006
 """
 
